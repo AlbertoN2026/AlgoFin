@@ -464,24 +464,52 @@ for nome, pv, i, n, desc in CENARIOS:
             l = e_[k - 1]
             ficha.append((nome, sistema, br(pv), br(Fraction(i) * 100, 1) + "%", n, k,
                           br(l.juros), br(l.amortizacao), br(l.prestacao), br(l.saldo_final)))
+# Valores exibidos pelo aplicativo, anotados a partir das capturas de tela
+# (app/resultados_telas.csv; versão do aplicativo indicada em VERSAO_FICHA)
+VERSAO_FICHA = "v1.1"
+exibidos = {}
+_arq_telas = os.path.join(AQUI, "app", "resultados_telas.csv")
+if os.path.exists(_arq_telas):
+    with open(_arq_telas, encoding="utf-8") as f:
+        for lin in csv.DictReader(f, delimiter=";"):
+            if lin.get("versao_app") == VERSAO_FICHA and lin["campo"] in ("parcela", "juros") and lin["k"].isdigit():
+                exibidos[(lin["cenario"], lin["sistema"], int(lin["k"]), lin["campo"])] = lin["valor_exibido"]
+
+
+def _exibido(nome, sistema, k):
+    pj = exibidos.get((nome, sistema, k, "juros"))
+    pp = exibidos.get((nome, sistema, k, "parcela"))
+    return pj, pp
+
+
+def _sem_milhar(v):
+    return v.replace(".", "") if v else v
+
+
 with open(os.path.join(SAIDA, "ficha_conferencia_app.csv"), "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f, delimiter=";")
     w.writerow(["cenario", "sistema", "PV", "taxa", "n", "k", "juros_esperado", "amortizacao_esperada",
                 "prestacao_esperada", "saldo_esperado", "PRESTACAO_EXIBIDA_NO_APP", "JUROS_EXIBIDOS_NO_APP",
-                "CONFERE_S_N", "PRINT_DA_TELA_ARQUIVO", "OBSERVACAO"])
+                "CONFERE_S_N", "VERSAO_APP", "OBSERVACAO"])
     for row in ficha:
-        w.writerow(list(row) + ["", "", "", "", ""])
+        nome, sistema, k, j, p = row[0], row[1], row[5], row[6], row[8]
+        aj, ap = _exibido(nome, sistema, k)
+        ok = "" if aj is None or ap is None else ("S" if (_sem_milhar(aj), _sem_milhar(ap)) == (j, p) else "N")
+        w.writerow(list(row) + [ap or "", aj or "", ok, VERSAO_FICHA if ok else "", ""])
 
 with open(os.path.join(TEX, "tab_ficha_app.tex"), "w", encoding="utf-8") as f:
-    f.write("% Gerado por conferir_calculos.py — as colunas App e Ok são preenchidas pelo autor após rodar o aplicativo (ver ficha_conferencia_app.csv)\n")
-    f.write("\\begin{longtable}{@{}llrrrrrrcc@{}}\n")
+    f.write("% Gerado por conferir_calculos.py a partir de app/resultados_telas.csv (valores anotados das capturas de tela)\n")
+    f.write("\\begin{longtable}{@{}llrrrrrrrrc@{}}\n")
     f.write("\\caption{Ficha de conferência das telas do AlgoFin: valores de referência dos juros ($J_k$) e da prestação ($P_k$) "
-            "na parcela $k$, valor exibido pelo aplicativo (App) e resultado da comparação (Ok)}\\label{tab:ficha-app}\\\\\n")
-    cab = "Cen. & Sist. & $PV$ & $i$ & $n$ & $k$ & $J_k$ & $P_k$ & App & Ok \\\\\n"
+            "na parcela $k$, valores exibidos pelo aplicativo (App) e resultado da comparação (Ok)}\\label{tab:ficha-app}\\\\\n")
+    cab = ("Cen. & Sist. & $PV$ & $i$ & $n$ & $k$ & $J_k$ & $P_k$ & $J_k$ App & $P_k$ App & Ok \\\\\n")
     f.write("\\toprule\n" + cab + "\\midrule\n\\endfirsthead\n\\toprule\n" + cab + "\\midrule\n\\endhead\n")
     for (nome, sistema, pv, tx, n, k, j, a, p, s) in ficha:
         tx_tex = tx.replace("%", r"\%")
-        f.write(f"{nome} & {sistema} & {pv} & {tx_tex} & {n} & {k} & {j} & {p} & & \\\\\n")
+        aj, ap = _exibido(nome, sistema, k)
+        ok = "" if aj is None or ap is None else ("S" if (_sem_milhar(aj), _sem_milhar(ap)) == (j, p) else "N")
+        f.write(f"{nome} & {sistema} & {pv} & {tx_tex} & {n} & {k} & {j} & {p} & "
+                f"{_sem_milhar(aj) or ''} & {_sem_milhar(ap) or ''} & {ok} \\\\\n")
     f.write("\\bottomrule\n\\end{longtable}\n")
 
 # ----------------------------------------------------------------------------

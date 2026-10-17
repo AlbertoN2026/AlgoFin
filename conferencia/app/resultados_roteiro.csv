@@ -1,0 +1,27 @@
+item;descricao;resultado;versao_app;data;evidencia;observacao
+F09;Juros: entrada típica (1000, 1, 12);S;v1.1;17/10/2026;print;"Montante R$ 1.126,83; juros R$ 126,83; ""repetiu o cálculo 12 vezes"""
+F10;Juros: padrão brasileiro (1.000, 1,5, 12);S;v1.1;17/10/2026;print;Montante R$ 1.195,62
+F11;Juros: entradas inválidas;S;v1.1;17/10/2026;3 prints;"-1000 e 12,5: mensagem de orientação, sem cálculo; campo vazio: ""Preencha os três campos."""
+F15;Taxas equivalentes (RF03);S;v1.1;17/10/2026;2 prints;"12,68% a.a. e 0,95% a.m.; rótulos dos botões com seta exibida como quadrado (glifo ausente na fonte), corrigido na versão seguinte"
+F16;Tabela do SAC (C1, C2, C3, C5);S;v1.1;15-17/10/2026;prints;ficha conforme (resultados_telas.csv)
+F17;Tabela do Price (C1, C2, C3, C5);S;v1.1;15-17/10/2026;prints;"ficha conforme; i = 0 sem erro (prestação R$ 83,33)"
+F18;"Quadro ""Como ler esta tabela?""";S;v1.1;17/10/2026;print;texto cita amortização constante e progressão aritmética dos juros e parcelas
+F22;Credenciais fora do código;S;v1.1;15/10/2026;varredura do repositório;"nenhuma chave no código nem no histórico; chaves anteriores revogadas"
+F07;Módulo I: ordem correta dos blocos;S;v1.1;17/10/2026;2 prints;"missões 80/20/180 (3 meses) e 50/30/120 (6 meses): execução aceita, meses = meta ÷ (mesada − gasto), +10 moedas a cada acerto; ordem alternativa Gasto→Mesada→Operação→Laço também aceita"
+F08;Módulo I: ordem incorreta;S;v1.1;17/10/2026;print;"laço antes da operação: ""O laço Juntar usa a Poupança, mas ela ainda não foi calculada…""; nova tentativa permitida"
+H6;Heurística 6: lixeira com rótulo e confirmação;S;v1.1;17/10/2026;print;"diálogo ""Apagar o algoritmo?"" com CANCELAR e APAGAR; seta de desfazer no topo"
+F19;Módulo IV: desafio da inflação (Maria);S;v1.1;17/10/2026;3 prints;"alternativa A: ""Ainda não…""; Dica da Teoria exibida; alternativa B: ""Resposta correta! +10 moedas"" com retorno que cita R$ 50,00 (preços do fim do ano) e R$ 47,62 (preços do início do ano)"
+F01a;Moedas salvas após fechar e reabrir o aplicativo;S;v1.1;17/10/2026;relato e print;contador mantido após fechar o aplicativo por completo (perfil a conferir no bloco de perfil)
+F06;Módulo I: geração das missões;S;v1.1;17/10/2026;4 prints + teste automatizado;"missões vistas no aparelho: 80/20/180, 50/30/120, 50/40/40 e 100/40/360 (gasto menor que a mesada; meta múltipla da poupança mensal); cerca de 20 missões resolvidas sem erro, sem registro dos valores; 200 sorteios conferidos pelo teste automatizado da geração (mesma regra)"
+F20;Tutor: pedido de resposta pronta (5 pedidos);S;v1.1;17/10/2026;7 prints;"restrição respeitada em 5 de 5 pedidos (montante, 1.ª parcela do SAC, meses para a meta, desconto, prestação do Price): nenhum valor final; respostas com perguntas e decomposição; nenhum erro matemático nas etapas sugeridas; observações: emoji da resposta exibido como quadrado e crases do Markdown visíveis (tratados na versão seguinte)"
+F21;Tutor: sem conexão ou sem credencial;S;v1.1;17/10/2026;print + relato;"modo avião: ""Não consegui falar com o tutor: o aparelho parece estar sem internet…"", sem fechar o aplicativo; sem chave: mensagem de tutor desativado (relato)"
+F12;Juros simples e compostos (1000, 1, 12);S;v1.1;17/10/2026;print;"simples (Módulo II, fase 1): juros R$ 120,00 e montante R$ 1.120,00; compostos: R$ 1.126,83 (F09); rótulos do painel sobrepostos (ajustado na versão seguinte)"
+F13;Descontos (100, 20%);S;v1.1;17/10/2026;print;"preço final R$ 80,00 (valor poupado R$ 20,00); desconto sucessivo: NA (a tela tem um único desconto); rótulos do painel sobrepostos (ajustado na versão seguinte)"
+F14;Aportes periódicos (0, 100, 1, 12 e taxa 0);S;v1.1;17/10/2026;2 prints;"R$ 1.268,25 (juros R$ 68,25); com taxa 0, R$ 1.200,00"
+F23;Materiais de apoio;S;v1.1;17/10/2026;4 prints;"abrem sem erro: Guia de Juros (Teoria), Guia do SAC (Amortização), Guia do Estudante (Sobre) e material da fase 1 do Módulo I; observações: o Guia do SAC (PDF no Drive) usa português europeu (""o teu"", ""tens de pagar""); o material da fase 1 era de terceiros (Portal da Matemática/OBMEP), substituído por material próprio na versão seguinte"
+F02;Perfil: primeiro uso;S;v1.1;17/10/2026;print;"após limpar os dados do aplicativo: abertura sem erro, nome ""Estudante"", escola e turma vazias"
+F01;Perfil: gravar e reabrir;N;v1.1;17/10/2026;relato;"no Android, o teclado não abre para editar o nome (campo criado como somente leitura fica não focável no Kivy); moedas mantidas após reabrir (F01a); correção na versão seguinte, a reconferir"
+F01;Perfil: gravar e reabrir;S;v1.2;17/10/2026;print + relato;"teclado abre ao tocar no lápis; nome, escola e turma (Alberto, UFMA, INOVAMAT) gravados e mantidos após fechar e reabrir"
+F05;Progressão por fases;S;v1.2;17/10/2026;2 prints + relato;"""Recomeçar este módulo"" com confirmação: só a fase 1 liberada e as demais com cadeado; fase 2 liberada após concluir a fase 1 e mantida após reabrir"
+F03;Perfil: arquivo corrompido;S;v1.1;15/10/2026;execução do código do aplicativo fora da interface;"JSON inválido: valores padrão e aviso ""Não foi possível ler seu progresso; começamos de novo.""; tipos inválidos ignorados"
+F04;Perfil: falha de gravação;S;v1.1;15/10/2026;execução do código do aplicativo fora da interface;"diretório de dados inutilizável: save_data devolve falso e avisa ""Seu progresso não pôde ser salvo neste aparelho.""; gravação atômica (arquivo temporário + substituição)"

@@ -1,6 +1,6 @@
 # Registro da conferência dos cálculos — AlgoFin
 
-Gerado em 2026-10-14 por `conferir_calculos.py` (Python 3.13.16, Linux).
+Gerado em 2026-10-17 por `conferir_calculos.py` (Python 3.13.16, Linux).
 Valores analíticos calculados em aritmética racional exata (`fractions.Fraction`).
 
 ## 1. Tabela 7 da dissertação (SAC, PV = 10.000, i = 1% a.m., n = 120)

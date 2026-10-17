@@ -1,0 +1,95 @@
+cenario;sistema;k;campo;valor_exibido;valor_esperado;confere;versao_app;observacao
+C2;SAC;1;parcela;224.00;224,00;S;v1.0;
+C2;SAC;1;amortizacao;200.00;200,00;S;v1.0;
+C2;SAC;2;parcela;220.00;220,00;S;v1.0;
+C2;SAC;3;parcela;216.00;216,00;S;v1.0;
+C2;SAC;4;parcela;212.00;212,00;S;v1.0;
+C2;SAC;5;parcela;208.00;208,00;S;v1.0;
+C2;SAC;6;parcela;204.00;204,00;S;v1.0;
+C2;SAC;6;amortizacao;200.00;200,00;S;v1.0;
+C2;Price;1;parcela;214.23;214,23;S;v1.0;
+C2;Price;1;amortizacao;190.23;190,23;S;v1.0;
+C2;Price;2;amortizacao;194.04;194,04;S;v1.0;
+C2;Price;3;amortizacao;197.92;197,92;S;v1.0;
+C2;Price;4;amortizacao;201.87;201,87;S;v1.0;
+C2;Price;5;amortizacao;205.91;205,91;S;v1.0;
+C2;Price;6;parcela;214.23;214,23;S;v1.0;
+C2;Price;6;amortizacao;210.03;210,03;S;v1.0;
+C2;SAC;*;juros,saldo;nao visiveis;;;v1.0;colunas cortadas na janela estreita
+C2;Price;*;juros,saldo;nao visiveis;;;v1.0;colunas cortadas na janela estreita
+C1;SAC;1;parcela;183,33;183,33;S;v1.1;
+C1;SAC;1;juros;100,00;100,00;S;v1.1;
+C1;SAC;2;parcela;182,50;182,50;S;v1.1;
+C1;SAC;2;juros;99,17;99,17;S;v1.1;
+C1;SAC;60;parcela;134,17;134,17;S;v1.1;
+C1;SAC;60;juros;50,83;50,83;S;v1.1;
+C1;SAC;120;parcela;84,17;84,17;S;v1.1;
+C1;SAC;120;juros;0,83;0,83;S;v1.1;
+C1;Price;1;parcela;143,47;143,47;S;v1.1;
+C1;Price;1;juros;100,00;100,00;S;v1.1;
+C1;Price;2;parcela;143,47;143,47;S;v1.1;
+C1;Price;2;juros;99,57;99,57;S;v1.1;
+C1;Price;60;parcela;143,47;143,47;S;v1.1;
+C1;Price;60;juros;65,28;65,28;S;v1.1;
+C1;Price;120;parcela;143,47;143,47;S;v1.1;
+C1;Price;120;juros;1,42;1,42;S;v1.1;
+C1;SAC;*;todas as células;36 linhas (págs. 1-12, 49-60, 109-120);referência exata;S;v1.1;"144 valores conferidos; total de juros R$ 6.050,00; colunas e paginação em português visíveis"
+C1;Price;*;todas as células;36 linhas (págs. 1-12, 61-72, 109-120);referência exata;S;v1.1;"144 valores conferidos; total de juros R$ 7.216,51"
+C2;SAC;1;parcela;224,00;224,00;S;v1.1;
+C2;SAC;1;juros;24,00;24,00;S;v1.1;
+C2;SAC;2;parcela;220,00;220,00;S;v1.1;
+C2;SAC;2;juros;20,00;20,00;S;v1.1;
+C2;SAC;3;parcela;216,00;216,00;S;v1.1;
+C2;SAC;3;juros;16,00;16,00;S;v1.1;
+C2;SAC;6;parcela;204,00;204,00;S;v1.1;
+C2;SAC;6;juros;4,00;4,00;S;v1.1;
+C2;Price;1;parcela;214,23;214,23;S;v1.1;
+C2;Price;1;juros;24,00;24,00;S;v1.1;
+C2;Price;2;parcela;214,23;214,23;S;v1.1;
+C2;Price;2;juros;20,20;20,20;S;v1.1;
+C2;Price;3;parcela;214,23;214,23;S;v1.1;
+C2;Price;3;juros;16,31;16,31;S;v1.1;
+C2;Price;6;parcela;214,23;214,23;S;v1.1;
+C2;Price;6;juros;4,20;4,20;S;v1.1;
+C3;SAC;1;parcela;83,33;83,33;S;v1.1;
+C3;SAC;1;juros;0,00;0,00;S;v1.1;
+C3;SAC;2;parcela;83,33;83,33;S;v1.1;
+C3;SAC;2;juros;0,00;0,00;S;v1.1;
+C3;SAC;60;parcela;83,33;83,33;S;v1.1;
+C3;SAC;60;juros;0,00;0,00;S;v1.1;
+C3;SAC;120;parcela;83,33;83,33;S;v1.1;
+C3;SAC;120;juros;0,00;0,00;S;v1.1;
+C3;Price;1;parcela;83,33;83,33;S;v1.1;
+C3;Price;1;juros;0,00;0,00;S;v1.1;
+C3;Price;2;parcela;83,33;83,33;S;v1.1;
+C3;Price;2;juros;0,00;0,00;S;v1.1;
+C3;Price;60;parcela;83,33;83,33;S;v1.1;
+C3;Price;60;juros;0,00;0,00;S;v1.1;
+C3;Price;120;parcela;83,33;83,33;S;v1.1;
+C3;Price;120;juros;0,00;0,00;S;v1.1;
+C4;SAC;1;parcela;1.010,00;1.010,00;S;v1.1;
+C4;SAC;1;juros;10,00;10,00;S;v1.1;
+C4;Price;1;parcela;1.010,00;1.010,00;S;v1.1;
+C4;Price;1;juros;10,00;10,00;S;v1.1;
+C5;SAC;1;parcela;283,33;283,33;S;v1.1;
+C5;SAC;1;juros;75,00;75,00;S;v1.1;
+C5;SAC;2;parcela;280,21;280,21;S;v1.1;
+C5;SAC;2;juros;71,88;71,88;S;v1.1;
+C5;SAC;12;parcela;248,96;248,96;S;v1.1;
+C5;SAC;12;juros;40,63;40,63;S;v1.1;
+C5;SAC;24;parcela;211,46;211,46;S;v1.1;
+C5;SAC;24;juros;3,13;3,13;S;v1.1;
+C5;Price;1;parcela;249,62;249,62;S;v1.1;
+C5;Price;1;juros;75,00;75,00;S;v1.1;
+C5;Price;2;parcela;249,62;249,62;S;v1.1;
+C5;Price;2;juros;72,38;72,38;S;v1.1;
+C5;Price;12;parcela;249,62;249,62;S;v1.1;
+C5;Price;12;juros;43,93;43,93;S;v1.1;
+C5;Price;24;parcela;249,62;249,62;S;v1.1;
+C5;Price;24;juros;3,69;3,69;S;v1.1;
+C2;SAC+Price;*;todas as células;6 linhas em cada sistema;referência exata;S;v1.1;"48 valores conferidos; totais de juros R$ 84,00 (SAC) e R$ 85,39 (Price)"
+C3;SAC+Price;*;todas as células;36 linhas em cada sistema (págs. 1-12, 49-60, 109-120);referência exata;S;v1.1;"288 valores conferidos; taxa 0: juros nulos e prestação R$ 83,33 no Price, sem erro"
+C4;SAC+Price;*;todas as células;1 linha em cada sistema;referência exata;S;v1.1;"8 valores conferidos; título mostra ""em 1 meses"" (concordância)"
+C5;SAC+Price;*;todas as células;24 linhas em cada sistema;referência exata;S;v1.1;"192 valores conferidos; os 12 empates exatos de meio centavo dos juros do SAC (meses pares) exibidos com arredondamento para cima"
+C1;Price;37-48;todas as células;12 linhas;referência exata;S;v1.1;48 valores conferidos (página enviada no lugar da 49-60)
+C1;Price;49-60;todas as células;12 linhas;referência exata;S;v1.1;48 valores conferidos
