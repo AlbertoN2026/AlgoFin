@@ -1,7 +1,8 @@
+#:import T tema
 <JurosScreen>:
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
+        md_bg_color: T.FUNDO
         
         MDTopAppBar:
             title: "Juros e Amortização"
@@ -115,7 +116,7 @@
                             radius: [15]
                             size_hint_y: None
                             height: self.minimum_height
-                            md_bg_color: 0.9, 0.95, 1, 1
+                            md_bg_color: T.PRIMARIA_CLARA
                             
                             MDLabel:
                                 text: "Arraste para ver o tempo passar (depósito de R$ 100,00 a 2% ao mês):"
@@ -142,7 +143,7 @@
                                 
                                 MDBoxLayout:
                                     size_hint_x: 0.5
-                                    md_bg_color: 0.2, 0.5, 0.8, 1
+                                    md_bg_color: T.PRIMARIA
                                     radius: [5, 0, 0, 5]
                                 
                                 MDBoxLayout:
@@ -205,6 +206,15 @@
                             size_hint_y: None
                             height: "60dp"
 
+                        # v1.3: previsão antes de executar (prever, executar, comparar, explicar)
+                        MDTextField:
+                            id: input_previsao
+                            hint_text: "Sua previsão do montante (opcional)"
+                            mode: "rectangle"
+                            input_filter: root.filtro_decimal
+                            size_hint_y: None
+                            height: "60dp"
+
                         MDRaisedButton:
                             text: "SIMULAR CRESCIMENTO"
                             pos_hint: {"center_x": .5}
@@ -223,6 +233,13 @@
                                 bold: True
                                 size_hint_y: None
                                 height: self.texture_size[1]
+
+                        # v1.3: evolução mês a mês (juros simples x compostos)
+                        MDBoxLayout:
+                            id: container_evolucao
+                            orientation: 'vertical'
+                            size_hint_y: None
+                            height: self.minimum_height
 
                         # --- TAXAS EQUIVALENTES (RF03) ---
                         MDCard:
@@ -349,7 +366,7 @@
                                 MDRaisedButton:
                                     text: "GERAR PRICE"
                                     size_hint_x: 0.5
-                                    md_bg_color: 0.2, 0.5, 0.8, 1
+                                    md_bg_color: T.PRIMARIA
                                     on_release: root.gerar_tabela("PRICE")
 
                             MDLabel:
@@ -376,7 +393,7 @@
                             size_hint_y: None
                             height: self.minimum_height
                             radius: [15]
-                            md_bg_color: 0.9, 0.95, 1, 1
+                            md_bg_color: T.PRIMARIA_CLARA
 
                             MDLabel:
                                 text: "Como ler esta tabela?"
@@ -409,6 +426,6 @@
                                 MDTextButton:
                                     text: "Ler o Guia Completo"
                                     theme_text_color: "Custom"
-                                    text_color: 0.2, 0.5, 0.8, 1
+                                    text_color: T.PRIMARIA
                                     pos_hint: {"center_y": .5}
                                     on_release: root.abrir_guia_sac()

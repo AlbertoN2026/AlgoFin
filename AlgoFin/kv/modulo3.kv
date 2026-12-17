@@ -1,8 +1,11 @@
+#:import T tema
+
 <Modulo3Screen>:
+    md_bg_color: T.FUNDO
+
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
-        
+
         MDTopAppBar:
             title: "Módulo III"
             elevation: 2
@@ -11,102 +14,187 @@
         ScrollView:
             MDBoxLayout:
                 orientation: 'vertical'
-                padding: "20dp"
+                padding: "16dp"
                 spacing: "12dp"
                 adaptive_height: True
 
+                # --- Cabeçalho do módulo ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "18dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.MODULO_3
+                    elevation: 2
+
+                    MDLabel:
+                        text: "9º ano"
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Juros e Amortização"
+                        font_style: "H6"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Juros compostos, sistemas SAC e Price, equivalência de capitais e os algoritmos (laços e condicionais) por trás dos cálculos."
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    BarraProgresso:
+                        fracao: min(1.0, (app.nivel_modulo3 - 1) / 10.0)
+                        cor: T.BRANCO
+                        fundo: 1, 1, 1, 0.3
+
+                    MDLabel:
+                        text: "%d de 10 fases concluídas" % min(10, app.nivel_modulo3 - 1)
+                        font_style: "Caption"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                # --- Atividade sempre disponível ---
+                MDCard:
+                    orientation: "horizontal"
+                    padding: "14dp"
+                    spacing: "14dp"
+                    radius: [T.RAIO_PEQUENO]
+                    size_hint_y: None
+                    height: "92dp"
+                    md_bg_color: T.CARTAO
+                    line_color: T.MODULO_3
+                    elevation: 1
+                    ripple_behavior: True
+                    on_release: root.manager.current = 'juros'
+
+                    MDIcon:
+                        icon: "table-large"
+                        font_size: "32sp"
+                        theme_text_color: "Custom"
+                        text_color: T.MODULO_3
+                        pos_hint: {"center_y": .5}
+
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        adaptive_height: True
+                        pos_hint: {"center_y": .5}
+
+                        MDLabel:
+                            text: "Tabelas do SAC e do Price"
+                            bold: True
+                            font_style: "Subtitle2"
+                            adaptive_height: True
+
+                        MDLabel:
+                            text: "Gere a tabela de um financiamento e leia, linha a linha, juros, amortização e saldo. Sempre disponível."
+                            font_style: "Caption"
+                            theme_text_color: "Secondary"
+                            adaptive_height: True
+
                 MDLabel:
-                    text: "Modelagem Computacional Avançada"
-                    font_style: "H6"
+                    text: "Fases (conclua uma para liberar a próxima)"
+                    font_style: "Subtitle1"
                     bold: True
                     adaptive_height: True
-                
-                MDLabel:
-                    text: "Supere os desafios práticos para desbloquear os próximos laboratórios."
-                    theme_text_color: "Secondary"
-                    font_style: "Caption"
-                    adaptive_height: True
-                
-                MDSeparator:
-                    height: "10dp"
-                    color: 0, 0, 0, 0
 
-                # --- FASE 1 ---
                 TopicoCard:
-                    icon: "check-circle" if app.nivel_modulo3 > 1 else "chart-timeline-variant"
-                    titulo: "1. A Força do Expoente"
+                    fase: 1
+                    nivel: app.nivel_modulo3
+                    icone: "chart-timeline-variant"
+                    titulo: "A Força do Expoente"
+                    cor: T.MODULO_3
                     on_release: root.abrir_fase('juroscompostos3')
 
-                # --- FASE 2 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo3 < 2
-                    icon: "lock" if app.nivel_modulo3 < 2 else ("check-circle" if app.nivel_modulo3 > 2 else "table-large")
-                    titulo: "2. Amortização (SAC e Price)" if app.nivel_modulo3 >= 2 else "??? (Conclua a Fase 1)"
+                    fase: 2
+                    nivel: app.nivel_modulo3
+                    icone: "table-large"
+                    titulo: "Amortização (SAC e Price)"
+                    cor: T.MODULO_3
                     on_release: root.abrir_fase('amortizacao')
 
-                # --- FASE 3 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo3 < 3
-                    icon: "lock" if app.nivel_modulo3 < 3 else ("check-circle" if app.nivel_modulo3 > 3 else "scale-balance")
-                    titulo: "3. Equivalência de Capitais" if app.nivel_modulo3 >= 3 else "??? (Conclua a Fase 2)"
+                    fase: 3
+                    nivel: app.nivel_modulo3
+                    icone: "scale-balance"
+                    titulo: "Equivalência de Capitais"
+                    cor: T.MODULO_3
                     on_release: root.abrir_fase('equivalencia')
 
-                # --- FASE 4 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo3 < 4
-                    icon: "lock" if app.nivel_modulo3 < 4 else ("check-circle" if app.nivel_modulo3 > 4 else "arrow-decision-outline")
-                    titulo: "4. Custo de Oportunidade" if app.nivel_modulo3 >= 4 else "??? (Conclua a Fase 3)"
+                    fase: 4
+                    nivel: app.nivel_modulo3
+                    icone: "arrow-decision-outline"
+                    titulo: "Custo de Oportunidade"
+                    cor: T.MODULO_3
                     on_release: root.abrir_fase('custooportunidade')
 
-                # --- FASE 5 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo3 < 5
-                    icon: "lock" if app.nivel_modulo3 < 5 else ("check-circle" if app.nivel_modulo3 > 5 else "chart-bar")
-                    titulo: "5. Análise de Investimentos" if app.nivel_modulo3 >= 5 else "??? (Conclua a Fase 4)"
+                    fase: 5
+                    nivel: app.nivel_modulo3
+                    icone: "chart-bar"
+                    titulo: "Análise de Investimentos"
+                    cor: T.MODULO_3
                     on_release: root.abrir_fase('analiseinvest')
 
-                # --- FASE 6 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo3 < 6
-                    icon: "lock" if app.nivel_modulo3 < 6 else ("check-circle" if app.nivel_modulo3 > 6 else "sync")
-                    titulo: "6. Algoritmos Iterativos" if app.nivel_modulo3 >= 6 else "??? (Conclua a Fase 5)"
+                    fase: 6
+                    nivel: app.nivel_modulo3
+                    icone: "sync"
+                    titulo: "Algoritmos Iterativos"
+                    cor: T.MODULO_3
                     on_release: root.abrir_fase('algoritmositerativos')
 
-                # --- FASE 7 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo3 < 7
-                    icon: "lock" if app.nivel_modulo3 < 7 else ("check-circle" if app.nivel_modulo3 > 7 else "source-branch")
-                    titulo: "7. Estruturas Condicionais" if app.nivel_modulo3 >= 7 else "??? (Conclua a Fase 6)"
+                    fase: 7
+                    nivel: app.nivel_modulo3
+                    icone: "source-branch"
+                    titulo: "Estruturas Condicionais"
+                    cor: T.MODULO_3
                     on_release: root.abrir_fase('condicionais3')
 
-                # --- FASE 8 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo3 < 8
-                    icon: "lock" if app.nivel_modulo3 < 8 else ("check-circle" if app.nivel_modulo3 > 8 else "laptop-account")
-                    titulo: "8. Simulações Financeiras" if app.nivel_modulo3 >= 8 else "??? (Conclua a Fase 7)"
+                    fase: 8
+                    nivel: app.nivel_modulo3
+                    icone: "laptop-account"
+                    titulo: "Simulações Financeiras"
+                    cor: T.MODULO_3
                     on_release: root.abrir_fase('simulacoes3')
 
-                # --- FASE 9 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo3 < 9
-                    icon: "lock" if app.nivel_modulo3 < 9 else ("check-circle" if app.nivel_modulo3 > 9 else "medal-outline")
-                    titulo: "9. Problemas Investigativos" if app.nivel_modulo3 >= 9 else "??? (Conclua a Fase 8)"
+                    fase: 9
+                    nivel: app.nivel_modulo3
+                    icone: "medal-outline"
+                    titulo: "Problemas Investigativos (OBMF)"
+                    cor: T.MODULO_3
                     on_release: root.abrir_fase('problemas3')
 
-                # --- FASE 10 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo3 < 10
-                    icon: "lock" if app.nivel_modulo3 < 10 else ("check-circle" if app.nivel_modulo3 > 10 else "brain")
-                    titulo: "10. Projeto de Otimização" if app.nivel_modulo3 >= 10 else "??? (Conclua a Fase 9)"
+                    fase: 10
+                    nivel: app.nivel_modulo3
+                    icone: "brain"
+                    titulo: "Projeto de Otimização"
+                    cor: T.MODULO_3
                     on_release: root.abrir_fase('otimizacao3')
 
                 MDSeparator:
-                    height: "20dp"
+                    height: "12dp"
                     color: 0, 0, 0, 0
-                    
+
                 MDRaisedButton:
                     text: "RECOMEÇAR ESTE MÓDULO"
-                    md_bg_color: 0.8, 0.1, 0.1, 1
+                    md_bg_color: T.ERRO
                     pos_hint: {"center_x": .5}
                     size_hint_x: 0.9
                     on_release: app.confirmar_recomecar(3)

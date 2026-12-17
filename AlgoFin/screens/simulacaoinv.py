@@ -30,14 +30,14 @@ class SimulacaoInvScreen(MDScreen):
             "titulo": "MISSÃO 1: O Fundo de Competições",
             "texto": "O Clube precisa montar um fundo para pagar viagens para as olimpíadas. Eles começaram com [b]R$ 500,00[/b] (Capital Inicial) e prometeram depositar [b]R$ 100,00[/b] (Aporte) todo mês.\n\nA uma taxa de [b]2% ao mês[/b], ajuste a máquina para descobrir qual será o Montante Final exato acumulado após [b]12 meses[/b]?",
             "validador": lambda c, a, tx, t: c == 500 and a == 100 and tx == 2 and t == 12,
-            "msg_acerto": "Projeção excelente! O clube investiu R$ 1.700 do próprio bolso e ganhou quase 230 reais totalmente de graça apenas com a força dos juros!"
+            "msg_acerto": "Projeção excelente! O montante é de R$ 1.975,33: o clube depositou R$ 1.700,00 do próprio bolso e os juros acrescentaram R$ 275,33."
         },
         {
             "tipo": "slider",
             "titulo": "MISSÃO 2: O Desafio do Zero",
             "texto": "E se você não tiver NENHUM capital inicial? Ajuste o Capital Inicial para [b]R$ 0,00[/b].\n\nSe você depositar apenas [b]R$ 50,00[/b] por mês, a uma taxa de [b]1% ao mês[/b], em [b]36 meses[/b] (3 anos) quanto você terá juntado no total?",
             "validador": lambda c, a, tx, t: c == 0 and a == 50 and tx == 1 and t == 36,
-            "msg_acerto": "Matemática comprovada! Mesmo começando do zero, a disciplina dos aportes mensais transformou pequenos depósitos em mais de 2.150 reais."
+            "msg_acerto": "Matemática comprovada! Mesmo começando do zero, 36 depósitos de R$ 50,00 (R$ 1.800,00) chegaram a R$ 2.153,84: R$ 353,84 vieram dos juros."
         },
         {
             "tipo": "questao",
@@ -63,12 +63,8 @@ class SimulacaoInvScreen(MDScreen):
         self.carregar_etapa()
         
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + \
-                       Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -190,3 +186,8 @@ class SimulacaoInvScreen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo2'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

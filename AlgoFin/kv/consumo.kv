@@ -1,8 +1,9 @@
+#:import T tema
 #:import brl modelo_financeiro.formata_brl
 <ConsumoScreen>:
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
+        md_bg_color: T.FUNDO
         
         MDTopAppBar:
             title: "3. Consumo Consciente"
@@ -33,7 +34,7 @@
                         
                     MDCard:
                         orientation: 'vertical'
-                        md_bg_color: 0.85, 0.92, 0.98, 1
+                        md_bg_color: T.PRIMARIA_CLARA
                         radius: [0, 20, 20, 20]
                         padding: "16dp"
                         spacing: "8dp"

@@ -1,142 +1,192 @@
-<TopicoCard@MDCard>:
-    orientation: "horizontal"
-    size_hint_y: None
-    height: "80dp"
-    padding: "15dp"
-    spacing: "15dp"
-    radius: [10]
-    
-    # Lógica de Design: Perde a sombra e fica cinza se estiver bloqueado
-    elevation: 1 if not self.disabled else 0
-    ripple_behavior: True if not self.disabled else False
-    md_bg_color: (1, 1, 1, 1) if not self.disabled else (0.9, 0.9, 0.9, 1)
-    
-    icon: ""
-    titulo: ""
-    
-    MDIcon:
-        icon: root.icon
-        font_size: "32sp"
-        theme_text_color: "Custom"
-        # O ícone fica azul se liberado, e cinza se bloqueado
-        text_color: (0.1, 0.4, 0.7, 1) if not root.disabled else (0.6, 0.6, 0.6, 1)
-        pos_hint: {"center_y": .5}
-        
-    MDLabel:
-        text: root.titulo
-        bold: True
-        font_style: "Subtitle2"
-        theme_text_color: "Primary" if not root.disabled else "Secondary"
+#:import T tema
 
 <Modulo1Screen>:
-    # Garante que os cadeados sejam atualizados ao entrar na tela
-    on_pre_enter: root.forcar_atualizacao()
+    md_bg_color: T.FUNDO
 
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
-        
+
         MDTopAppBar:
             title: "Módulo I"
             elevation: 2
-            left_action_items: [["arrow-left", lambda x: setattr(root.manager, 'current', 'inicial')]]
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
 
         ScrollView:
             MDBoxLayout:
                 orientation: 'vertical'
-                padding: "20dp"
+                padding: "16dp"
                 spacing: "12dp"
                 adaptive_height: True
 
+                # --- Cabeçalho do módulo ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "18dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.MODULO_1
+                    elevation: 2
+
+                    MDLabel:
+                        text: "6º e 7º anos"
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Poupança e Pensamento Computacional"
+                        font_style: "H6"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Organize o dinheiro como um algoritmo: orçamento, consumo, porcentagens e os quatro pilares do Pensamento Computacional."
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    BarraProgresso:
+                        fracao: min(1.0, (app.nivel_modulo1 - 1) / 9.0)
+                        cor: T.BRANCO
+                        fundo: 1, 1, 1, 0.3
+
+                    MDLabel:
+                        text: "%d de 9 fases concluídas" % min(9, app.nivel_modulo1 - 1)
+                        font_style: "Caption"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                # --- Atividade sempre disponível ---
+                MDCard:
+                    orientation: "horizontal"
+                    padding: "14dp"
+                    spacing: "14dp"
+                    radius: [T.RAIO_PEQUENO]
+                    size_hint_y: None
+                    height: "92dp"
+                    md_bg_color: T.CARTAO
+                    line_color: T.MODULO_1
+                    elevation: 1
+                    ripple_behavior: True
+                    on_release: root.manager.current = 'poupanca'
+
+                    MDIcon:
+                        icon: "piggy-bank"
+                        font_size: "32sp"
+                        theme_text_color: "Custom"
+                        text_color: T.MODULO_1
+                        pos_hint: {"center_y": .5}
+
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        adaptive_height: True
+                        pos_hint: {"center_y": .5}
+
+                        MDLabel:
+                            text: "Poupança Interativa"
+                            bold: True
+                            font_style: "Subtitle2"
+                            adaptive_height: True
+
+                        MDLabel:
+                            text: "Monte com blocos o algoritmo que junta dinheiro até a meta. Sempre disponível."
+                            font_style: "Caption"
+                            theme_text_color: "Secondary"
+                            adaptive_height: True
+
                 MDLabel:
-                    text: "Fundamentos Iniciais"
-                    font_style: "H6"
+                    text: "Fases (conclua uma para liberar a próxima)"
+                    font_style: "Subtitle1"
                     bold: True
                     adaptive_height: True
-                
-                MDLabel:
-                    text: "Selecione um tópico para acessar o laboratório correspondente."
-                    theme_text_color: "Secondary"
-                    font_style: "Caption"
-                    adaptive_height: True
-                
-                MDSeparator:
-                    height: "10dp"
-                    color: 0, 0, 0, 0
 
-                # ==========================================
-                # A ESCADINHA COM OS SEUS CARTÕES
-                # ==========================================
-                
                 TopicoCard:
-                    icon: "check-circle" if app.nivel_modulo1 > 1 else "calendar-check"
+                    fase: 1
+                    nivel: app.nivel_modulo1
+                    icone: "calendar-check"
                     titulo: "Organização e Planejamento Financeiro"
+                    cor: T.MODULO_1
                     on_release: root.abrir_planejamento()
 
                 TopicoCard:
-                    disabled: app.nivel_modulo1 < 2
-                    icon: "lock" if app.nivel_modulo1 < 2 else ("check-circle" if app.nivel_modulo1 > 2 else "home-group")
-                    titulo: "Orçamento Pessoal e Familiar" if app.nivel_modulo1 >= 2 else "??? (Conclua a Fase 1)"
+                    fase: 2
+                    nivel: app.nivel_modulo1
+                    icone: "home-group"
+                    titulo: "Orçamento Pessoal e Familiar"
+                    cor: T.MODULO_1
                     on_release: root.abrir_orcamento()
 
                 TopicoCard:
-                    disabled: app.nivel_modulo1 < 3
-                    icon: "lock" if app.nivel_modulo1 < 3 else ("check-circle" if app.nivel_modulo1 > 3 else "leaf")
-                    titulo: "Consumo Consciente" if app.nivel_modulo1 >= 3 else "??? (Conclua a Fase 2)"
+                    fase: 3
+                    nivel: app.nivel_modulo1
+                    icone: "leaf"
+                    titulo: "Consumo Consciente"
+                    cor: T.MODULO_1
                     on_release: root.abrir_consumo()
 
-                # --- FASE 4 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo1 < 4
-                    
-                    # A linha abaixo foi atualizada para gerar o "check-circle" quando nivel > 4
-                    icon: "lock" if app.nivel_modulo1 < 4 else ("check-circle" if app.nivel_modulo1 > 4 else "percent")
-                    
-                    titulo: "Porcentagens no Cotidiano" if app.nivel_modulo1 >= 4 else "??? (Conclua a Fase 3)"
+                    fase: 4
+                    nivel: app.nivel_modulo1
+                    icone: "percent"
+                    titulo: "Porcentagens no Cotidiano"
+                    cor: T.MODULO_1
                     on_release: root.abrir_porcentagem()
 
-                # --- FASE 5 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo1 < 5
-                    # A regra abaixo coloca o "check-circle" quando o aluno tiver nível maior que 5!
-                    icon: "lock" if app.nivel_modulo1 < 5 else ("check-circle" if app.nivel_modulo1 > 5 else "sitemap")
-                    titulo: "Algoritmos e Fluxogramas" if app.nivel_modulo1 >= 5 else "??? (Conclua a Fase 4)"
+                    fase: 5
+                    nivel: app.nivel_modulo1
+                    icone: "sitemap"
+                    titulo: "Algoritmos e Fluxogramas"
+                    cor: T.MODULO_1
                     on_release: root.abrir_algoritmos()
 
-                # --- FASE 6 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo1 < 6
-                    icon: "lock" if app.nivel_modulo1 < 6 else ("check-circle" if app.nivel_modulo1 > 6 else "shape-outline")
-                    titulo: "Reconhecimento de Padrões" if app.nivel_modulo1 >= 6 else "??? (Conclua a Fase 5)"
+                    fase: 6
+                    nivel: app.nivel_modulo1
+                    icone: "shape-outline"
+                    titulo: "Reconhecimento de Padrões"
+                    cor: T.MODULO_1
                     on_release: root.abrir_padroes()
 
-                # --- FASE 7 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo1 < 7
-                    icon: "lock" if app.nivel_modulo1 < 7 else ("check-circle" if app.nivel_modulo1 > 7 else "puzzle-outline")
-                    titulo: "Decomposição de Problemas" if app.nivel_modulo1 >= 7 else "??? (Conclua a Fase 6)"
+                    fase: 7
+                    nivel: app.nivel_modulo1
+                    icone: "puzzle-outline"
+                    titulo: "Decomposição de Problemas"
+                    cor: T.MODULO_1
                     on_release: root.abrir_decomposicao()
 
-                # --- FASE 8 ---
                 TopicoCard:
-                    disabled: app.nivel_modulo1 < 8
-                    icon: "lock" if app.nivel_modulo1 < 8 else ("check-circle" if app.nivel_modulo1 > 8 else "filter-outline")
-                    titulo: "Abstração (Filtro de Ruídos)" if app.nivel_modulo1 >= 8 else "??? (Conclua a Fase 7)"
+                    fase: 8
+                    nivel: app.nivel_modulo1
+                    icone: "filter-outline"
+                    titulo: "Abstração (Filtro de Ruídos)"
+                    cor: T.MODULO_1
                     on_release: root.abrir_abstracao()
 
-                # --- FASE 9: DESAFIOS BEBRAS ---
                 TopicoCard:
-                    disabled: app.nivel_modulo1 < 9
-                    icon: "lock" if app.nivel_modulo1 < 9 else ("check-circle" if app.nivel_modulo1 > 9 else "head-lightbulb-outline")
-                    titulo: "9. Desafios Bebras" if app.nivel_modulo1 >= 9 else "??? (Conclua as Fases Anteriores)"
+                    fase: 9
+                    nivel: app.nivel_modulo1
+                    icone: "head-lightbulb-outline"
+                    titulo: "Desafios de Lógica (estilo Bebras)"
+                    cor: T.MODULO_1
                     on_release: root.abrir_bebras()
 
-                # ==========================================
-                # RECOMEÇAR O MÓDULO (com pedido de confirmação)
-                # ==========================================
+                MDSeparator:
+                    height: "12dp"
+                    color: 0, 0, 0, 0
+
                 MDRaisedButton:
                     text: "RECOMEÇAR ESTE MÓDULO"
-                    md_bg_color: 0.8, 0.1, 0.1, 1  # Cor vermelha para destacar
+                    md_bg_color: T.ERRO
                     pos_hint: {"center_x": .5}
                     size_hint_x: 0.9
                     on_release: app.confirmar_recomecar(1)

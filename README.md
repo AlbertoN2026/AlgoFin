@@ -4,6 +4,7 @@ Aplicativo educacional de Matemática Financeira com Pensamento Computacional pa
 
 - `AlgoFin/`: código-fonte do aplicativo (instruções em `AlgoFin/README.md`).
 - `materiais/`: material teórico do Módulo I (PDF), o mesmo aberto pelo aplicativo na fase 1.
-- `conferencia/`: scripts e resultados da conferência dos cálculos (Apêndice B da dissertação), inclusive o teste que compara as tabelas do aplicativo com a referência exata (`test_modelo_app.py`).
+- `conferencia/`: scripts e resultados da conferência dos cálculos (Apêndices B e C da dissertação), inclusive o teste que compara as tabelas do aplicativo com a referência exata (`test_modelo_app.py`) e, desde a v1.3, os testes do banco de questões de olimpíadas e das telas.
+- `NOTAS_V1.3.md`: o que mudou na v1.3 e o que atualizar no texto da dissertação.
 
 Licença: MIT (`AlgoFin/LICENSE`).

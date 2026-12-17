@@ -1,183 +1,175 @@
-<MenuCard@MDCard>:
-    orientation: "vertical"
-    size_hint: 1, None
-    height: "130dp"
-    padding: "12dp"
-    radius: [15]
-    ripple_behavior: True
-    icon: ""
-    text: ""
-    subtext: ""
-    MDIcon:
-        icon: root.icon
-        font_size: "38sp"
-        pos_hint: {"center_x": .5}
-        theme_text_color: "Primary"
-    MDLabel:
-        text: root.text
-        bold: True
-        halign: "center"
-        adaptive_height: True
-    MDLabel:
-        text: root.subtext
-        halign: "center"
-        font_style: "Caption"
-        adaptive_height: True
+#:import T tema
 
 <InicialScreen>:
-    md_bg_color: 0.95, 0.95, 0.97, 1
+    md_bg_color: T.FUNDO
+
     MDBoxLayout:
         orientation: 'vertical'
-        
+
         MDTopAppBar:
             title: "AlgoFin"
             elevation: 2
             left_action_items: [["menu", lambda x: app.root.ids.nav_drawer.set_state("open")]]
-            right_action_items: [["brain", lambda x: None]] # Ícone que representa o Pensamento Computacional
-        
+            right_action_items: [["account-circle", lambda x: setattr(root.manager, 'current', 'perfil'), "Perfil"]]
+
         ScrollView:
             MDBoxLayout:
                 orientation: 'vertical'
                 padding: "16dp"
-                spacing: "20dp"
+                spacing: "16dp"
                 adaptive_height: True
-                
-                # --- CARD DE BOAS VINDAS ---
-                MDCard:
-                    size_hint: 1, None
-                    height: "120dp"
-                    radius: [20]
-                    padding: "16dp"
-                    md_bg_color: app.theme_cls.primary_color
-                    MDBoxLayout:
-                        orientation: 'vertical'
-                        MDLabel:
-                            text: "Bem-vindo,"
-                            theme_text_color: "Custom"
-                            text_color: 1, 1, 1, 0.8
-                            font_style: "Caption"
-                        MDLabel:
-                            text: app.user_name
-                            theme_text_color: "Custom"
-                            text_color: 1, 1, 1, 1
-                            font_style: "H6"
-                            bold: True
 
-                # --- MENU DE FERRAMENTAS E INVESTIGAÇÃO ---
+                # --- Boas-vindas ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "18dp"
+                    spacing: "4dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.PRIMARIA
+                    elevation: 2
+
+                    MDLabel:
+                        text: "Olá,"
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: app.user_name
+                        font_style: "H6"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Matemática Financeira com Pensamento Computacional"
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Moedas: %d" % app.moedas
+                        font_style: "Subtitle2"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.MOEDA
+                        adaptive_height: True
+
+                # --- Acesso rápido ---
+                MDLabel:
+                    text: "Acesso rápido"
+                    font_style: "Subtitle1"
+                    bold: True
+                    adaptive_height: True
+
                 MDGridLayout:
                     cols: 2
                     spacing: "12dp"
                     adaptive_height: True
+
                     MenuCard:
                         icon: "piggy-bank"
-                        text: "Poupança"
-                        subtext: "Cenários de Consumo" 
+                        text: "Poupança Interativa"
+                        subtext: "Algoritmo com blocos"
+                        cor: T.MODULO_1
                         on_release: root.manager.current = 'poupanca'
+
                     MenuCard:
-                        icon: "chart-line"
-                        text: "Juros"
-                        subtext: "Simulações Financeiras" 
+                        icon: "calculator-variant"
+                        text: "Simulador de Juros"
+                        subtext: "Juros, taxas e tabelas"
+                        cor: T.MODULO_3
                         on_release: root.manager.current = 'juros'
+
+                    MenuCard:
+                        icon: "trophy"
+                        text: "Olimpíadas"
+                        subtext: "Questões reais"
+                        cor: T.MOEDA
+                        on_release: root.manager.current = 'desafios'
+
                     MenuCard:
                         icon: "robot-happy"
                         text: "Tutor IA"
-                        subtext: "Apoio Investigativo" 
+                        subtext: "Perguntas que guiam"
+                        cor: T.PRIMARIA
                         on_release: root.manager.current = 'tutor_ia'
-                    MenuCard:
-                        icon: "trophy"
-                        text: "Módulo IV" # Formalizando o 4º Módulo exigido
-                        subtext: "Desafios Integradores" 
-                        on_release: root.manager.current = 'desafios'
 
+                # --- Trilhas modulares ---
                 MDLabel:
-                    text: "Trilhas Modulares"
-                    font_style: "H6"
+                    text: "Trilhas modulares"
+                    font_style: "Subtitle1"
                     bold: True
                     adaptive_height: True
 
-                # ==========================================
-                # MÓDULO I (6º e 7º anos)
-                # ==========================================
-                MDCard:
-                    orientation: "horizontal"
-                    padding: "15dp"
-                    spacing: "15dp"
-                    radius: [15]
-                    elevation: 1
-                    size_hint_y: None
-                    height: "100dp"
+                ModuloCard:
+                    icone: "puzzle-outline"
+                    numero: "Módulo I"
+                    publico: "6º e 7º anos"
+                    titulo: "Poupança e Pensamento Computacional"
+                    detalhe: "Poupança Interativa e 9 fases: orçamento, consumo, algoritmos, padrões, decomposição e abstração. %d de 9 fases concluídas." % min(9, app.nivel_modulo1 - 1)
+                    progresso: min(1.0, (app.nivel_modulo1 - 1) / 9.0)
+                    cor: T.MODULO_1
                     on_release: root.manager.current = 'modulo1'
-                    MDIcon:
-                        icon: "puzzle-outline"
-                        font_size: "40sp"
-                        theme_text_color: "Custom"
-                        text_color: 0.2, 0.6, 0.2, 1
-                        pos_hint: {"center_y": .5}
-                    MDBoxLayout:
-                        orientation: "vertical"
-                        MDLabel:
-                            text: "Módulo I"
-                            bold: True
-                            font_style: "Subtitle1"
-                        MDLabel:
-                            text: "Fundamentos do Pensamento Computacional" #
-                            theme_text_color: "Secondary"
-                            font_style: "Caption"
 
-                # ==========================================
-                # MÓDULO II (8º ano)
-                # ==========================================
-                MDCard:
-                    orientation: "horizontal"
-                    padding: "15dp"
-                    spacing: "15dp"
-                    radius: [15]
-                    elevation: 1
-                    size_hint_y: None
-                    height: "100dp"
+                ModuloCard:
+                    icone: "chart-line"
+                    numero: "Módulo II"
+                    publico: "8º ano"
+                    titulo: "Juros e Descontos"
+                    detalhe: "Simuladores de juros, descontos, inflação e decisões. %d de 9 fases concluídas." % min(9, app.nivel_modulo2 - 1)
+                    progresso: min(1.0, (app.nivel_modulo2 - 1) / 9.0)
+                    cor: T.MODULO_2
                     on_release: root.manager.current = 'modulo2'
-                    MDIcon:
-                        icon: "chart-line"
-                        font_size: "40sp"
-                        theme_text_color: "Custom"
-                        text_color: 0.8, 0.5, 0.1, 1
-                        pos_hint: {"center_y": .5}
-                    MDBoxLayout:
-                        orientation: "vertical"
-                        MDLabel:
-                            text: "Módulo II"
-                            bold: True
-                            font_style: "Subtitle1"
-                        MDLabel:
-                            text: "Modelagem Matemática e Tomada de Decisão" #[cite: 1]
-                            theme_text_color: "Secondary"
-                            font_style: "Caption"
 
-                # ==========================================
-                # MÓDULO III (9º ano)
-                # ==========================================
+                ModuloCard:
+                    icone: "bank-outline"
+                    numero: "Módulo III"
+                    publico: "9º ano"
+                    titulo: "Juros e Amortização"
+                    detalhe: "Juros compostos, SAC e Price, equivalência e algoritmos. %d de 10 fases concluídas." % min(10, app.nivel_modulo3 - 1)
+                    progresso: min(1.0, (app.nivel_modulo3 - 1) / 10.0)
+                    cor: T.MODULO_3
+                    on_release: root.manager.current = 'modulo3'
+
+                ModuloCard:
+                    icone: "trophy-outline"
+                    numero: "Módulo IV"
+                    publico: "6º ao 9º ano"
+                    titulo: "Desafios de Olimpíadas"
+                    detalhe: app.texto_olimpiadas
+                    progresso: app.progresso_olimpiadas
+                    cor: T.MODULO_4
+                    on_release: root.manager.current = 'desafios'
+
+                # --- Materiais ---
                 MDCard:
                     orientation: "horizontal"
-                    padding: "15dp"
-                    spacing: "15dp"
-                    radius: [15]
-                    elevation: 1
+                    padding: "16dp"
+                    spacing: "14dp"
+                    radius: [T.RAIO]
                     size_hint_y: None
-                    height: "100dp"
-                    on_release: root.manager.current = 'modulo3'
+                    height: "72dp"
+                    md_bg_color: T.PRIMARIA_CLARA
+                    elevation: 0
+                    ripple_behavior: True
+                    on_release: root.manager.current = 'materias'
+
                     MDIcon:
-                        icon: "bank"
-                        font_size: "40sp"
+                        icon: "file-document-outline"
+                        font_size: "32sp"
                         theme_text_color: "Custom"
-                        text_color: 0.2, 0.5, 0.8, 1
+                        text_color: T.PRIMARIA
                         pos_hint: {"center_y": .5}
-                    MDBoxLayout:
-                        orientation: "vertical"
-                        MDLabel:
-                            text: "Módulo III"
-                            bold: True
-                            font_style: "Subtitle1"
-                        MDLabel:
-                            text: "Modelagem Computacional Avançada" #[cite: 1]
-                            theme_text_color: "Secondary"
-                            font_style: "Caption"
+
+                    MDLabel:
+                        text: "[b]Materiais de apoio[/b]\nGuias em PDF para estudar a teoria"
+                        markup: True
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: T.PRIMARIA

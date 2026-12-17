@@ -27,7 +27,7 @@ class ComparacaoCenScreen(MDScreen):
         {
             "tipo": "slider",
             "titulo": "MISSÃO 1: O Descolamento",
-            "texto": "O Clube de Matemática de Codó quer investir [b]R$ 1.000,00[/b] a uma taxa de [b]5%[/b].\n\nAjuste o Capital para 1000 e a Taxa para 5. Agora, deslize o Tempo para [b]12 meses[/b]. Qual dos dois cenários gerou mais dinheiro no final de um ano?",
+            "texto": "O Clube de Matemática de Codó quer investir [b]R$ 1.000,00[/b] a uma taxa de [b]5% ao mês[/b].\n\nAjuste o Capital para 1000 e a Taxa para 5. Agora, deslize o Tempo para [b]12 meses[/b]. Qual dos dois cenários gerou mais dinheiro no final de um ano?",
             "validador": lambda c, tx, t: c == 1000 and tx == 5 and t == 12,
             "msg_acerto": "Observação correta! Em 1 ano, os Juros Simples geraram R$ 1.600,00, enquanto os Compostos já decolaram para mais de R$ 1.795,00. A mágica da exponencial começou a agir!"
         },
@@ -40,15 +40,15 @@ class ComparacaoCenScreen(MDScreen):
         },
         {
             "tipo": "questao",
-            "titulo": "QUESTÃO OLITEF / OBMEP",
-            "texto": "(Olimpíada) Ana tem R$ 500,00 e duas opções de investimento que rendem exatos 10% ao mês. A Opção A é em Juros Simples e a Opção B é em Juros Compostos. Se Ana investir o dinheiro por EXATAMENTE 1 MÊS e sacar tudo, qual opção lhe dará mais lucro?",
+            "titulo": "QUESTÃO FINAL (estilo olimpíada)",
+            "texto": "Ana tem R$ 500,00 e duas opções de investimento que rendem exatos 10% ao mês. A Opção A é em Juros Simples e a Opção B é em Juros Compostos. Se Ana investir o dinheiro por EXATAMENTE 1 MÊS e sacar tudo, qual opção lhe dará mais lucro?",
             "opcoes": [
                 "A Opção A, porque juros simples são melhores a curto prazo.",
                 "A Opção B, porque juros compostos são sempre maiores.",
                 "Nenhuma. As duas opções darão exatamente o mesmo lucro de R$ 50,00."
             ],
             "correta": 2,
-            "msg_acerto": "Resposta digna de Medalha de Ouro! Essa é uma pegadinha clássica em provas de Olimpíadas. No primeiro mês (t=1), a base de cálculo é apenas o capital inicial para AMBOS os sistemas, gerando rendimentos idênticos.\n\nProgresso Salvo! Fase 7 Desbloqueada"
+            "msg_acerto": "Resposta digna de Medalha de Ouro! Essa é uma armadilha comum em problemas de olimpíadas. No primeiro mês (t=1), a base de cálculo é apenas o capital inicial para AMBOS os sistemas, gerando rendimentos idênticos.\n\nProgresso Salvo! Fase 7 Desbloqueada"
         }
     ]
 
@@ -61,12 +61,8 @@ class ComparacaoCenScreen(MDScreen):
         self.carregar_etapa()
         
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + \
-                       Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -177,3 +173,8 @@ class ComparacaoCenScreen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo2'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

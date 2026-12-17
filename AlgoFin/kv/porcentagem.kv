@@ -1,7 +1,8 @@
+#:import T tema
 <PorcentagemScreen>:
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
+        md_bg_color: T.FUNDO
         
         MDTopAppBar:
             title: "4. Porcentagens no Cotidiano"
@@ -34,7 +35,7 @@
                         
                     MDCard:
                         orientation: 'vertical'
-                        md_bg_color: 0.85, 0.92, 0.98, 1
+                        md_bg_color: T.PRIMARIA_CLARA
                         radius: [0, 20, 20, 20]
                         padding: "16dp"
                         spacing: "8dp"
@@ -124,7 +125,7 @@
                         height: self.minimum_height
                         padding: "16dp"
                         radius: [10]
-                        md_bg_color: 0.85, 0.92, 0.98, 1
+                        md_bg_color: T.PRIMARIA_CLARA
                         ripple_behavior: True
                         on_release: root.processar_escolha("A")
                         
@@ -144,7 +145,7 @@
                         height: self.minimum_height
                         padding: "16dp"
                         radius: [10]
-                        md_bg_color: 0.85, 0.92, 0.98, 1
+                        md_bg_color: T.PRIMARIA_CLARA
                         ripple_behavior: True
                         on_release: root.processar_escolha("B")
                         

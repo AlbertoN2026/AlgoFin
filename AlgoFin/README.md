@@ -6,11 +6,16 @@ Produto educacional da dissertação *Aplicativo Educacional Integrado para o En
 
 ## Módulos
 
-- **Módulo I – Poupança Interativa:** montagem, com blocos, do algoritmo que junta dinheiro até uma meta.
-- **Módulo II – Juros e Descontos:** juros simples e compostos, descontos.
-- **Módulo III – Juros e Amortização:** tabelas do SAC e do Price.
-- **Módulo IV – Desafios:** problemas inspirados em olimpíadas de Matemática e de Educação Financeira.
+- **Módulo I – Poupança e Pensamento Computacional (6º e 7º anos):** Poupança Interativa (montagem, com blocos, do algoritmo que junta dinheiro até uma meta) e 9 fases: organização financeira, orçamento, consumo, porcentagens, algoritmos, padrões, decomposição, abstração e desafios de lógica no estilo Bebras.
+- **Módulo II – Juros e Descontos (8º ano):** simulador de juros com a evolução mês a mês (simples × compostos), conversor de taxas, descontos (inclusive sucessivos), inflação e decisões; a fase 9 traz questões reais da OLITEF e da OBMF.
+- **Módulo III – Juros e Amortização (9º ano):** tabelas do SAC e do Price, juros compostos, equivalência de capitais, laços e condicionais (imposto de renda com as regras de 2026).
+- **Módulo IV – Desafios de Olimpíadas:** 40 questões, 34 delas de provas reais (OLITEF 2024 e 2025, OBMF 2025.2 e Desafio Bebras 2023 e 2024), com a fonte de cada uma, em formato de dois níveis: o estudante escolhe a alternativa e, depois, a razão que a sustenta. Há simulado, progresso salvo no aparelho e um relatório para o professor com os acertos sustentados por justificativas equivocadas.
 - **Tutor IA:** apoio com perguntas, sem entregar a resposta pronta.
+- **Materiais de apoio:** Guia do Estudante, material teórico do Módulo I e guias de juros e de amortização (PDF).
+
+### Questões de olimpíadas
+
+O banco fica em `data/desafios_olimpicos.json` (formato descrito em `olimpiadas.py`). Os textos das provas (enunciados e alternativas) foram reescritos para uso educacional, com os dados e os gabaritos preservados; cada questão indica a olimpíada, o ano, o nível e o número. Em duas questões da OBMF, uma alternativa foi ajustada porque, na prova, também era verdadeira (o ajuste está anotado na própria questão). Gabaritos: oficiais nas questões da OLITEF; nas da OBMF e do Bebras (cujos arquivos não trazem gabarito), resolvidos e conferidos por teste automatizado (`conferencia/test_olimpiadas.py`). Para acrescentar uma questão, copie um item do JSON, preencha todos os campos e rode os testes: o validador recusa ids repetidos, índices fora da lista e colchetes (que quebram a marcação do Kivy).
 
 ## Como executar no computador
 
@@ -41,7 +46,12 @@ As funções de cálculo do aplicativo ficam em `modelo_financeiro.py`, sem depe
 python -m unittest discover -s conferencia -p "test_*.py" -v
 ```
 
-O teste `conferencia/test_modelo_app.py` compara todas as linhas das tabelas do SAC e do Price exibidas pelo aplicativo, nos cenários C1 a C5, com a implementação de referência exata (`conferencia/motor_referencia.py`).
+O teste `conferencia/test_modelo_app.py` compara todas as linhas das tabelas do SAC e do Price exibidas pelo aplicativo, nos cenários C1 a C5, com a implementação de referência exata (`conferencia/motor_referencia.py`). Desde a v1.3:
+
+- `test_olimpiadas.py` valida o banco do Módulo IV e refaz, em aritmética exata, o cálculo de cada questão com contas;
+- `test_modelo_v13.py` confere a evolução mês a mês (Tabela 6 da dissertação) e o imposto de renda de 2026;
+- `test_estrutura_app.py` confere, sem o Kivy, a sintaxe dos .py e dos .kv, o registro das telas, os destinos de navegação e os ids;
+- `test_telas_simuladas.py` abre todas as telas com um Kivy simulado e percorre o Módulo IV como um estudante.
 
 ## Como gerar o APK
 
@@ -49,6 +59,15 @@ Na aba **Actions** do GitHub, execute o fluxo **Compilar APK AlgoFin**. O APK fi
 
 ## Versões
 
+- **v1.3** — reorganização do Módulo IV e revisão geral (os cálculos das tabelas do SAC e do Price não mudaram):
+  - Módulo IV com questões reais de olimpíadas (OLITEF, OBMF e Bebras), fonte citada, questões de dois níveis (alternativa + justificativa), simulado, progresso salvo (`olimpiadas.json`) e relatório para o professor; a fase 9 do Módulo II passa a usar o mesmo banco;
+  - novo visual: paleta verde-petróleo e coral, sem logotipo (`tema.py`, `icone.png`, `presplash.png`), tela inicial com o progresso de cada módulo, fases com título, situação e cadeado, nomes dos módulos uniformizados, menu lateral com todos os módulos, tela "Materiais de apoio";
+  - desempenho: as telas são criadas sob demanda (antes, as 40 telas e os 40 arquivos .kv eram montados na abertura); a sombra animada em laço dos balões (21 telas) foi retirada e as animações param ao sair da tela; transições de 0,22 s; logotipo de 2048 px (4,4 MB) retirado;
+  - botão "voltar" do Android volta à tela anterior em vez de fechar o aplicativo;
+  - alterações propostas na dissertação (Seção 5.3.2): evolução mês a mês no simulador de juros e descontos sucessivos na fase de descontos;
+  - correções de conteúdo: valores errados em mensagens (juros do Price, juros em 26 anos, idade na simulação de aposentadoria, rendimento da simulação de investimentos), sequência de juros compostos com aportes (464,10), tarefa de lógica com ciclo de dívidas impossível, alternativa ambígua da questão 26 da OBMF, conceito de risco sistêmico, questões autorais rotuladas como de olimpíadas, tabela do imposto de renda desatualizada (agora com as regras de 2026), fase 10 do Módulo III que não registrava a conclusão, fase de consumo concluída mesmo descartando itens essenciais;
+  - link quebrado do guia do SAC corrigido; materiais centralizados em `links.py`; perfil salva o que foi digitado ao sair; tutor envia só as últimas mensagens;
+  - 118 testes automatizados (antes 32), inclusive a conferência dos gabaritos e a execução de todas as telas com um Kivy simulado.
 - **v1.2-defesa** — ajustes encontrados ao aplicar o roteiro de verificação no aparelho (os cálculos não mudaram):
   - perfil: o teclado não abria para editar nome, escola e turma no Android (o Kivy deixa "não focável" o campo criado como somente leitura);
   - símbolos ausentes na fonte do aplicativo (seta e emojis) apareciam como quadrados; o tutor também remove esses símbolos e as crases das respostas;

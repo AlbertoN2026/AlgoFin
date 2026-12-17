@@ -11,6 +11,9 @@ from kivy.metrics import dp
 class DescontosScreen(MDScreen):
     preco_val = NumericProperty(100)
     desconto_val = NumericProperty(0)
+    desconto2_val = NumericProperty(0)       # v1.3: descontos sucessivos
+    desconto_total_calc = NumericProperty(0)
+    fator_calc = NumericProperty(1)
     
     valor_desconto_calc = NumericProperty(0)
     preco_final_calc = NumericProperty(100)
@@ -38,6 +41,13 @@ class DescontosScreen(MDScreen):
             "msg_acerto": "Lógica validada! Para um produto de R$ 800 cair para R$ 600, o desconto foi de R$ 200, o que equivale exatamente a 25% do valor original."
         },
         {
+            "tipo": "slider",
+            "titulo": "MISSÃO 3: Descontos Sucessivos",
+            "texto": "Antes de mexer nos controles, preveja: um produto de [b]R$ 100,00[/b] recebe [b]20% de desconto[/b] e, no caixa, mais [b]10%[/b] sobre o preço já descontado. O desconto total é de 30%?\n\nAjuste o Preço para 100, o 1º desconto para 20 e o 2º desconto para 10 e confira o preço final.",
+            "validador": lambda p, d, d2=0: p == 100 and d == 20 and d2 == 10,
+            "msg_acerto": "Isso mesmo! R$ 100,00 com 20% de desconto viram R$ 80,00; com mais 10% sobre 80, R$ 72,00. O desconto total foi de 28%, e não de 30%: cada desconto é um fator (0,8 × 0,9 = 0,72), e fatores se multiplicam."
+        },
+        {
             "tipo": "questao",
             "titulo": "QUESTÃO FINAL: A Ilusão da Vitrine",
             "texto": "Uma loja de sapatos fez a seguinte promoção de Black Friday: 'Ganhe 20% de desconto hoje e, se pagar no PIX, ganhe MAIS 20% de desconto sobre o valor com desconto!'\n\nIsso significa que o desconto total da loja será de 40%?",
@@ -55,17 +65,14 @@ class DescontosScreen(MDScreen):
         self.etapa_atual = 0
         self.preco_val = 100
         self.desconto_val = 0
+        self.desconto2_val = 0
         self.calcular_resultados()
         self.carregar_etapa()
         
-        # Animação flutuante do Robô
+        # Animação de entrada (curta; sem sombra animada, que pesava no celular)
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + \
-                       Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -114,17 +121,29 @@ class DescontosScreen(MDScreen):
         self.desconto_val = valor
         self.calcular_resultados()
 
+    def atualizar_desconto2(self, valor):
+        self.desconto2_val = valor
+        self.calcular_resultados()
+
     def calcular_resultados(self):
-        # Matemática: Valor Poupado = Preço * (Desconto / 100)
-        self.valor_desconto_calc = self.preco_val * (self.desconto_val / 100)
-        self.preco_final_calc = self.preco_val - self.valor_desconto_calc
+        # Cada desconto é um fator: preço final = preço x (1 - d1) x (1 - d2)
+        self.fator_calc = (1 - self.desconto_val / 100) * (1 - self.desconto2_val / 100)
+        self.preco_final_calc = self.preco_val * self.fator_calc
+        self.valor_desconto_calc = self.preco_val - self.preco_final_calc
+        self.desconto_total_calc = (1 - self.fator_calc) * 100
 
     def validar_missao(self, *args):
         etapa = self.etapas[self.etapa_atual]
-        if etapa["validador"](self.preco_val, self.desconto_val):
+        if self._validar(etapa):
             self.mostrar_popup("Modelagem Correta!", etapa["msg_acerto"], True)
         else:
-            self.mostrar_popup("Divergência", "Os parâmetros não resolvem o problema atual. Ajuste o Preço de Etiqueta e o Desconto corretamente no simulador.", False)
+            self.mostrar_popup("Divergência", "Os parâmetros não resolvem o problema atual. Ajuste o preço e os descontos pedidos na missão (deixe em 0% o desconto que a missão não usa).", False)
+
+    def _validar(self, etapa):
+        # Missões 1 e 2: um único desconto (o 2º precisa estar em 0%)
+        if etapa["titulo"].startswith("MISSÃO 3"):
+            return etapa["validador"](self.preco_val, self.desconto_val, self.desconto2_val)
+        return self.desconto2_val == 0 and etapa["validador"](self.preco_val, self.desconto_val)
 
     def validar_questao(self, index_escolhido):
         etapa = self.etapas[self.etapa_atual]
@@ -165,3 +184,8 @@ class DescontosScreen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo2'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

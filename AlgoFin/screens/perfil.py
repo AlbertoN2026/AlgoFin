@@ -38,5 +38,7 @@ class PerfilScreen(MDScreen):
         ]
 
     def voltar(self):
-        self.edit_mode = False
+        # Se o estudante sair no meio da edição, o que foi digitado é salvo
+        if self.edit_mode:
+            self.toggle_edit()
         self.manager.current = 'inicial'

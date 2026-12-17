@@ -28,20 +28,20 @@ class Simulacoes3Screen(MDScreen):
         {
             "tipo": "slider",
             "titulo": "MISSÃO 1: Testando a Regra dos 4%",
-            "texto": "O Clube de Matemática de Codó decidiu simular um cenário: Um professor se aposenta aos 60 anos com R$ 1.200.000,00 de patrimônio. Ele deseja gastar R$ 4.000,00 por mês (o que dá R$ 48.000 no ano, exatamente 4% do total). O rendimento real é de 4.0%.\n\nRode a simulação e descubra: O dinheiro acaba ou ele atinge a Independência?",
+            "texto": "O Clube de Matemática de Codó decidiu simular um cenário: Um professor se aposenta aos 60 anos com R$ 1.200.000,00 de patrimônio. Ele deseja gastar R$ 4.000,00 por mês (o que dá R$ 48.000 no ano, exatamente 4% do total). O rendimento real é de 4% ao ano.\n\nRode a simulação e descubra: O dinheiro acaba ou ele atinge a Independência?",
             "validador": lambda p, g, r: p == 1200000 and g == 4000 and 3.9 < r < 4.1,
             "msg_acerto": "Simulação perfeita! O painel mostra 'INDEPENDÊNCIA GARANTIDA'. Como ele saca exatamente o que a carteira rende (4%), o dinheiro nunca acaba, sobrevivendo até depois dos 100 anos."
         },
         {
             "tipo": "slider",
             "titulo": "MISSÃO 2: A Ilusão do Novo Rico",
-            "texto": "Alguém ganha na loteria R$ 1.500.000,00 aos 60 anos. Ele acha que está milionário e decide gastar R$ 15.000,00 por mês! O rendimento real é de 5.0% ao ano.\n\nAjuste a máquina e execute a simulação. Em qual idade o dinheiro dele vai zerar?",
+            "texto": "Alguém ganha na loteria R$ 1.500.000,00 aos 60 anos. Ele acha que está milionário e decide gastar R$ 15.000,00 por mês! O rendimento real é de 5% ao ano.\n\nAjuste a máquina e execute a simulação. Em qual idade o dinheiro dele vai zerar?",
             "validador": lambda p, g, r: p == 1500000 and g == 15000 and 4.9 < r < 5.1,
-            "msg_acerto": "Lógica implacável! Apesar de ter um milhão e meio, o gasto de 15 mil reais (12% do patrimônio ao ano) destruiu a carteira. O dinheiro acabou completamente aos 70 anos. Ele voltou à estaca zero!"
+            "msg_acerto": "Lógica implacável! Apesar de ter um milhão e meio, o gasto de 15 mil reais (12% do patrimônio ao ano) destruiu a carteira. Na simulação, o dinheiro acaba aos 71 anos. Ele voltou à estaca zero!"
         },
         {
             "tipo": "questao",
-            "titulo": "QUESTÃO OBMF",
+            "titulo": "QUESTÃO FINAL (estilo olimpíada)",
             "texto": "Com base no motor de simulação, o que determina matematicamente se uma pessoa vai 'quebrar' financeiramente na aposentadoria?",
             "opcoes": [
                 "Ter menos de 2 milhões de reais guardados no banco.",
@@ -62,11 +62,8 @@ class Simulacoes3Screen(MDScreen):
         self.carregar_etapa()
         
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -172,3 +169,8 @@ class Simulacoes3Screen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo3'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

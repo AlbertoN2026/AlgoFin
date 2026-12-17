@@ -29,7 +29,7 @@ class Problemas3Screen(MDScreen):
     etapas = [
         {
             "tipo": "slider",
-            "titulo": "MISSÃO 1: Questão 14 (OBMF)",
+            "titulo": "MISSÃO 1: OBMF 2025.2, Questão 14",
             "texto": "A Livraria Saber tem um Custo Fixo de R$ 7.800 (aluguel/salários). Cada livro custa R$ 20 para ser feito e é vendido por R$ 50.\n\nAjuste as unidades vendidas no painel. Quantos livros exatos eles precisam vender para atingir o Ponto de Equilíbrio (Lucro Líquido = R$ 0,00)?",
             "validador": lambda u: u == 260,
             "msg_acerto": "Lógica exata! A cada livro vendido, a loja ganha R$ 30 livres (Margem de Contribuição). Dividindo o custo fixo de 7.800 por 30, descobrimos que são necessários exatamente 260 livros só para pagar as contas!"
@@ -43,15 +43,15 @@ class Problemas3Screen(MDScreen):
         },
         {
             "tipo": "questao",
-            "titulo": "QUESTÃO 26 (OBMF)",
-            "texto": "Uma empresa vende camisetas por R$ 20. O custo fixo é R$ 500 e o custo para fabricar cada camiseta é R$ 10. Sendo 'x' o número de camisetas, qual equação representa o ponto de equilíbrio (Receita = Custo)?",
+            "titulo": "OBMF 2025.2, Questão 26 (adaptada)",
+            "texto": "Uma empresa vende camisetas por R$ 20,00. O custo fixo é de R$ 500,00 e o custo para fabricar cada camiseta é de R$ 10,00. Sendo x o número de camisetas, qual alternativa traz a equação do ponto de equilíbrio (receita = custo) e a quantidade correta?",
             "opcoes": [
-                "A equação é 20x = 500 - 10x.",
-                "A equação é 20x = 500 + 10x.",
-                "A equação é 20x - 500 = 10x."
+                "20x = 500 - 10x; são necessárias 17 camisetas.",
+                "20x = 500 + 10x; são necessárias 50 camisetas.",
+                "20x - 500 = 10x; são necessárias 25 camisetas."
             ],
             "correta": 1,
-            "msg_acerto": "Medalhista OBMF! A Receita (20x) deve ser igual ao Custo Fixo (500) mais o Custo Variável (10x). Resolvendo: 20x - 10x = 500 -> 10x = 500 -> x = 50 camisetas.\n\nA Fase Final (10) Desbloqueada"
+            "msg_acerto": "Isso! A receita (20x) deve ser igual ao custo fixo (500) mais o custo variável (10x): 20x = 500 + 10x, logo 10x = 500 e x = 50 camisetas. Repare que a equação da alternativa C é equivalente a essa, mas a quantidade (25) está errada.\n\nFase 10 desbloqueada"
         }
     ]
 
@@ -62,11 +62,8 @@ class Problemas3Screen(MDScreen):
         self.carregar_etapa()
         
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -147,3 +144,8 @@ class Problemas3Screen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo3'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

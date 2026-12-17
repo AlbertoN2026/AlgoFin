@@ -8,11 +8,17 @@ from kivy.properties import NumericProperty, StringProperty
 from kivy.animation import Animation
 from kivy.metrics import dp
 
+from modelo_financeiro import TABELA_IR_MENSAL, formata_numero, imposto_renda_mensal
+
 class Condicionais3Screen(MDScreen):
     salario_val = NumericProperty(1000)
     
     condicao_texto = StringProperty("")
+    reducao_texto = StringProperty("")
+    base_calc = NumericProperty(0)
     aliquota_val = NumericProperty(0)
+    imposto_tabela_calc = NumericProperty(0)
+    reducao_calc = NumericProperty(0)
     imposto_calc = NumericProperty(0)
     
     etapa_atual = NumericProperty(0)
@@ -24,28 +30,35 @@ class Condicionais3Screen(MDScreen):
         {
             "tipo": "slider",
             "titulo": "MISSÃO 1: O Bloco de Isenção",
-            "texto": "O algoritmo da Receita tem um 'IF' inicial que perdoa quem ganha pouco. Ajuste seu Salário Bruto para R$ 2.000,00 e veja o painel.\n\nQual bloco de código foi executado e qual foi o imposto gerado?",
+            "texto": "O algoritmo do imposto começa com um IF que isenta as bases de cálculo menores. Ajuste o rendimento para [b]R$ 2.000,00[/b] e observe o painel.\n\nQual bloco de código foi executado e qual foi o imposto?",
             "validador": lambda s: s == 2000,
-            "msg_acerto": "Isso! O computador executou o 'IF (Salario <= 2259)'. Você caiu na faixa de Isenção, a alíquota é 0% e o imposto é zero."
+            "msg_acerto": "Isso! A base de cálculo é 2.000,00 - 607,20 = R$ 1.392,80, menor que R$ 2.428,80: o computador executou o primeiro IF da tabela. Alíquota 0% e imposto zero."
         },
         {
             "tipo": "slider",
-            "titulo": "MISSÃO 2: A Armadilha do Else",
-            "texto": "Agora, vamos simular alguém que ganha bem. Ajuste o seu Salário Bruto para o máximo (R$ 10.000,00).\n\nObserve o painel. Como nenhuma das condições anteriores (IF e ELIFs) era verdadeira, em qual bloco o código caiu?",
+            "titulo": "MISSÃO 2: Dois Blocos em Sequência",
+            "texto": "Ajuste o rendimento para [b]R$ 5.000,00[/b]. Primeiro, a tabela calcula um imposto. Depois, um segundo bloco de decisão aplica a redução da Lei 15.270/2025.\n\nQuanto é o imposto pela tabela? E quanto se paga no final?",
+            "validador": lambda s: s == 5000,
+            "msg_acerto": "Exato! A base de R$ 4.392,80 cai no ELIF de 22,5%, e a tabela dá R$ 312,89. Em seguida, o IF da redução (rendimento até R$ 5.000,00) desconta R$ 312,89, e o imposto final é zero. Um algoritmo pode encadear vários blocos de condicionais."
+        },
+        {
+            "tipo": "slider",
+            "titulo": "MISSÃO 3: A Armadilha do Else",
+            "texto": "Agora simule um rendimento de [b]R$ 10.000,00[/b] (o máximo).\n\nComo nenhuma das condições anteriores (IF e ELIFs) é verdadeira, em quais blocos o código cai?",
             "validador": lambda s: s == 10000,
-            "msg_acerto": "Algoritmo compreendido! Como seu salário não era menor que nenhum dos limites testados, o computador pulou todos os ELIFs e caiu no 'ELSE' (Senão), que é a última condição (27,5% de imposto)!"
+            "msg_acerto": "Algoritmo compreendido! A base (R$ 9.392,80) não satisfaz nenhum IF ou ELIF da tabela, e o computador cai no ELSE (27,5%). Na redução, o rendimento passa de R$ 7.350,00 e também cai no ELSE (sem redução): imposto de R$ 1.674,29."
         },
         {
             "tipo": "questao",
             "titulo": "QUESTÃO DE COMPUTAÇÃO",
-            "texto": "Por que a estrutura ELSE (Senão) não precisa de uma verificação matemática (ex: ELSE Salario > 4664)?",
+            "texto": "Por que o ELSE (senão) da tabela não precisa de um teste próprio (por exemplo, ELSE base > 4.664,68)?",
             "opcoes": [
-                "Porque o computador não sabe fazer contas maiores que 4664.",
-                "Porque o ELSE é uma condição de descarte. Ele captura automaticamente tudo o que foi falso nos IFs e ELIFs anteriores.",
-                "Porque o imposto de renda não cobra de quem ganha mais que o limite."
+                "Porque o computador não sabe fazer contas com valores maiores que 4.664,68.",
+                "Porque o ELSE captura automaticamente tudo o que foi falso nos IFs e ELIFs anteriores.",
+                "Porque o imposto de renda não é cobrado de quem ganha acima do limite."
             ],
             "correta": 1,
-            "msg_acerto": "Medalha de Programador! O ELSE é o famoso 'caso contrário'. Se nenhuma das regras de cima funcionou, o código executa o bloco ELSE por eliminação. É assim que os maiores salários são taxados.\n\nFase 8 Desbloqueada"
+            "msg_acerto": "Medalha de Programador! O ELSE é o 'caso contrário': se nenhuma das condições anteriores foi verdadeira, o código executa o ELSE por eliminação. Por isso a ordem dos testes importa.\n\nFase 8 desbloqueada"
         }
     ]
 
@@ -56,11 +69,8 @@ class Condicionais3Screen(MDScreen):
         self.carregar_etapa()
         
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -76,7 +86,7 @@ class Condicionais3Screen(MDScreen):
         else:
             letras = ["A) ", "B) ", "C) "]
             for i, opt in enumerate(etapa["opcoes"]):
-                card = MDCard(size_hint_y=None, height=dp(80), padding="12dp", radius=[8], md_bg_color=[1, 1, 1, 1], elevation=1, ripple_behavior=True)
+                card = MDCard(size_hint_y=None, height=dp(72), padding="12dp", radius=[8], md_bg_color=[1, 1, 1, 1], elevation=1, ripple_behavior=True)
                 card.bind(on_release=lambda instance, idx=i: self.validar_questao(idx))
                 label = MDLabel(text=f"[b]{letras[i]}[/b] {opt}", markup=True, font_style="Caption", theme_text_color="Primary")
                 card.add_widget(label)
@@ -87,52 +97,32 @@ class Condicionais3Screen(MDScreen):
         self.calcular_resultados()
 
     def calcular_resultados(self):
-        # Transcrição da Tabela do IRPF (Base aproximada 2024 para ensino)
-        salario = self.salario_val
-        deducao = 0
-        
-        # A MÁQUINA DE ESTADOS (Condicionais)
-        if salario <= 2259.20:
-            self.condicao_texto = "IF (Salario <= 2259.20)"
-            self.aliquota_val = 0.0
-            deducao = 0.0
-            
-        elif salario <= 2826.65:
-            self.condicao_texto = "ELIF (Salario <= 2826.65)"
-            self.aliquota_val = 7.5
-            deducao = 169.44
-            
-        elif salario <= 3751.05:
-            self.condicao_texto = "ELIF (Salario <= 3751.05)"
-            self.aliquota_val = 15.0
-            deducao = 381.44
-            
-        elif salario <= 4664.68:
-            self.condicao_texto = "ELIF (Salario <= 4664.68)"
-            self.aliquota_val = 22.5
-            deducao = 662.77
-            
+        # Regras de 2026 (modelo_financeiro.imposto_renda_mensal): tabela
+        # progressiva mensal + redução da Lei 15.270/2025, com o desconto
+        # simplificado de R$ 607,20 no lugar das deduções legais.
+        r = imposto_renda_mensal(self.salario_val)
+        limite = TABELA_IR_MENSAL[r["faixa"]][0]
+        if r["faixa"] == 0:
+            self.condicao_texto = f"IF (base <= {formata_numero(limite)})"
+        elif limite is not None:
+            self.condicao_texto = f"ELIF (base <= {formata_numero(limite)})"
         else:
-            self.condicao_texto = "ELSE (Todas as acima foram falsas)"
-            self.aliquota_val = 27.5
-            deducao = 896.00
-
-        # Cálculo final
-        imposto_bruto = salario * (self.aliquota_val / 100)
-        imposto_liquido = imposto_bruto - deducao
-        
-        # Impede imposto negativo por margem de erro da dedução
-        if imposto_liquido < 0:
-            imposto_liquido = 0
-            
-        self.imposto_calc = imposto_liquido
+            self.condicao_texto = "ELSE (nenhum teste anterior foi verdadeiro)"
+        self.reducao_texto = ("IF (rendimento <= 5.000,00)",
+                              "ELIF (rendimento <= 7.350,00)",
+                              "ELSE (sem redução)")[r["bloco_reducao"]]
+        self.base_calc = r["base"]
+        self.aliquota_val = r["aliquota"]
+        self.imposto_tabela_calc = r["imposto_tabela"]
+        self.reducao_calc = r["reducao"]
+        self.imposto_calc = r["imposto"]
 
     def validar_missao(self, *args):
         etapa = self.etapas[self.etapa_atual]
         if etapa["validador"](self.salario_val):
             self.mostrar_popup("Código Compilado!", etapa["msg_acerto"], True)
         else:
-            self.mostrar_popup("Erro no Input", "Seu salário bruto não corresponde ao que foi pedido na missão. Ajuste o slider e tente compilar novamente.", False)
+            self.mostrar_popup("Erro no Input", "O rendimento não corresponde ao que foi pedido na missão. Ajuste o controle e tente compilar novamente.", False)
 
     def validar_questao(self, index_escolhido):
         etapa = self.etapas[self.etapa_atual]
@@ -168,3 +158,8 @@ class Condicionais3Screen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo3'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

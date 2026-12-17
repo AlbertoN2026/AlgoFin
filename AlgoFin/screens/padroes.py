@@ -39,14 +39,14 @@ class PadroesScreen(MDScreen):
             "titulo": "Etapa 2: A Curva do Investimento",
             "icone": "chart-timeline-variant-shimmer",
             "tit_robo": "Análise de Progressão",
-            "fala_robo": "A Sequência 1 simula dinheiro guardado sem rendimento. A Sequência 2 ilustra Juros Compostos. Identifique o próximo valor da Sequência 2.",
-            "sequencia": "[b]Seq 1 (Linear):[/b] 100 -> 200 -> 300 -> 400\n\n[b]Seq 2 (Composto):[/b] 100 -> 210 -> 331 -> [color=#D32F2F]???[/color]",
-            "opcao_a": "464",
-            "opcao_b": "400",
-            "opcao_c": "431",
+            "fala_robo": "Nas duas sequências, R$ 100,00 são depositados todo mês. Na Sequência 1 o dinheiro não rende; na Sequência 2 o saldo rende 10% ao mês antes de cada novo depósito (juros compostos). Identifique o próximo valor da Sequência 2.",
+            "sequencia": "[b]Seq 1 (sem rendimento):[/b] 100 -> 200 -> 300 -> 400\n\n[b]Seq 2 (10% ao mês):[/b] 100,00 -> 210,00 -> 331,00 -> [color=#D32F2F]???[/color]",
+            "opcao_a": "R$ 464,10",
+            "opcao_b": "R$ 400,00",
+            "opcao_c": "R$ 431,00",
             "resposta_correta": "A",
-            "msg_acerto": "Cálculo exato. O padrão da Sequência 2 demonstra um crescimento exponencial. Esta curva acelerada é o princípio fundamental da rentabilidade dos investimentos a longo prazo.",
-            "msg_erro": "Erro na identificação do padrão. O crescimento composto não é estático. Cada termo é gerado aplicando-se uma taxa multiplicativa ao montante anterior, somada a um novo aporte."
+            "msg_acerto": "Cálculo exato: 331,00 x 1,10 = 364,10, e com o novo depósito de 100 chega-se a 464,10. A regra é sempre a mesma (saldo x 1,10 + 100), e os acréscimos crescem a cada mês: 110, 121, 133,10... Esse é o padrão dos juros compostos com aportes.",
+            "msg_erro": "Erro na identificação do padrão. Cada termo é o anterior multiplicado por 1,10 (10% de rendimento), mais o novo depósito de 100. Confira: 100 x 1,10 + 100 = 210 e 210 x 1,10 + 100 = 331."
         },
         {
             "titulo": "Etapa 3: Sistema SAC",
@@ -69,13 +69,9 @@ class PadroesScreen(MDScreen):
 
         # Ativação das Animações
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + \
-                       Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
 
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_fase(self):
         fase = self.fases_padroes[self.nivel_desafio]
@@ -135,3 +131,8 @@ class PadroesScreen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo1'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

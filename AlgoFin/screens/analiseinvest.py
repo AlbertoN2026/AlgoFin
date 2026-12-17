@@ -44,7 +44,7 @@ class AnaliseInvestScreen(MDScreen):
         },
         {
             "tipo": "questao",
-            "titulo": "QUESTÃO OLITEF / B3",
+            "titulo": "QUESTÃO FINAL (estilo olimpíada)",
             "texto": "Um empresário investiu R$ 100.000,00 e o negócio tem um ROI constante de 25% ao ano. Sem considerar a inflação, qual será o Payback (em anos) desse investimento?",
             "opcoes": [
                 "2 anos.",
@@ -65,11 +65,8 @@ class AnaliseInvestScreen(MDScreen):
         self.carregar_etapa()
         
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -149,3 +146,8 @@ class AnaliseInvestScreen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo3'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

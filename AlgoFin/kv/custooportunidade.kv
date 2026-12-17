@@ -1,8 +1,9 @@
+#:import T tema
 #:import brl modelo_financeiro.formata_brl
 <CustoOportunidadeScreen>:
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
+        md_bg_color: T.FUNDO
 
         MDTopAppBar:
             title: "4. Custo de Oportunidade"
@@ -81,7 +82,7 @@
                     size_hint_y: None
                     height: self.minimum_height
                     radius: [10]
-                    md_bg_color: 0.9, 0.9, 0.95, 1
+                    md_bg_color: T.PRIMARIA_CLARA
                     ripple_behavior: True
                     on_release: root.selecionar_opcao(1)
 
@@ -156,20 +157,20 @@
                     size_hint_y: None
                     height: self.minimum_height
                     radius: [15]
-                    md_bg_color: 0.15, 0.15, 0.2, 1 
+                    md_bg_color: T.TEXTO 
 
                     MDLabel:
                         text: f"ESCOLHA: {root.nome_escolha}"
                         font_style: "Subtitle2"
                         bold: True
                         theme_text_color: "Custom"
-                        text_color: 0.4, 0.8, 1, 1 # Azul claro
+                        text_color: T.SECUNDARIA # Azul claro
                         halign: "center"
                         size_hint_y: None
                         height: self.texture_size[1]
                         
                     MDSeparator:
-                        color: 0.4, 0.4, 0.4, 1
+                        color: T.TEXTO_SUAVE
 
                     MDBoxLayout:
                         orientation: 'horizontal'
@@ -212,7 +213,7 @@
                             height: self.texture_size[1]
 
                     MDSeparator:
-                        color: 0.4, 0.4, 0.4, 1
+                        color: T.TEXTO_SUAVE
 
                     MDBoxLayout:
                         orientation: 'horizontal'
@@ -246,7 +247,7 @@
                     size_hint_y: None
                     height: self.minimum_height
                     radius: [10]
-                    md_bg_color: 1, 0.95, 0.8, 1 
+                    md_bg_color: T.DESTAQUE_CLARO 
 
                     MDLabel:
                         text: root.titulo_missao

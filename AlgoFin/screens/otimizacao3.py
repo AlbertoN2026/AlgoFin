@@ -7,6 +7,7 @@ from kivymd.uix.label import MDLabel
 from kivy.properties import NumericProperty, StringProperty, ListProperty
 from kivy.animation import Animation
 from kivy.metrics import dp
+import tema as T
 
 class Otimizacao3Screen(MDScreen):
     rv_perc = NumericProperty(0)
@@ -35,21 +36,21 @@ class Otimizacao3Screen(MDScreen):
         {
             "tipo": "slider",
             "titulo": "MISSÃO 2: O Limite da Ganância",
-            "texto": "Um outro cliente quer o máximo de retorno possível. Deslize o controle para 100% em Renda Variável.\n\nO que acontece com o Risco Sistêmico e qual o retorno máximo alcançado?",
+            "texto": "Um outro cliente quer o máximo de retorno possível. Deslize o controle para 100% em Renda Variável.\n\nO que acontece com o risco da carteira e qual o retorno máximo alcançado?",
             "validador": lambda rv: rv == 100,
             "msg_acerto": "Alerta Vermelho! Você atingiu o retorno máximo de R$ 2.500, mas o Risco virou EXTREMO. Se a bolsa cair, o cliente perde quase todo o dinheiro. É por isso que otimizar é sobre DIVERSIFICAR (não colocar todos os ovos na mesma cesta)."
         },
         {
             "tipo": "questao",
-            "titulo": "A QUESTÃO FINAL (OBMF)",
+            "titulo": "QUESTÃO FINAL (estilo olimpíada)",
             "texto": "Matematicamente, o que significa diversificar uma carteira de investimentos?",
             "opcoes": [
                 "Aumentar o Retorno para 100% anulando os juros compostos.",
                 "Colocar todo o dinheiro no ativo de maior risco para recuperar as perdas mais rápido.",
-                "Distribuir o capital entre diferentes ativos para diluir o Risco Sistêmico sem abrir mão de um bom retorno."
+                "Distribuir o capital entre diferentes ativos para diluir o risco de cada um, sem abrir mão de um bom retorno."
             ],
             "correta": 2,
-            "msg_acerto": "Resposta de Mestre! Você dominou a base da engenharia financeira. Diversificação é o único 'almoço grátis' do mercado financeiro!\n\nPARABÉNS! VOCÊ ZEROU O MÓDULO III!"
+            "msg_acerto": "Resposta de Mestre! Você dominou a base da engenharia financeira. Diversificar reduz o risco ligado a cada ativo isolado; o risco que atinge o mercado inteiro (risco sistêmico) não desaparece com a diversificação.\n\nPARABÉNS! VOCÊ ZEROU O MÓDULO III!"
         }
     ]
 
@@ -60,11 +61,8 @@ class Otimizacao3Screen(MDScreen):
         self.carregar_etapa()
         
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -104,7 +102,7 @@ class Otimizacao3Screen(MDScreen):
             self.cor_risco = [0.4, 0.8, 0.4, 1] # Verde
         elif self.rv_perc <= 50:
             self.risco_texto = "MODERADO"
-            self.cor_risco = [0.9, 0.7, 0.2, 1] # Amarelo
+            self.cor_risco = T.MOEDA # Amarelo
         elif self.rv_perc <= 80:
             self.risco_texto = "ALTO"
             self.cor_risco = [0.9, 0.5, 0.2, 1] # Laranja
@@ -144,11 +142,17 @@ class Otimizacao3Screen(MDScreen):
             self.etapa_atual += 1
             self.carregar_etapa()
         else:
-            # MARCO HISTÓRICO: MÓDULO 3 CONCLUÍDO. ZEROU O APP!
+            # Módulo III concluído: registra a fase 10 (antes, a conclusão não era salva)
             app = MDApp.get_running_app()
-            # Se quiser, você pode criar uma variável 'jogo_zerado = True' no futuro.
-            app.save_data() 
+            if app.nivel_modulo3 < 11:
+                app.nivel_modulo3 = 11
+            app.save_data()
             self.voltar()
 
     def voltar(self):
         self.manager.current = 'modulo3'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

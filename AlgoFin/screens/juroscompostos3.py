@@ -24,15 +24,15 @@ class JurosCompostos3Screen(MDScreen):
         {
             "tipo": "slider",
             "titulo": "MISSÃO 1: O Primeiro Milhão",
-            "texto": "Use o simulador! Se você guardar R$ 500 por mês, a uma taxa realista de 1.0% ao mês, quantos ANOS vai demorar para você se tornar milionário? (Ajuste o Prazo até o Montante Final ultrapassar R$ 1.000.000,00).",
+            "texto": "Use o simulador! Se você guardar R$ 500 por mês, a uma taxa de 1% ao mês, quantos ANOS vai demorar para você se tornar milionário? (Ajuste o Prazo até o Montante Final ultrapassar R$ 1.000.000,00).",
             # Validador ajustado para aceitar 26 anos e ser flexível com a casa decimal da taxa
             "validador": lambda a, t, anos: a == 500 and 0.9 < t < 1.1 and anos == 26,
-            "msg_acerto": "Incrível! Foram precisos 26 anos. Mas repare: você tirou do seu bolso apenas R$ 156.000. Os outros oitocentos e poucos mil reais foram gerados pura e simplesmente pela força do Expoente (Tempo)!"
+            "msg_acerto": "Incrível! Foram precisos 26 anos. Mas repare: você tirou do bolso R$ 156.000,00 (312 depósitos de R$ 500,00). Os outros R$ 908 mil, aproximadamente, vieram dos juros: é a força do expoente (o tempo)."
         },
         {
             "tipo": "slider",
             "titulo": "MISSÃO 2: O Custo do Atraso",
-            "texto": "Um jovem começa a investir aos 20 anos e para aos 40 (Prazo: 20 anos). Mantenha a taxa em 1.0% e ajuste o Aporte para R$ 1000. Veja quanto ele acumulou no final.\n\nAgora, digamos que você demorou 10 anos a mais (Prazo: 30 anos). Para quanto o valor salta?",
+            "texto": "Um jovem começa a investir aos 20 anos e para aos 40 (Prazo: 20 anos). Mantenha a taxa em 1% ao mês e ajuste o Aporte para R$ 1000. Veja quanto ele acumulou no final.\n\nAgora, digamos que você demorou 10 anos a mais (Prazo: 30 anos). Para quanto o valor salta?",
             "validador": lambda a, t, anos: a == 1000 and 0.9 < t < 1.1 and anos == 30,
             "msg_acerto": "Matemática assustadora! Em 20 anos, o valor era perto de R$ 989 mil. Mas com apenas 10 anos a mais (30 anos), o valor EXPLODE para quase R$ 3,5 milhões! Isso é a curva exponencial agindo."
         },

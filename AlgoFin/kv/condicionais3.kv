@@ -1,9 +1,10 @@
+#:import T tema
 #:import brl modelo_financeiro.formata_brl
 #:import pct modelo_financeiro.formata_percentual
 <Condicionais3Screen>:
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
+        md_bg_color: T.FUNDO
 
         MDTopAppBar:
             title: "7. Estruturas Condicionais"
@@ -39,7 +40,7 @@
                         height: self.texture_size[1]
 
                     MDLabel:
-                        text: "Na computação, usamos IF (Se), ELIF (Senão Se) e ELSE (Senão) para tomar decisões. O Imposto de Renda é um algoritmo condicional: o sistema testa o seu salário faixa por faixa até encontrar em qual regra você se encaixa."
+                        text: "Na computação, usamos IF (se), ELIF (senão, se) e ELSE (senão) para tomar decisões. O Imposto de Renda é um algoritmo condicional: testa a base de cálculo faixa por faixa e, depois, decide se há redução (regras de 2026)."
                         font_style: "Body2"
                         theme_text_color: "Secondary"
                         size_hint_y: None
@@ -66,7 +67,7 @@
                     MDCard:
                         id: card_fala
                         orientation: 'vertical'
-                        md_bg_color: 0.85, 0.92, 0.98, 1
+                        md_bg_color: T.PRIMARIA_CLARA
                         radius: [0, 20, 20, 20]
                         padding: "16dp"
                         spacing: "8dp"
@@ -83,7 +84,7 @@
                             height: self.texture_size[1]
 
                         MDLabel:
-                            text: "Ajuste o seu salário no slider e observe o painel. Veja como a Máquina de Estados muda o caminho do código (Bloco Executado) e aumenta a sua taxa de imposto!"
+                            text: "Ajuste o rendimento no controle e observe o painel: veja qual bloco de código é executado na tabela e qual é executado na redução."
                             font_style: "Caption"
                             theme_text_color: "Secondary"
                             size_hint_y: None
@@ -99,7 +100,7 @@
                     size_hint_y: None
                     height: self.minimum_height
                     radius: [15]
-                    md_bg_color: 0.15, 0.15, 0.2, 1 
+                    md_bg_color: T.TEXTO 
 
                     MDLabel:
                         text: "MEMÓRIA DE PROCESSAMENTO"
@@ -110,12 +111,17 @@
                         size_hint_y: None
                         height: self.texture_size[1]
                         
+                    LinhaPainel:
+                        rotulo: "Base de cálculo (rendimento - 607,20):"
+                        valor: brl(root.base_calc)
+                        cor_valor: 1, 1, 1, 1
+
                     MDBoxLayout:
                         orientation: 'horizontal'
                         size_hint_y: None
                         height: self.minimum_height
                         MDLabel:
-                            text: "Bloco Executado:"
+                            text: "Bloco da tabela:"
                             font_style: "Caption"
                             theme_text_color: "Custom"
                             text_color: 1, 1, 1, 1
@@ -125,7 +131,7 @@
                             text: root.condicao_texto
                             font_style: "Subtitle2"
                             theme_text_color: "Custom"
-                            text_color: 0.4, 0.8, 1, 1 # Azul claro
+                            text_color: T.SECUNDARIA # Azul claro
                             halign: "right"
                             size_hint_y: None
                             height: self.texture_size[1]
@@ -145,13 +151,28 @@
                             text: f"{pct(root.aliquota_val)}"
                             font_style: "Body2"
                             theme_text_color: "Custom"
-                            text_color: 0.9, 0.7, 0.2, 1 
+                            text_color: T.MOEDA 
                             halign: "right"
                             size_hint_y: None
                             height: self.texture_size[1]
 
+                    LinhaPainel:
+                        rotulo: "Imposto pela tabela:"
+                        valor: brl(root.imposto_tabela_calc)
+                        cor_valor: 1, 1, 1, 1
+
+                    LinhaPainel:
+                        rotulo: "Bloco da redução (Lei 15.270/2025):"
+                        valor: root.reducao_texto
+                        cor_valor: T.SECUNDARIA
+
+                    LinhaPainel:
+                        rotulo: "Redução:"
+                        valor: "- " + brl(root.reducao_calc)
+                        cor_valor: 0.5, 0.9, 0.5, 1
+
                     MDSeparator:
-                        color: 0.4, 0.4, 0.4, 1
+                        color: T.TEXTO_SUAVE
 
                     MDBoxLayout:
                         orientation: 'horizontal'
@@ -183,7 +204,7 @@
                     size_hint_y: None
                     height: "60dp"
                     MDLabel:
-                        text: f"Salário Bruto: {brl(root.salario_val)}"
+                        text: f"Rendimento tributável no mês: {brl(root.salario_val)}"
                         font_style: "Caption"
                         bold: True
                     MDSlider:
@@ -203,7 +224,7 @@
                     size_hint_y: None
                     height: self.minimum_height
                     radius: [10]
-                    md_bg_color: 1, 0.95, 0.8, 1 
+                    md_bg_color: T.DESTAQUE_CLARO 
 
                     MDLabel:
                         text: root.titulo_missao

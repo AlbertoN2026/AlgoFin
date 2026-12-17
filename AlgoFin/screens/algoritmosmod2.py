@@ -7,6 +7,7 @@ from kivymd.uix.label import MDLabel
 from kivy.properties import NumericProperty, StringProperty, ListProperty
 from kivy.animation import Animation
 from kivy.metrics import dp
+import tema as T
 
 class AlgoritmosMod2Screen(MDScreen):
     preco_val = NumericProperty(1000)
@@ -31,7 +32,7 @@ class AlgoritmosMod2Screen(MDScreen):
             "titulo": "MISSÃO 1: A Vantagem do Dinheiro",
             "texto": "Um celular custa [b]R$ 1.000,00[/b]. A loja dá [b]10% de desconto[/b] à vista. Se você parcelar em 1x, você pode deixar os 1.000 reais rendendo no banco a [b]2% ao mês[/b].\n\nConfigure os controles para esses valores e veja o Output. O algoritmo mandou pagar à vista ou parcelar?",
             "validador": lambda p, d, r: p == 1000 and d == 10 and r == 2,
-            "msg_acerto": "Lógica exata! Como o desconto da loja (10%) é MAIOR que o rendimento do banco (2%), vale muito mais a pena pagar à vista. Sobrou quase R$ 102 no seu bolso."
+            "msg_acerto": "Lógica exata! Como o desconto da loja (10%) é MAIOR que o rendimento do banco (2%), vale muito mais a pena pagar à vista. No fim do mês, sobram R$ 102,00 com a compra à vista, contra R$ 20,00 com a compra a prazo."
         },
         {
             "tipo": "slider",
@@ -42,7 +43,7 @@ class AlgoritmosMod2Screen(MDScreen):
         },
         {
             "tipo": "questao",
-            "titulo": "QUESTÃO OLITEF",
+            "titulo": "QUESTÃO FINAL (estilo olimpíada)",
             "texto": "Se a taxa de desconto de uma loja for EXATAMENTE IGUAL à taxa de rendimento mensal da sua conta bancária, o que o algoritmo matemático indicará fazer (analisando o prazo de 1 mês)?",
             "opcoes": [
                 "Pagar à vista será melhor.",
@@ -63,12 +64,8 @@ class AlgoritmosMod2Screen(MDScreen):
         self.carregar_etapa()
         
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + \
-                       Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -138,7 +135,7 @@ class AlgoritmosMod2Screen(MDScreen):
             self.veredito_cor = [0.4, 0.8, 0.4, 1] # Verde
         elif self.saldo_prazo_calc > self.saldo_vista_calc:
             self.veredito_texto = "A PRAZO (INVISTA)!"
-            self.veredito_cor = [0.9, 0.7, 0.2, 1] # Amarelo/Laranja
+            self.veredito_cor = T.MOEDA # Amarelo/Laranja
         else:
             self.veredito_texto = "TANTO FAZ"
             self.veredito_cor = [0.8, 0.8, 0.8, 1] # Cinza
@@ -188,3 +185,8 @@ class AlgoritmosMod2Screen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo2'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

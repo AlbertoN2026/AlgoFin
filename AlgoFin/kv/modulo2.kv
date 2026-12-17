@@ -1,8 +1,11 @@
+#:import T tema
+
 <Modulo2Screen>:
+    md_bg_color: T.FUNDO
+
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
-        
+
         MDTopAppBar:
             title: "Módulo II"
             elevation: 2
@@ -11,98 +14,179 @@
         ScrollView:
             MDBoxLayout:
                 orientation: 'vertical'
-                padding: "20dp"
+                padding: "16dp"
                 spacing: "12dp"
                 adaptive_height: True
 
+                # --- Cabeçalho do módulo ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "18dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.MODULO_2
+                    elevation: 2
+
+                    MDLabel:
+                        text: "8º ano"
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Juros e Descontos"
+                        font_style: "H6"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Juros simples e compostos, descontos, inflação e decisões: preveja o resultado antes de executar cada simulação."
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    BarraProgresso:
+                        fracao: min(1.0, (app.nivel_modulo2 - 1) / 9.0)
+                        cor: T.BRANCO
+                        fundo: 1, 1, 1, 0.3
+
+                    MDLabel:
+                        text: "%d de 9 fases concluídas" % min(9, app.nivel_modulo2 - 1)
+                        font_style: "Caption"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                # --- Atividade sempre disponível ---
+                MDCard:
+                    orientation: "horizontal"
+                    padding: "14dp"
+                    spacing: "14dp"
+                    radius: [T.RAIO_PEQUENO]
+                    size_hint_y: None
+                    height: "92dp"
+                    md_bg_color: T.CARTAO
+                    line_color: T.MODULO_2
+                    elevation: 1
+                    ripple_behavior: True
+                    on_release: root.manager.current = 'juros'
+
+                    MDIcon:
+                        icon: "calculator-variant"
+                        font_size: "32sp"
+                        theme_text_color: "Custom"
+                        text_color: T.MODULO_2
+                        pos_hint: {"center_y": .5}
+
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        adaptive_height: True
+                        pos_hint: {"center_y": .5}
+
+                        MDLabel:
+                            text: "Simulador de juros e conversor de taxas"
+                            bold: True
+                            font_style: "Subtitle2"
+                            adaptive_height: True
+
+                        MDLabel:
+                            text: "Montante mês a mês, juros simples e compostos e taxas equivalentes. Sempre disponível."
+                            font_style: "Caption"
+                            theme_text_color: "Secondary"
+                            adaptive_height: True
+
                 MDLabel:
-                    text: "Modelagem e Tomada de Decisão"
-                    font_style: "H6"
+                    text: "Fases (conclua uma para liberar a próxima)"
+                    font_style: "Subtitle1"
                     bold: True
                     adaptive_height: True
-                
-                MDLabel:
-                    text: "Supere os desafios práticos para desbloquear as próximas simulações."
-                    theme_text_color: "Secondary"
-                    font_style: "Caption"
-                    adaptive_height: True
-                
-                MDSeparator:
-                    height: "10dp"
-                    color: 0, 0, 0, 0
 
-                # --- FASE 1: JUROS SIMPLES ---
                 TopicoCard:
-                    icon: "check-circle" if app.nivel_modulo2 > 1 else "chart-line"
-                    titulo: "1. Juros Simples (Simulador)"
+                    fase: 1
+                    nivel: app.nivel_modulo2
+                    icone: "chart-line"
+                    titulo: "Juros Simples (Simulador)"
+                    cor: T.MODULO_2
                     on_release: root.abrir_jurossimples()
 
-                # --- FASE 2: DESCONTOS ---
                 TopicoCard:
-                    disabled: app.nivel_modulo2 < 2
-                    icon: "lock" if app.nivel_modulo2 < 2 else ("check-circle" if app.nivel_modulo2 > 2 else "tag-outline")
-                    titulo: "2. Descontos" if app.nivel_modulo2 >= 2 else "??? (Conclua a Fase 1)"
+                    fase: 2
+                    nivel: app.nivel_modulo2
+                    icone: "tag-outline"
+                    titulo: "Descontos"
+                    cor: T.MODULO_2
                     on_release: root.abrir_descontos()
 
-                # --- FASE 3: INFLAÇÃO ---
                 TopicoCard:
-                    disabled: app.nivel_modulo2 < 3
-                    icon: "lock" if app.nivel_modulo2 < 3 else ("check-circle" if app.nivel_modulo2 > 3 else "trending-up")
-                    titulo: "3. Inflação" if app.nivel_modulo2 >= 3 else "??? (Conclua a Fase 2)"
+                    fase: 3
+                    nivel: app.nivel_modulo2
+                    icone: "trending-up"
+                    titulo: "Inflação"
+                    cor: T.MODULO_2
                     on_release: root.abrir_inflacao()
 
-                # --- FASE 4: PLANEJAMENTO FINANCEIRO ---
                 TopicoCard:
-                    disabled: app.nivel_modulo2 < 4
-                    icon: "lock" if app.nivel_modulo2 < 4 else ("check-circle" if app.nivel_modulo2 > 4 else "clipboard-text-outline")
-                    titulo: "4. Planejamento Financeiro" if app.nivel_modulo2 >= 4 else "??? (Conclua a Fase 3)"
+                    fase: 4
+                    nivel: app.nivel_modulo2
+                    icone: "clipboard-text-outline"
+                    titulo: "Planejamento Financeiro"
+                    cor: T.MODULO_2
                     on_release: root.abrir_planejamento()
 
-                # --- FASE 5: SIMULAÇÃO DE INVESTIMENTOS ---
                 TopicoCard:
-                    disabled: app.nivel_modulo2 < 5
-                    icon: "lock" if app.nivel_modulo2 < 5 else ("check-circle" if app.nivel_modulo2 > 5 else "finance")
-                    titulo: "5. Simulação de Investimentos" if app.nivel_modulo2 >= 5 else "??? (Conclua a Fase 4)"
+                    fase: 5
+                    nivel: app.nivel_modulo2
+                    icone: "finance"
+                    titulo: "Simulação de Investimentos"
+                    cor: T.MODULO_2
                     on_release: root.abrir_simulacao()
 
-                # --- FASE 6: COMPARAÇÃO DE CENÁRIOS ---
                 TopicoCard:
-                    disabled: app.nivel_modulo2 < 6
-                    icon: "lock" if app.nivel_modulo2 < 6 else ("check-circle" if app.nivel_modulo2 > 6 else "scale-balance")
-                    titulo: "6. Comparação de Cenários" if app.nivel_modulo2 >= 6 else "??? (Conclua a Fase 5)"
+                    fase: 6
+                    nivel: app.nivel_modulo2
+                    icone: "scale-balance"
+                    titulo: "Comparação de Cenários"
+                    cor: T.MODULO_2
                     on_release: root.abrir_comparacao()
 
-                # --- FASE 7: ALGORITMOS PARA PROBLEMAS ---
                 TopicoCard:
-                    disabled: app.nivel_modulo2 < 7
-                    icon: "lock" if app.nivel_modulo2 < 7 else ("check-circle" if app.nivel_modulo2 > 7 else "sitemap")
-                    titulo: "7. Algoritmos para Problemas" if app.nivel_modulo2 >= 7 else "??? (Conclua a Fase 6)"
+                    fase: 7
+                    nivel: app.nivel_modulo2
+                    icone: "sitemap"
+                    titulo: "Algoritmos para Problemas"
+                    cor: T.MODULO_2
                     on_release: root.abrir_algoritmos_mod2()
 
-                # --- FASE 8: MODELAGEM COMPUTACIONAL ---
                 TopicoCard:
-                    disabled: app.nivel_modulo2 < 8
-                    icon: "lock" if app.nivel_modulo2 < 8 else ("check-circle" if app.nivel_modulo2 > 8 else "laptop")
-                    titulo: "8. Modelagem Computacional" if app.nivel_modulo2 >= 8 else "??? (Conclua a Fase 7)"
+                    fase: 8
+                    nivel: app.nivel_modulo2
+                    icone: "laptop"
+                    titulo: "Modelagem Computacional"
+                    cor: T.MODULO_2
                     on_release: root.abrir_modelagem()
 
-                # --- FASE 9: PROBLEMAS OLITEF E OBMF ---
                 TopicoCard:
-                    disabled: app.nivel_modulo2 < 9
-                    icon: "lock" if app.nivel_modulo2 < 9 else ("check-circle" if app.nivel_modulo2 > 9 else "trophy-outline")
-                    titulo: "9. Desafios OLITEF e OBMF" if app.nivel_modulo2 >= 9 else "??? (Conclua a Fase 8)"
+                    fase: 9
+                    nivel: app.nivel_modulo2
+                    icone: "trophy-outline"
+                    titulo: "Questões da OLITEF e da OBMF"
+                    cor: T.MODULO_2
                     on_release: root.abrir_olitef()
 
-                # ==========================================
-                # BOTÃO DE TESTE PARA DESENVOLVEDOR (ZERAR)
-                # ==========================================
                 MDSeparator:
-                    height: "20dp"
+                    height: "12dp"
                     color: 0, 0, 0, 0
-                    
+
                 MDRaisedButton:
                     text: "RECOMEÇAR ESTE MÓDULO"
-                    md_bg_color: 0.8, 0.1, 0.1, 1
+                    md_bg_color: T.ERRO
                     pos_hint: {"center_x": .5}
                     size_hint_x: 0.9
                     on_release: app.confirmar_recomecar(2)

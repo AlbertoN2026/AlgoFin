@@ -14,6 +14,7 @@ from kivymd.uix.label import MDLabel
 from kivymd.uix.snackbar import Snackbar
 from kivymd.uix.spinner import MDSpinner
 from kivymd.uix.textfield import MDTextField
+import tema as T
 
 # URL da API do Gemini (sem chave: a chave é lida fora do código, por config_segura.py)
 URL_IA = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent"
@@ -23,6 +24,9 @@ MSG_SEM_CHAVE = ("O tutor está desativado neste aparelho porque a chave de aces
 # Emojis e símbolos que a fonte do aplicativo (Roboto) não tem apareceriam como
 # quadrados; setas viram "->" e o restante é removido da resposta do tutor.
 SEM_GLIFO = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]")
+
+# Quantas mensagens (do estudante e do tutor) vão em cada pedido ao serviço
+MAX_MENSAGENS_HISTORICO = 11  # ímpar: o recorte começa por uma pergunta do estudante
 
 MSG_SEM_INTERNET = ("Não consegui falar com o tutor: o aparelho parece estar sem "
                     "internet. Os outros módulos do AlgoFin funcionam normalmente.")
@@ -77,7 +81,7 @@ class TutorScreen(MDScreen):
         # ==========================================================
         contexto_pedagogico = (
             "Atue ESTRITAMENTE como um Tutor Cognitivo Socrático do aplicativo AlgoFin. "
-            "Seu público são alunos do 9º ano. O seu objetivo é ensinar Matemática Financeira (Juros, Poupança, SAC) "
+            "Seu público são estudantes dos anos finais do Ensino Fundamental (6º ao 9º ano). O seu objetivo é ensinar Matemática Financeira (Juros, Poupança, SAC) "
             "integrada ao Pensamento Computacional (Loops, Variáveis, Algoritmos). "
             "REGRAS ABSOLUTAS: "
             "1. NUNCA dê a resposta numérica final pronta. Seu papel é ser um 'andaime cognitivo'. "
@@ -96,12 +100,13 @@ class TutorScreen(MDScreen):
         self.historico.append({"role": "user", "parts": [{"text": msg}]})
 
         # Estrutura completa da requisição (só o texto da conversa: o perfil
-        # do estudante — nome, escola, turma — não é enviado)
+        # do estudante — nome, escola, turma — não é enviado). Enviam-se só as
+        # últimas mensagens: a requisição não cresce sem limite numa aula longa.
         payload = {
             "system_instruction": {
                 "parts": [{"text": contexto_pedagogico}]
             },
-            "contents": self.historico
+            "contents": self.historico[-MAX_MENSAGENS_HISTORICO:]
         }
 
         try:
@@ -163,7 +168,7 @@ class TutorScreen(MDScreen):
         self.adicionar_balao("Tutor IA", texto, "left")
 
     def adicionar_balao(self, autor, texto, lado):
-        cor = (0.9, 0.9, 1, 1) if lado == "right" else (1, 1, 1, 1)
+        cor = T.PRIMARIA_CLARA if lado == "right" else (1, 1, 1, 1)
 
         card = MDCard(
             orientation="vertical",

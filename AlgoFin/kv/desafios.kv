@@ -1,95 +1,99 @@
+#:import T tema
+
 <DesafiosScreen>:
+    md_bg_color: T.FUNDO
+
     MDBoxLayout:
-        orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
-        
+        orientation: "vertical"
+
         MDTopAppBar:
             title: "Módulo IV: Olimpíadas"
             elevation: 2
             left_action_items: [["arrow-left", lambda x: root.voltar()]]
+            right_action_items: [["clipboard-text-outline", lambda x: root.abrir_relatorio()], ["restore", lambda x: root.confirmar_zerar()]]
 
         ScrollView:
             MDBoxLayout:
-                orientation: 'vertical'
-                padding: "20dp"
-                spacing: "20dp"
-                size_hint_y: None
-                height: self.minimum_height
+                orientation: "vertical"
+                padding: "16dp"
+                spacing: "14dp"
+                adaptive_height: True
 
-                # --- CARD 1: TEMA E ORIGEM ---
+                # --- Cabeçalho: progresso do estudante ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "18dp"
+                    spacing: "8dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.PRIMARIA
+                    elevation: 2
+
+                    MDLabel:
+                        text: "Questões reais de olimpíadas"
+                        font_style: "H6"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.resumo_texto
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    BarraProgresso:
+                        fracao: root.fracao_resolvida
+                        cor: T.MOEDA
+                        fundo: 1, 1, 1, 0.25
+
+                    MDLabel:
+                        text: root.moedas_texto
+                        font_style: "Caption"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.MOEDA
+                        adaptive_height: True
+
+                MDLabel:
+                    text: "Escolha por onde começar"
+                    font_style: "Subtitle1"
+                    bold: True
+                    adaptive_height: True
+
+                MDBoxLayout:
+                    id: lista_competicoes
+                    orientation: "vertical"
+                    spacing: "10dp"
+                    adaptive_height: True
+
+                # --- Como funciona (questões de dois níveis) ---
                 MDCard:
                     orientation: "vertical"
                     padding: "16dp"
-                    radius: [15]
+                    spacing: "6dp"
+                    radius: [T.RAIO]
                     size_hint_y: None
                     height: self.minimum_height
-                    md_bg_color: 0.1, 0.5, 0.8, 0.1
-                    
+                    md_bg_color: T.DESTAQUE_CLARO
+                    elevation: 0
+
                     MDLabel:
-                        id: lbl_origem
-                        text: "Carregando..."
-                        font_style: "Caption"
-                        bold: True
-                        theme_text_color: "Primary"
-                        size_hint_y: None
-                        height: self.texture_size[1]
-                    
-                    MDLabel:
-                        id: lbl_tema
-                        text: "Carregando..."
+                        text: "Como funciona"
                         font_style: "Subtitle2"
-                        theme_text_color: "Secondary"
-                        size_hint_y: None
-                        height: self.texture_size[1]
+                        bold: True
+                        adaptive_height: True
 
-                # --- CARD 2: A PERGUNTA ---
-                MDCard:
-                    orientation: "vertical"
-                    padding: "20dp"
-                    radius: [15]
-                    size_hint_y: None
-                    height: self.minimum_height
-                    elevation: 1
-                    
                     MDLabel:
-                        id: lbl_pergunta
-                        text: "Procurando questões no banco de dados..."
-                        font_style: "Body1"
-                        size_hint_y: None
-                        height: self.texture_size[1]
+                        text: "1. Leia o enunciado e escolha a alternativa.\n2. Escolha a razão que justifica a sua escolha.\n3. Leia o retorno: ele explica a resposta.\nA questão só conta como resolvida quando a alternativa e a justificativa estão corretas. Antes de calcular, faça uma previsão no caderno."
+                        font_style: "Body2"
+                        adaptive_height: True
 
-                # --- ÁREA DINÂMICA: OPÇÕES DE RESPOSTA ---
-                MDBoxLayout:
-                    id: box_opcoes
-                    orientation: 'vertical'
-                    spacing: "10dp"
-                    size_hint_y: None
-                    height: self.minimum_height
-
-                # --- CARD 3: FEEDBACK E DICA DA IA ---
-                MDLabel:
-                    id: lbl_feedback
-                    text: ""
-                    halign: "center"
-                    size_hint_y: None
-                    height: self.texture_size[1]
-
-                # --- BOTÕES DE AÇÃO ---
-                MDBoxLayout:
-                    spacing: "10dp"
-                    size_hint_y: None
-                    height: self.minimum_height
-                    
-                    MDFillRoundFlatButton:
-                        text: "DICA DA TEORIA"
-                        icon: "robot-outline"
-                        size_hint_x: 0.5
-                        md_bg_color: 0.8, 0.5, 0.1, 1
-                        on_release: root.mostrar_dica()
-
-                    MDFillRoundFlatButton:
-                        text: "PRÓXIMA"
-                        icon: "arrow-right"
-                        size_hint_x: 0.5
-                        md_bg_color: 0.2, 0.6, 0.2, 1
-                        on_release: root.proxima_questao()
+                    MDLabel:
+                        text: "Os enunciados das provas foram reescritos e trazem a fonte (olimpíada, ano, nível e número da questão)."
+                        font_style: "Caption"
+                        theme_text_color: "Secondary"
+                        adaptive_height: True

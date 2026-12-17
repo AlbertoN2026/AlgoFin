@@ -2,11 +2,23 @@
 
 # 1. Configurações Básicas
 title = AlgoFin
+# package.name e package.domain foram mantidos para que a v1.3 atualize a versão
+# já instalada nos aparelhos (mudá-los cria outro aplicativo e o progresso salvo
+# não acompanha). Para uma publicação nova, prefira algo como br.unicamp.algofin.
 package.name = algofinteste
 package.domain = br.com.aldair
 source.dir = .
 source.include_exts = py,png,jpg,kv,json
-version = 1.2
+# Arquivos que não vão para o aparelho
+source.exclude_dirs = __pycache__, bin, .buildozer
+# O logotipo antigo não entra no APK, mesmo que o arquivo continue no repositório
+source.exclude_patterns = logo.png
+version = 1.3
+
+# Ícone do aplicativo (512 x 512) e tela de abertura, sem logotipo
+icon.filename = %(source.dir)s/icone.png
+presplash.filename = %(source.dir)s/presplash.png
+android.presplash_color = #F5F7F6
 
 # 2. Requisitos: Limpos e Sem Travas de Versão do Python
 requirements = python3,kivy==2.3.0,kivymd==1.1.1,requests,urllib3,certifi,idna,charset-normalizer

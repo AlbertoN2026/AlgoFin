@@ -25,20 +25,20 @@ class EquivalenciaScreen(MDScreen):
         {
             "tipo": "slider",
             "titulo": "MISSÃO 1: O Abatimento Justo",
-            "texto": "O Clube de Matemática tem um boleto de R$ 5.000 para pagar daqui a 12 meses. Eles decidiram pagar hoje!\n\nAjuste o Valor Futuro para 5000, o Tempo para 12 meses e considere a Taxa de Juros do mercado como 2.0%. Qual deve ser o valor matemático JUSTO cobrado hoje?",
+            "texto": "O Clube de Matemática tem um boleto de R$ 5.000 para pagar daqui a 12 meses. Eles decidiram pagar hoje!\n\nAjuste o Valor Futuro para 5000, o Tempo para 12 meses e considere a taxa de juros do mercado de 2% ao mês. Qual deve ser o valor matemático JUSTO cobrado hoje?",
             "validador": lambda d, t, m: d == 5000 and 1.9 < t < 2.1 and m == 12,
             "msg_acerto": "Lógica exata! Retirando os juros embutidos (desconto racional composto), os R$ 5.000 daqui a 1 ano equivalem a cerca de R$ 3.942 pagos hoje."
         },
         {
             "tipo": "slider",
             "titulo": "MISSÃO 2: A Pegadinha do Banco",
-            "texto": "Você tem um financiamento de R$ 10.000 para pagar em 6 meses (Antecipação: 6). A taxa do contrato é de 3.0% ao mês.\n\nO banco liga oferecendo um 'super desconto': 'Pague hoje por R$ 9.000,00'. Ajuste a máquina. Esse acordo é bom para você?",
+            "texto": "Você tem um financiamento de R$ 10.000 para pagar em 6 meses (Antecipação: 6). A taxa do contrato é de 3% ao mês.\n\nO banco liga oferecendo um 'super desconto': 'Pague hoje por R$ 9.000,00'. Ajuste a máquina. Esse acordo é bom para você?",
             "validador": lambda d, t, m: d == 10000 and 2.9 < t < 3.1 and m == 6,
             "msg_acerto": "Visão crítica! O painel mostra que o valor justo seria em torno de R$ 8.374. O banco está fingindo te dar um desconto, mas na verdade está cobrando mais do que a dívida vale hoje!"
         },
         {
             "tipo": "questao",
-            "titulo": "QUESTÃO OLITEF",
+            "titulo": "QUESTÃO FINAL (estilo olimpíada)",
             "texto": "Ao utilizarmos a equivalência de capitais para trazer um Valor Futuro para o Presente, o que acontece com o Valor Presente se a Taxa de Juros (i) da economia aumentar muito?",
             "opcoes": [
                 "O Valor Presente fica MAIOR, encarecendo a dívida hoje.",
@@ -59,11 +59,8 @@ class EquivalenciaScreen(MDScreen):
         self.carregar_etapa()
         
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -148,3 +145,8 @@ class EquivalenciaScreen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo3'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

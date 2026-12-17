@@ -44,7 +44,7 @@ class AlgoritmosScreen(MDScreen):
             "blocos_corretos": [
                 "1. Inserir o cartão no terminal",
                 "2. Digitar a senha de autenticação",
-                "3. Verificar se o saldo é maior que o valor solicitado",
+                "3. Verificar se o saldo cobre o valor solicitado",
                 "4. Liberar as notas de dinheiro"
             ],
             "msg_acerto": "Fluxo Otimizado! Você compreendeu a estrutura condicional (IF/THEN). O dinheiro só é liberado após a validação do saldo.",
@@ -100,12 +100,8 @@ class AlgoritmosScreen(MDScreen):
         anim_entrada = Animation(opacity=1, duration=0.5)
         
         # Animação de flutuação (Aumenta e diminui a sombra do cartão simulando altura)
-        anim_flutuar = Animation(elevation=4, duration=1.2, transition='in_out_sine') + \
-                       Animation(elevation=1, duration=1.2, transition='in_out_sine')
-        anim_flutuar.repeat = True
         
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_fase(self):
         fase = self.fases_algoritmo[self.nivel_desafio]
@@ -177,7 +173,7 @@ class AlgoritmosScreen(MDScreen):
 
     def adicionar_a_sequencia(self, texto_bloco, widget_card):
         # Animação 2: O bloco dá um 'pulo' visual ao ser tocado
-        anim_pulo = Animation(elevation=3, duration=0.1) + Animation(elevation=1, duration=0.1)
+        anim_pulo = Animation(opacity=0.6, duration=0.08) + Animation(opacity=1, duration=0.08)
         anim_pulo.start(widget_card)
         
         if texto_bloco not in self.sequencia_aluno:
@@ -250,3 +246,8 @@ class AlgoritmosScreen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo1'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

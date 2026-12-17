@@ -1,9 +1,10 @@
+#:import T tema
 #:import brl modelo_financeiro.formata_brl
 #:import pct modelo_financeiro.formata_percentual
 <JurosSimplesScreen>:
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
+        md_bg_color: T.FUNDO
 
         MDTopAppBar:
             title: "1. Modelagem: Juros Simples"
@@ -72,7 +73,7 @@
                     MDCard:
                         id: card_fala
                         orientation: 'vertical'
-                        md_bg_color: 0.85, 0.92, 0.98, 1
+                        md_bg_color: T.PRIMARIA_CLARA
                         radius: [0, 20, 20, 20]
                         padding: "16dp"
                         spacing: "8dp"
@@ -104,7 +105,7 @@
                     size_hint_y: None
                     height: self.minimum_height
                     radius: [15]
-                    md_bg_color: 0.15, 0.15, 0.2, 1 
+                    md_bg_color: T.TEXTO 
 
                     MDLabel:
                         text: "PAINEL DE PROJEÇÃO"
@@ -133,7 +134,7 @@
                             halign: "right"
 
                     MDSeparator:
-                        color: 0.4, 0.4, 0.4, 1
+                        color: T.TEXTO_SUAVE
 
                     MDBoxLayout:
                         orientation: 'horizontal'
@@ -149,7 +150,7 @@
                             font_style: "H6"
                             bold: True
                             theme_text_color: "Custom"
-                            text_color: 0.3, 0.6, 1, 1 
+                            text_color: T.PRIMARIA 
                             halign: "right"
 
                 # Sliders Interativos
@@ -208,7 +209,7 @@
                     size_hint_y: None
                     height: self.minimum_height
                     radius: [10]
-                    md_bg_color: 1, 0.95, 0.8, 1 
+                    md_bg_color: T.DESTAQUE_CLARO 
 
                     MDLabel:
                         text: root.titulo_missao

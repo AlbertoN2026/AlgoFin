@@ -30,16 +30,16 @@ class AmortizacaoScreen(MDScreen):
         {
             "tipo": "slider",
             "titulo": "MISSÃO 1: Quem paga mais juros?",
-            "texto": "Simule a compra de um imóvel financiando R$ 300.000,00. Ajuste a taxa para 1.0% ao mês e o prazo para 360 meses (30 anos).\n\nOlhe no painel: Qual dos dois sistemas cobra MENOS juros no total e qual cobra MAIS?",
+            "texto": "Simule a compra de um imóvel financiando R$ 300.000,00. Ajuste a taxa para 1% ao mês e o prazo para 360 meses (30 anos).\n\nOlhe no painel: Qual dos dois sistemas cobra MENOS juros no total e qual cobra MAIS?",
             "validador": lambda f, t, p: f == 300000 and 0.9 < t < 1.1 and p == 360,
-            "msg_acerto": "Lógica exata! A Tabela SAC cobrou R$ 541 mil de juros. Já a Tabela Price cobrou R$ 745 mil. A SAC é sempre mais barata a longo prazo!"
+            "msg_acerto": "Lógica exata! No SAC, os juros somam R$ 541.500,00; no Price, cerca de R$ 810.901,60. Para a mesma taxa e o mesmo prazo, o SAC paga menos juros no total, porque o saldo devedor cai mais depressa no início."
         },
         {
             "tipo": "slider",
             "titulo": "MISSÃO 2: A Armadilha da Parcela",
-            "texto": "Mantenha os mesmos R$ 300.000 a 1.0% em 360x.\nSe a Tabela SAC é muito mais barata no final, por que a maioria das pessoas escolhe a Tabela Price? Olhe para o valor da '1ª Parcela' de cada um.",
+            "texto": "Mantenha os mesmos R$ 300.000,00 a 1% ao mês em 360 meses.\nSe o SAC paga menos juros no total, por que tantas pessoas escolhem o Price? Olhe para o valor da '1ª Parcela' de cada um.",
             "validador": lambda f, t, p: f == 300000 and 0.9 < t < 1.1 and p == 360,
-            "msg_acerto": "Visão crítica! A 1ª parcela do SAC (R$ 3.833) é muito mais cara que a do Price (R$ 3.086). Os bancos usam a Tabela Price para 'caber' a parcela no salário do cliente, mas ele acaba pagando muito mais juros no total."
+            "msg_acerto": "Visão crítica! A 1ª parcela do SAC (R$ 3.833,33) é bem mais alta que a do Price (R$ 3.085,84). O Price faz a parcela inicial caber melhor no orçamento, mas o total de juros fica maior. Qual é melhor depende da situação de quem decide."
         },
         {
             "tipo": "questao",
@@ -64,11 +64,8 @@ class AmortizacaoScreen(MDScreen):
         self.carregar_etapa()
         
         self.ids.balao_robo.opacity = 0
-        anim_entrada = Animation(opacity=1, duration=0.6)
-        anim_flutuar = Animation(elevation=4, duration=1.5, transition='in_out_sine') + Animation(elevation=1, duration=1.5, transition='in_out_sine')
-        anim_flutuar.repeat = True
+        anim_entrada = Animation(opacity=1, duration=0.3)
         anim_entrada.start(self.ids.balao_robo)
-        anim_flutuar.start(self.ids.card_fala)
 
     def carregar_etapa(self):
         etapa = self.etapas[self.etapa_atual]
@@ -166,3 +163,8 @@ class AmortizacaoScreen(MDScreen):
 
     def voltar(self):
         self.manager.current = 'modulo3'
+
+    def on_leave(self, *args):
+        # v1.3: interrompe a animação contínua do balão ao sair da tela; antes ela
+        # seguia rodando (e se acumulava a cada visita), gastando processamento
+        Animation.cancel_all(self.ids.card_fala)

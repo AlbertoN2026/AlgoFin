@@ -8,6 +8,9 @@ from kivymd.uix.label import MDLabel
 from kivy.properties import NumericProperty, StringProperty
 from kivy.metrics import dp
 
+import tema as T
+from screens.componentes import cartao, rotulo
+
 class BebrasScreen(MDScreen):
     questao_atual_idx = NumericProperty(0)
     titulo_fase = StringProperty("")
@@ -16,7 +19,8 @@ class BebrasScreen(MDScreen):
     dialog = None
     prova_sorteada = []
 
-    # Banco de Dados de Desafios Integradores (Baseado na Lógica do Bebras 2023)
+    # Desafios de lógica no estilo do Desafio Bebras (autorais, com contexto
+    # financeiro). As tarefas reais do Bebras estão no Módulo IV.
     banco_questoes = [
         {
             "titulo": "O Mistério dos Tubos de Moedas",
@@ -42,14 +46,14 @@ class BebrasScreen(MDScreen):
         },
         {
             "titulo": "A Rota do Dinheiro",
-            "enunciado": "Um auditor precisa resolver as dívidas de três bancos fazendo uma [b]única viagem[/b] e carregando uma maleta. Ao visitar um banco, ele entrega o dinheiro que está na maleta e recolhe a dívida para o próximo.\n\nDívidas na mesa:\n• O Banco A deve ao Banco C.\n• O Banco B deve ao Banco A.\n• O Banco C deve ao Banco B.\n\nComeçando com a maleta vazia, qual é a ordem de visita para resolver tudo passando [b]apenas uma vez[/b] em cada banco?",
+            "enunciado": "Um auditor precisa resolver as dívidas de três bancos fazendo uma [b]única viagem[/b] e carregando uma maleta. Ao visitar um banco, ele entrega o dinheiro da maleta que é desse banco e recolhe o pagamento que esse banco deve fazer.\n\nDívidas na mesa:\n• O Banco A deve ao Banco C.\n• O Banco C deve ao Banco B.\n• O Banco B não deve a ninguém.\n\nComeçando com a maleta vazia, qual é a ordem de visita para resolver tudo passando [b]apenas uma vez[/b] em cada banco?",
             "opcoes": [
                 {"texto": "Visitar B, depois C, depois A.", "correta": False},
                 {"texto": "Visitar A, depois C, depois B.", "correta": True},
                 {"texto": "Visitar C, depois B, depois A.", "correta": False},
                 {"texto": "A ordem não importa.", "correta": False}
             ],
-            "explicacao": "Roteamento validado! Ao visitar A, a maleta pega o dinheiro para o Banco C. Ele visita C, entrega o dinheiro e pega o de B. Visita B, entrega o dinheiro e pega o de A, finalizando a cadeia com sucesso."
+            "explicacao": "Roteamento validado! Em A, o auditor recolhe o pagamento destinado a C. Em C, entrega esse dinheiro e recolhe o pagamento destinado a B. Em B, entrega o dinheiro, e todas as dívidas ficam quitadas. Começar por B ou por C deixaria um pagamento na maleta para um banco já visitado."
         },
         {
             "titulo": "Mapa de Fiadores",
@@ -69,20 +73,20 @@ class BebrasScreen(MDScreen):
                 {"texto": "Renda Variável.", "correta": False},
                 {"texto": "Ações.", "correta": False},
                 {"texto": "Tesouro Direto.", "correta": True},
-                {"texto": "Conta Central.", "correta": False}
+                {"texto": "Conta Principal.", "correta": False}
             ],
             "explicacao": "Trilha processada! O primeiro comando 'E' leva o capital para a Renda Fixa. O segundo comando 'D' roteia esse capital diretamente para o Tesouro Direto."
         },
         {
             "titulo": "A Máquina de Senhas",
-            "enunciado": "O banco usa três máquinas de segurança que alteram a sua senha passo a passo para evitar invasões.\n\n• [b]Máquina 1:[/b] Adiciona o símbolo '#' no final da palavra.\n• [b]Máquina 2:[/b] Inverte a palavra de trás para frente.\n• [b]Máquina 3:[/b] Troca a primeira letra da palavra por 'X'.\n\nSe a senha original era [b]'BOLO'[/b] e passou pelas máquinas na ordem 1, depois 2, depois 3, como ficou a senha final?",
+            "enunciado": "O banco usa três máquinas de segurança que alteram a sua senha passo a passo para evitar invasões.\n\n• [b]Máquina 1:[/b] Adiciona o símbolo '#' no final da palavra.\n• [b]Máquina 2:[/b] Inverte a palavra de trás para frente.\n• [b]Máquina 3:[/b] Troca o primeiro caractere (letra ou símbolo) por 'X'.\n\nSe a senha original era [b]'BOLO'[/b] e passou pelas máquinas na ordem 1, depois 2, depois 3, como ficou a senha final?",
             "opcoes": [
                 {"texto": "XOLOB#", "correta": False},
                 {"texto": "XOLOB", "correta": True},
                 {"texto": "#OLOX", "correta": False},
                 {"texto": "X#OLO", "correta": False}
             ],
-            "explicacao": "Criptografia concluída! A Máquina 1 gera 'BOLO#'. A Máquina 2 inverte tudo para '#OLOB'. A Máquina 3 substitui a primeira letra ('#') por 'X', resultando na senha 'XOLOB'."
+            "explicacao": "Criptografia concluída! A Máquina 1 gera 'BOLO#'. A Máquina 2 inverte tudo para '#OLOB'. A Máquina 3 substitui o primeiro caractere ('#') por 'X', resultando na senha 'XOLOB'."
         }
     ]
 
@@ -108,25 +112,11 @@ class BebrasScreen(MDScreen):
         letras = ["A", "B", "C", "D"]
         
         for index, op in enumerate(opcoes):
-            card = MDCard(
-                size_hint_y=None,
-                height=dp(60),
-                padding="16dp",
-                radius=[10],
-                md_bg_color=[0.85, 0.92, 0.98, 1],
-                ripple_behavior=True
-            )
-            # Passa se a opção é a verdadeira ou falsa para a validação
-            card.bind(on_release=lambda instance, is_correct=op["correta"]: self.processar_resposta(is_correct))
-            
-            label = MDLabel(
-                text=f"[b]{letras[index]})[/b] {op['texto']}",
-                markup=True,
-                font_style="Body2",
-                theme_text_color="Primary",
-                valign="center"
-            )
-            card.add_widget(label)
+            # v1.3: a altura do cartão acompanha o texto (antes era fixa e textos
+            # de duas ou três linhas transbordavam)
+            card = cartao(fundo=T.SECUNDARIA_CLARA, elevacao=0,
+                          ao_tocar=lambda c=op["correta"]: self.processar_resposta(c))
+            card.add_widget(rotulo(f"[b]{letras[index]})[/b] {op['texto']}", cor=T.TEXTO))
             self.ids.container_opcoes.add_widget(card)
 
     def processar_resposta(self, is_correct):
@@ -139,7 +129,7 @@ class BebrasScreen(MDScreen):
             if self.questao_atual_idx < 4: # Se for menor que a 5ª questão (índice 4)
                 botao_acao = self.proxima_questao
             else:
-                texto += "\n\nPARABÉNS! Você superou o Módulo de Desafios Integradores. O seu domínio sobre abstração, algoritmos e matemática financeira está em nível de excelência!"
+                texto += "\n\nPARABÉNS! Você concluiu o Módulo I. Quer mais? No Módulo IV há tarefas reais do Desafio Bebras e questões de olimpíadas de Educação Financeira."
                 botao_acao = self.concluir_modulo
         else:
             titulo = "Falha na Compilação"

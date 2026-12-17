@@ -1,0 +1,196 @@
+#:import T tema
+
+# ==========================================================================
+# Componentes comuns (carregados na abertura do aplicativo).
+# Os valores padrão das propriedades são literais (números, textos e cores
+# escritas por extenso), para que já existam quando os filhos forem montados.
+# ==========================================================================
+
+# Barra de progresso simples: parte preenchida + parte vazia
+<BarraProgresso@MDBoxLayout>:
+    fracao: 0
+    cor: T.PRIMARIA
+    fundo: T.BORDA
+    size_hint_y: None
+    height: "8dp"
+    radius: [4]
+    md_bg_color: self.fundo
+
+    MDBoxLayout:
+        size_hint_x: max(0.0, min(1.0, root.fracao))
+        md_bg_color: root.cor
+        radius: [4]
+
+    Widget:
+        size_hint_x: max(0.0, 1.0 - min(1.0, root.fracao))
+
+
+# Atalho da tela inicial (grade de acesso rápido)
+<MenuCard@MDCard>:
+    icon: "help"
+    text: ""
+    subtext: ""
+    cor: T.PRIMARIA
+    orientation: "vertical"
+    size_hint: 1, None
+    height: "128dp"
+    padding: "12dp"
+    spacing: "2dp"
+    radius: [16]
+    ripple_behavior: True
+    elevation: 1
+    md_bg_color: 1, 1, 1, 1
+
+    MDIcon:
+        icon: root.icon
+        font_size: "36sp"
+        pos_hint: {"center_x": .5}
+        theme_text_color: "Custom"
+        text_color: root.cor
+
+    MDLabel:
+        text: root.text
+        bold: True
+        halign: "center"
+        font_style: "Subtitle2"
+        adaptive_height: True
+
+    MDLabel:
+        text: root.subtext
+        halign: "center"
+        font_style: "Caption"
+        theme_text_color: "Secondary"
+        adaptive_height: True
+
+
+# Cartão de módulo da tela inicial (trilhas modulares)
+<ModuloCard@MDCard>:
+    icone: "book-open-variant"
+    numero: ""
+    publico: ""
+    titulo: ""
+    detalhe: ""
+    progresso: 0
+    cor: T.PRIMARIA
+    orientation: "vertical"
+    size_hint_y: None
+    height: self.minimum_height
+    padding: "16dp"
+    spacing: "8dp"
+    radius: [16]
+    elevation: 1
+    ripple_behavior: True
+    md_bg_color: 1, 1, 1, 1
+
+    MDBoxLayout:
+        spacing: "14dp"
+        size_hint_y: None
+        height: "56dp"
+
+        MDIcon:
+            icon: root.icone
+            font_size: "40sp"
+            theme_text_color: "Custom"
+            text_color: root.cor
+            pos_hint: {"center_y": .5}
+
+        MDBoxLayout:
+            orientation: "vertical"
+            adaptive_height: True
+            pos_hint: {"center_y": .5}
+
+            MDLabel:
+                text: root.numero + "  ·  " + root.publico
+                font_style: "Caption"
+                bold: True
+                theme_text_color: "Custom"
+                text_color: root.cor
+                adaptive_height: True
+
+            MDLabel:
+                text: root.titulo
+                font_style: "Subtitle1"
+                bold: True
+                adaptive_height: True
+
+    MDLabel:
+        text: root.detalhe
+        font_style: "Caption"
+        theme_text_color: "Secondary"
+        adaptive_height: True
+
+    BarraProgresso:
+        fracao: root.progresso
+        cor: root.cor
+
+
+# Fase de um módulo: bloqueada, disponível ou concluída, conforme o nível
+# salvo no perfil (nivel > fase: concluída; nivel == fase: disponível).
+<TopicoCard@MDCard>:
+    fase: 1
+    nivel: 1
+    icone: "book-open-variant"
+    titulo: ""
+    cor: T.PRIMARIA
+    orientation: "horizontal"
+    size_hint_y: None
+    height: "84dp"
+    padding: "14dp", "10dp", "14dp", "10dp"
+    spacing: "14dp"
+    radius: [12]
+    disabled: self.nivel < self.fase
+    elevation: 0 if self.disabled else 1
+    ripple_behavior: not self.disabled
+    md_bg_color: T.BLOQUEADO if self.disabled else T.CARTAO
+
+    MDIcon:
+        icon: "lock" if root.nivel < root.fase else ("check-circle" if root.nivel > root.fase else root.icone)
+        font_size: "30sp"
+        theme_text_color: "Custom"
+        text_color: T.ICONE_BLOQUEADO if root.nivel < root.fase else (T.SUCESSO if root.nivel > root.fase else root.cor)
+        pos_hint: {"center_y": .5}
+
+    MDBoxLayout:
+        orientation: "vertical"
+        adaptive_height: True
+        pos_hint: {"center_y": .5}
+
+        MDLabel:
+            text: "%d. %s" % (root.fase, root.titulo)
+            bold: True
+            font_style: "Subtitle2"
+            adaptive_height: True
+
+        MDLabel:
+            text: ("Conclua a fase %d para liberar" % (root.fase - 1)) if root.nivel < root.fase else ("Concluída" if root.nivel > root.fase else "Disponível: toque para abrir")
+            font_style: "Caption"
+            theme_text_color: "Secondary"
+            adaptive_height: True
+
+
+# Linha de painel escuro: rótulo à esquerda, valor à direita
+<LinhaPainel@MDBoxLayout>:
+    rotulo: ""
+    valor: ""
+    cor_valor: 1, 1, 1, 1
+    orientation: "horizontal"
+    spacing: "8dp"
+    size_hint_y: None
+    height: self.minimum_height
+
+    MDLabel:
+        text: root.rotulo
+        font_style: "Caption"
+        theme_text_color: "Custom"
+        text_color: 1, 1, 1, 1
+        size_hint_y: None
+        height: self.texture_size[1]
+
+    MDLabel:
+        text: root.valor
+        font_style: "Body2"
+        theme_text_color: "Custom"
+        text_color: root.cor_valor
+        halign: "right"
+        size_hint_y: None
+        height: self.texture_size[1]

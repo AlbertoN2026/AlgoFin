@@ -1,49 +1,86 @@
+#:import T tema
+
 <SobreScreen>:
+    md_bg_color: T.FUNDO
+
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
-        
+
         MDTopAppBar:
             title: "Sobre o AlgoFin"
-            left_action_items: [["arrow-left", lambda x: setattr(root.manager, 'current', 'inicial')]]
-        
+            elevation: 2
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+
         ScrollView:
             MDBoxLayout:
                 orientation: 'vertical'
-                padding: "20dp"
-                spacing: "20dp"
+                padding: "16dp"
+                spacing: "14dp"
                 adaptive_height: True
-                
-                MDLabel:
-                    text: "Projeto e Documentos"
-                    font_style: "H6"
-                    bold: True
-                    adaptive_height: True
 
-                # CARD DO GUIA DO ESTUDANTE
                 MDCard:
                     orientation: "vertical"
-                    size_hint: 1, None
-                    height: "150dp"
-                    padding: "16dp"
-                    radius: [15]
-                    elevation: 1
-                    
-                    MDBoxLayout:
-                        spacing: "10dp"
-                        MDIcon:
-                            icon: "information-outline"
-                            theme_text_color: "Custom"
-                            text_color: 0.2, 0.2, 0.8, 1 
-                            font_size: "32sp"
-                        MDLabel:
-                            text: "Guia do Estudante"
-                            bold: True
-                            font_style: "Subtitle1"
-                    
+                    padding: "18dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.PRIMARIA
+                    elevation: 2
+
                     MDLabel:
-                        text: "Regulamento de uso, habilidades do Pensamento Computacional e dicas para as Olimpíadas."
-                        font_style: "Caption"
+                        text: "AlgoFin · versão 1.3"
+                        font_style: "H6"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Matemática Financeira com Pensamento Computacional para os anos finais do Ensino Fundamental."
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    elevation: 1
+
+                    MDLabel:
+                        text: "Produto educacional"
+                        font_style: "Subtitle2"
+                        bold: True
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Dissertação de Alberto Nairo Silva de Araújo, Mestrado Profissional em Matemática Aplicada e Computacional (IMECC/Unicamp, 2026), orientada pelo Prof. Dr. Arlane Manoel Silva Vieira. Código aberto, licença MIT."
+                        font_style: "Body2"
+                        adaptive_height: True
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    spacing: "8dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    elevation: 1
+
+                    MDLabel:
+                        text: "Guia do Estudante"
+                        font_style: "Subtitle2"
+                        bold: True
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Como o aplicativo está organizado, combinados de uso e dicas para as olimpíadas."
+                        font_style: "Body2"
                         theme_text_color: "Secondary"
                         adaptive_height: True
 
@@ -51,3 +88,45 @@
                         text: "ABRIR GUIA"
                         pos_hint: {"right": 1}
                         on_release: root.abrir_guia()
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.DESTAQUE_CLARO
+                    elevation: 0
+
+                    MDLabel:
+                        text: "Fontes das questões do Módulo IV"
+                        font_style: "Subtitle2"
+                        bold: True
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "OLITEF (provas de 2024 e 2025, Nível 1), OBMF (prova 2025.2, 6º e 7º anos) e Desafio Bebras Brasil (provas de 2023 e 2024, Nível B). Os enunciados foram reescritos para uso educacional, com a fonte de cada questão indicada; os direitos das provas pertencem aos seus organizadores."
+                        font_style: "Body2"
+                        adaptive_height: True
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.PRIMARIA_CLARA
+                    elevation: 0
+
+                    MDLabel:
+                        text: "Seus dados"
+                        font_style: "Subtitle2"
+                        bold: True
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Perfil, fases concluídas, moedas e progresso nas olimpíadas ficam gravados só neste aparelho. O Tutor IA não recebe seu nome, escola ou turma: não escreva dados pessoais nas perguntas."
+                        font_style: "Body2"
+                        adaptive_height: True

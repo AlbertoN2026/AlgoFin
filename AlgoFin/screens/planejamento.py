@@ -1,4 +1,6 @@
 import webbrowser
+
+from links import MATERIAL_MODULO_I
 from kivymd.app import MDApp
 from kivymd.uix.screen import MDScreen
 from kivymd.uix.dialog import MDDialog
@@ -7,12 +9,13 @@ from kivy.properties import StringProperty, NumericProperty
 from kivy.lang import Builder
 from kivy.animation import Animation
 from kivy.clock import Clock
+import tema as T
 
 KV_PLANEJAMENTO = '''
 <PlanejamentoScreen>:
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
+        md_bg_color: T.FUNDO
         
         MDTopAppBar:
             title: "1. Organização Financeira"
@@ -47,7 +50,7 @@ KV_PLANEJAMENTO = '''
                         
                     MDCard:
                         orientation: 'vertical'
-                        md_bg_color: 0.85, 0.92, 0.98, 1
+                        md_bg_color: T.PRIMARIA_CLARA
                         radius: [0, 20, 20, 20]
                         padding: "16dp"
                         spacing: "8dp"
@@ -270,8 +273,7 @@ class PlanejamentoScreen(MDScreen):
 
     def abrir_pdf_teoria(self):
         # Material Teórico do Módulo I (AlgoFin), cópia também na pasta "materiais" do repositório
-        link = "https://drive.google.com/file/d/1wumjhmoVwc4k_vpK9fxP_KLsLz0jPHwV/view?usp=sharing"
-        webbrowser.open(link)
+        webbrowser.open(MATERIAL_MODULO_I)
 
     def verificar_resposta(self, opcao_escolhida):
         q = self.questoes[self.indice_questao]

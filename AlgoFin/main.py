@@ -1,166 +1,180 @@
-import os
+import importlib
 import json
+import os
 import tempfile
-from kivy.lang import Builder
-from kivy.core.window import Window
-from kivy.utils import platform
+
 from kivy.clock import Clock
-from kivy.properties import StringProperty, NumericProperty
+from kivy.core.window import Window
+from kivy.lang import Builder
+from kivy.properties import NumericProperty, StringProperty
+from kivy.uix.screenmanager import SlideTransition
+from kivy.utils import platform
 from kivymd.app import MDApp
 from kivymd.uix.button import MDFlatButton
 from kivymd.uix.dialog import MDDialog
+from kivymd.uix.screenmanager import MDScreenManager
 from kivymd.uix.snackbar import Snackbar
 
-# Importamos as lógicas das nossas pastas (screens)
-from screens.inicial import InicialScreen
-from screens.perfil import PerfilScreen
-from screens.tutor_ia import TutorScreen
-from screens.materias import MateriasScreen
-from screens.desafios import DesafiosScreen
-from screens.poupanca import PoupancaScreen
-from screens.juros import JurosScreen
-from screens.sobre import SobreScreen
-from screens.modulo1 import Modulo1Screen
-from screens.modulo2 import Modulo2Screen  
-from screens.modulo3 import Modulo3Screen
-from screens.planejamento import PlanejamentoScreen
-from screens.orcamento import OrcamentoScreen
-from screens.consumo import ConsumoScreen
-from screens.porcentagem import PorcentagemScreen
-from screens.algoritmos import AlgoritmosScreen
-from screens.padroes import PadroesScreen
-from screens.decomposicao import DecomposicaoScreen
-from screens.abstracao import AbstracaoScreen
-from screens.bebras import BebrasScreen
-from screens.jurossimples import JurosSimplesScreen
-from screens.descontos import DescontosScreen
-from screens.inflacao import InflacaoScreen
-from screens.planejamentofin import PlanejamentoFinScreen
-from screens.simulacaoinv import SimulacaoInvScreen
-from screens.comparacaocen import ComparacaoCenScreen
-from screens.algoritmosmod2 import AlgoritmosMod2Screen
-from screens.modelagemcomp import ModelagemCompScreen
-from screens.problemasolief import ProblemasOlitefScreen
-from screens.juroscompostos3 import JurosCompostos3Screen
-from screens.amortizacao import AmortizacaoScreen
-from screens.equivalencia import EquivalenciaScreen
-from screens.custooportunidade import CustoOportunidadeScreen
-from screens.analiseinvest import AnaliseInvestScreen
-from screens.algoritmosinterativos import AlgoritmosIterativosScreen
-from screens.condicionais3 import Condicionais3Screen
-from screens.simulacoes3 import Simulacoes3Screen
-from screens.problemas3 import Problemas3Screen
-from screens.otimizacao3 import Otimizacao3Screen
+from olimpiadas import NOME_ARQUIVO_PROGRESSO, resumo_progresso, texto_resumo
+from screens.inicial import InicialScreen  # noqa: F401  (registra a classe no kv)
+import tema as T
 
+PASTA_APP = os.path.dirname(os.path.abspath(__file__))
+PASTA_KV = os.path.join(PASTA_APP, "kv")
 
-# Configuração de Janela para Computador
+# Configuração de janela para computador
 if platform != 'android':
     Window.size = (360, 640)
 
-# Este é o único design que fica aqui: a base do aplicativo (menu lateral e gerenciador de telas)
+# ---------------------------------------------------------------------------
+# Registro das telas (carregamento sob demanda)
+# nome: (módulo Python, classe, arquivo .kv ou None, tela anterior)
+# Cada tela só é importada, desenhada e criada na primeira vez em que é aberta;
+# na abertura do aplicativo, apenas a tela inicial é montada.
+# ---------------------------------------------------------------------------
+TELAS = {
+    'inicial': ('screens.inicial', 'InicialScreen', 'inicial.kv', None),
+    'perfil': ('screens.perfil', 'PerfilScreen', 'perfil.kv', 'inicial'),
+    'sobre': ('screens.sobre', 'SobreScreen', 'sobre.kv', 'inicial'),
+    'materias': ('screens.materias', 'MateriasScreen', 'materias.kv', 'inicial'),
+    'tutor_ia': ('screens.tutor_ia', 'TutorScreen', 'tutor_ia.kv', 'inicial'),
+    'poupanca': ('screens.poupanca', 'PoupancaScreen', 'poupanca.kv', 'inicial'),
+    'juros': ('screens.juros', 'JurosScreen', 'juros.kv', 'inicial'),
+    # Módulo I
+    'modulo1': ('screens.modulo1', 'Modulo1Screen', 'modulo1.kv', 'inicial'),
+    'planejamento': ('screens.planejamento', 'PlanejamentoScreen', None, 'modulo1'),
+    'orcamento': ('screens.orcamento', 'OrcamentoScreen', 'orcamento.kv', 'modulo1'),
+    'consumo': ('screens.consumo', 'ConsumoScreen', 'consumo.kv', 'modulo1'),
+    'porcentagem': ('screens.porcentagem', 'PorcentagemScreen', 'porcentagem.kv', 'modulo1'),
+    'algoritmos': ('screens.algoritmos', 'AlgoritmosScreen', 'algoritmos.kv', 'modulo1'),
+    'padroes': ('screens.padroes', 'PadroesScreen', 'padroes.kv', 'modulo1'),
+    'decomposicao': ('screens.decomposicao', 'DecomposicaoScreen', 'decomposicao.kv', 'modulo1'),
+    'abstracao': ('screens.abstracao', 'AbstracaoScreen', 'abstracao.kv', 'modulo1'),
+    'bebras': ('screens.bebras', 'BebrasScreen', 'bebras.kv', 'modulo1'),
+    # Módulo II
+    'modulo2': ('screens.modulo2', 'Modulo2Screen', 'modulo2.kv', 'inicial'),
+    'jurossimples': ('screens.jurossimples', 'JurosSimplesScreen', 'jurossimples.kv', 'modulo2'),
+    'descontos': ('screens.descontos', 'DescontosScreen', 'descontos.kv', 'modulo2'),
+    'inflacao': ('screens.inflacao', 'InflacaoScreen', 'inflacao.kv', 'modulo2'),
+    'planejamentofin': ('screens.planejamentofin', 'PlanejamentoFinScreen', 'planejamentofin.kv', 'modulo2'),
+    'simulacaoinv': ('screens.simulacaoinv', 'SimulacaoInvScreen', 'simulacaoinv.kv', 'modulo2'),
+    'comparacaocen': ('screens.comparacaocen', 'ComparacaoCenScreen', 'comparacaocen.kv', 'modulo2'),
+    'algoritmosmod2': ('screens.algoritmosmod2', 'AlgoritmosMod2Screen', 'algoritmosmod2.kv', 'modulo2'),
+    'modelagemcomp': ('screens.modelagemcomp', 'ModelagemCompScreen', 'modelagemcomp.kv', 'modulo2'),
+    'problemasolitef': ('screens.problemasolief', 'ProblemasOlitefScreen', 'problemasolitef.kv', 'modulo2'),
+    # Módulo III
+    'modulo3': ('screens.modulo3', 'Modulo3Screen', 'modulo3.kv', 'inicial'),
+    'juroscompostos3': ('screens.juroscompostos3', 'JurosCompostos3Screen', 'juroscompostos3.kv', 'modulo3'),
+    'amortizacao': ('screens.amortizacao', 'AmortizacaoScreen', 'amortizacao.kv', 'modulo3'),
+    'equivalencia': ('screens.equivalencia', 'EquivalenciaScreen', 'equivalencia.kv', 'modulo3'),
+    'custooportunidade': ('screens.custooportunidade', 'CustoOportunidadeScreen', 'custooportunidade.kv', 'modulo3'),
+    'analiseinvest': ('screens.analiseinvest', 'AnaliseInvestScreen', 'analiseinvest.kv', 'modulo3'),
+    'algoritmositerativos': ('screens.algoritmosinterativos', 'AlgoritmosIterativosScreen', 'algoritmosinterativos.kv', 'modulo3'),
+    'condicionais3': ('screens.condicionais3', 'Condicionais3Screen', 'condicionais3.kv', 'modulo3'),
+    'simulacoes3': ('screens.simulacoes3', 'Simulacoes3Screen', 'simulacoes3.kv', 'modulo3'),
+    'problemas3': ('screens.problemas3', 'Problemas3Screen', 'problemas3.kv', 'modulo3'),
+    'otimizacao3': ('screens.otimizacao3', 'Otimizacao3Screen', 'otimizacao3.kv', 'modulo3'),
+    # Módulo IV
+    'desafios': ('screens.desafios', 'DesafiosScreen', 'desafios.kv', 'inicial'),
+    'desafio_questao': ('screens.desafio_questao', 'DesafioQuestaoScreen', 'desafio_questao.kv', 'desafios'),
+}
+
+# Telas montadas em segundo plano logo depois da abertura, uma por vez, para
+# que a primeira visita aos módulos seja imediata.
+PREPARAR_DEPOIS = ('modulo1', 'modulo2', 'modulo3', 'desafios', 'juros')
+
+_KV_CARREGADOS = set()
+
+
+def carregar_kv(arquivo):
+    """Carrega um arquivo .kv uma única vez (carregar duas vezes duplicaria as regras)."""
+    if arquivo and arquivo not in _KV_CARREGADOS:
+        Builder.load_file(os.path.join(PASTA_KV, arquivo))
+        _KV_CARREGADOS.add(arquivo)
+
+
+class GerenciadorTelas(MDScreenManager):
+    """Gerenciador de telas que cria cada tela na primeira vez que ela é pedida.
+
+    As telas continuam sendo abertas atribuindo o nome a ``manager.current``.
+    A transição é curta (0,22 s), para que a navegação pareça imediata."""
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.transition = SlideTransition(duration=T.DURACAO_TRANSICAO)
+
+    def on_current(self, *args):
+        # O Kivy chama on_current(instância, valor) sempre que 'current' muda;
+        # a tela é criada antes que o ScreenManager a procure.
+        nome = args[-1] if args else self.current
+        if nome and not self.has_screen(nome):
+            self.criar_tela(nome)
+        super().on_current(*args)
+
+    def criar_tela(self, nome):
+        modulo, classe, arquivo_kv, _ = TELAS[nome]
+        carregar_kv(arquivo_kv)
+        tela = getattr(importlib.import_module(modulo), classe)(name=nome)
+        self.add_widget(tela)
+        return tela
+
+    def preparar(self, nome):
+        """Cria a tela sem mostrá-la (usado em segundo plano)."""
+        if not self.has_screen(nome):
+            self.criar_tela(nome)
+
+
+# A base do aplicativo: menu lateral e gerenciador de telas
 ROOT_KV = '''
+#:import T tema
+
 MDNavigationLayout:
-    MDScreenManager:
+    GerenciadorTelas:
         id: screen_manager
 
         InicialScreen:
             name: 'inicial'
-        PlanejamentoScreen:          
-            name: 'planejamento'
-        Otimizacao3Screen:                         # <-- Registro
-            name: 'otimizacao3'
-        OrcamentoScreen:        
-            name: 'orcamento'
-        Condicionais3Screen:                                 # <-- Registro
-            name: 'condicionais3'
-        AbstracaoScreen:
-            name: 'abstracao'
-        Problemas3Screen:                        # <-- Registro
-            name: 'problemas3'
-        JurosSimplesScreen:
-            name: 'jurossimples'
-        Simulacoes3Screen:                             # <-- Registro
-            name: 'simulacoes3'
-        AlgoritmosIterativosScreen:                                  # <-- Registro
-            name: 'algoritmositerativos'
-        CustoOportunidadeScreen:                               # <-- Registro
-            name: 'custooportunidade'
-        AnaliseInvestScreen:                           # <-- Registro
-            name: 'analiseinvest'
-        PlanejamentoFinScreen:                             # <-- Registro
-            name: 'planejamentofin'
-        ProblemasOlitefScreen:                             # <-- Registro
-            name: 'problemasolitef'
-        JurosCompostos3Screen:                             # <-- Registro
-            name: 'juroscompostos3'
-        AlgoritmosMod2Screen:                          # <-- Registro
-            name: 'algoritmosmod2'
-        ComparacaoCenScreen:                           # <-- Registro
-            name: 'comparacaocen'
-        ModelagemCompScreen:                           # <-- Registro
-            name: 'modelagemcomp'
-        SimulacaoInvScreen:                          # <-- Registro
-            name: 'simulacaoinv'
-        EquivalenciaScreen:                          # <-- Registro
-            name: 'equivalencia'
-        AmortizacaoScreen:                         # <-- Registro
-            name: 'amortizacao'
-        InflacaoScreen:                      # <-- Registro da Tela
-            name: 'inflacao'
-        DescontosScreen:                       # <-- Registro da Tela
-            name: 'descontos'
-        BebrasScreen:                    # <-- Nova tela registrada
-            name: 'bebras'
-        DecomposicaoScreen:
-            name: 'decomposicao'
-        PadroesScreen:
-            name: 'padroes'
-        AlgoritmosScreen:             # <-- ADICIONE AQUI
-            name: 'algoritmos'
-        ConsumoScreen:             
-            name: 'consumo'
-        PorcentagemScreen:             
-            name: 'porcentagem'      
-        PoupancaScreen:
-            name: 'poupanca'
-        JurosScreen:
-            name: 'juros'
-        Modulo1Screen:
-            name: 'modulo1'
-        Modulo2Screen:
-            name: 'modulo2'
-        Modulo3Screen:
-            name: 'modulo3'
-        TutorScreen:
-            name: 'tutor_ia'
-        PerfilScreen:
-            name: 'perfil'
-        DesafiosScreen:
-            name: 'desafios'
-        MateriasScreen:
-            name: 'materias'
-        SobreScreen:
-            name: 'sobre'
 
     MDNavigationDrawer:
         id: nav_drawer
+        radius: (0, 16, 16, 0)
+
         MDNavigationDrawerMenu:
             MDNavigationDrawerHeader:
                 title: "AlgoFin"
-                title_color: app.theme_cls.primary_color
-                text: "Educação Financeira e Computação" # Reflete a integração exigida
-                source: "logo.png" # Aqui o Kivy puxa a sua imagem!
+                title_color: T.PRIMARIA
+                text: "Educação Financeira e Computação"
                 spacing: "8dp"
                 padding: "12dp", 0, 0, "36dp"
+
             MDNavigationDrawerItem:
                 icon: "home"
                 text: "Início"
                 on_release: screen_manager.current = 'inicial'; nav_drawer.set_state("close")
             MDNavigationDrawerItem:
+                icon: "puzzle-outline"
+                text: "Módulo I: Poupança e PC"
+                on_release: screen_manager.current = 'modulo1'; nav_drawer.set_state("close")
+            MDNavigationDrawerItem:
+                icon: "chart-line"
+                text: "Módulo II: Juros e Descontos"
+                on_release: screen_manager.current = 'modulo2'; nav_drawer.set_state("close")
+            MDNavigationDrawerItem:
+                icon: "bank-outline"
+                text: "Módulo III: Juros e Amortização"
+                on_release: screen_manager.current = 'modulo3'; nav_drawer.set_state("close")
+            MDNavigationDrawerItem:
+                icon: "trophy-outline"
+                text: "Módulo IV: Olimpíadas"
+                on_release: screen_manager.current = 'desafios'; nav_drawer.set_state("close")
+            MDNavigationDrawerItem:
+                icon: "file-document-outline"
+                text: "Materiais de apoio"
+                on_release: screen_manager.current = 'materias'; nav_drawer.set_state("close")
+            MDNavigationDrawerItem:
                 icon: "account-circle"
                 text: "Perfil"
                 on_release: screen_manager.current = 'perfil'; nav_drawer.set_state("close")
-            
             MDNavigationDrawerItem:
                 icon: "information"
                 text: "Sobre"
@@ -168,7 +182,6 @@ MDNavigationLayout:
 '''
 
 
-from kivy.core.window import Window
 if platform == 'android':
     Window.create_window()
 
@@ -190,24 +203,78 @@ class AlgoFinApp(MDApp):
     nivel_modulo3 = NumericProperty(1)
     moedas = NumericProperty(0)
     aviso_dados = StringProperty("")
+    # Módulo IV (o progresso fica em arquivo próprio: olimpiadas.json)
+    progresso_olimpiadas = NumericProperty(0)
+    texto_olimpiadas = StringProperty("")
 
     def build(self):
-        self.theme_cls.primary_palette = "Indigo"
+        self.title = "AlgoFin"
+        self.icon = "icone.png"
+        self.theme_cls.primary_palette = T.PALETA_KIVYMD
+        self.theme_cls.primary_hue = T.TOM_KIVYMD
+        self.theme_cls.accent_palette = T.PALETA_DESTAQUE_KIVYMD
+        self.theme_cls.accent_hue = T.TOM_DESTAQUE_KIVYMD
         self.load_data()
-        
-        # Proteção de leitura da pasta KV
-        if os.path.exists('kv'):
-            for kv_file in os.listdir('kv'):
-                if kv_file.endswith('.kv'):
-                    Builder.load_file(os.path.join('kv', kv_file))
-        
+        self.atualizar_resumo_olimpiadas()
+
+        # Componentes comuns e tela inicial; as demais telas são carregadas sob demanda
+        carregar_kv("componentes.kv")
+        carregar_kv(TELAS['inicial'][2])
         return Builder.load_string(ROOT_KV)
 
     def on_start(self):
+        Window.bind(on_keyboard=self.tecla)
         # Aviso de leitura (arquivo corrompido) só depois que a tela existe
         if self.aviso_dados:
             Clock.schedule_once(lambda dt: self.avisar(self.aviso_dados), 1)
+        self._fila_preparo = list(PREPARAR_DEPOIS)
+        Clock.schedule_once(self._preparar_proxima, 2.0)
 
+    def _preparar_proxima(self, *args):
+        if not self._fila_preparo:
+            return
+        gerenciador = self.root.ids.screen_manager
+        transicao = getattr(gerenciador, "transition", None)
+        if getattr(transicao, "is_active", False):
+            # Durante uma troca de tela, adia o preparo para não engasgar a animação
+            Clock.schedule_once(self._preparar_proxima, 0.5)
+            return
+        gerenciador.preparar(self._fila_preparo.pop(0))
+        Clock.schedule_once(self._preparar_proxima, 0.6)
+
+    # ------------------------------------------------------------------
+    # Botão "voltar" do Android (e Esc no computador)
+    # ------------------------------------------------------------------
+    def tecla(self, janela, codigo, *args):
+        if codigo != 27:
+            return False
+        menu = self.root.ids.nav_drawer
+        if menu.state == "open":
+            menu.set_state("close")
+            return True
+        gerenciador = self.root.ids.screen_manager
+        atual = gerenciador.current
+        if atual == 'inicial':
+            return False          # na tela inicial, o botão fecha o aplicativo
+        voltar = getattr(gerenciador.current_screen, "voltar", None)
+        if callable(voltar):
+            voltar()
+        else:
+            gerenciador.current = TELAS.get(atual, (None, None, None, 'inicial'))[3] or 'inicial'
+        return True
+
+    def ir_para(self, nome):
+        self.root.ids.screen_manager.current = nome
+
+    def atualizar_resumo_olimpiadas(self):
+        caminho = os.path.join(self.user_data_dir, NOME_ARQUIVO_PROGRESSO)
+        resolvidas, total = resumo_progresso(caminho)
+        self.progresso_olimpiadas = resolvidas / total if total else 0
+        self.texto_olimpiadas = texto_resumo(resolvidas, total)
+
+    # ------------------------------------------------------------------
+    # Persistência (Código 2 da dissertação)
+    # ------------------------------------------------------------------
     def pegar_caminho_json(self):
         # Diretório de dados do app: gravável no Android e no Windows
         return os.path.join(self.user_data_dir, "user_data.json")
@@ -285,6 +352,7 @@ class AlgoFinApp(MDApp):
             ],
         )
         dialogo.open()
+
 
 if __name__ == '__main__':
     AlgoFinApp().run()

@@ -76,6 +76,7 @@ class ConsumoScreen(MDScreen):
         
         self.orcamento_atual = fase["orcamento"]
         self.item_atual_index = 0
+        self.necessidade_ignorada = False
         self.total_itens = len(fase["produtos"])
         
         self.carregar_produto()
@@ -108,6 +109,7 @@ class ConsumoScreen(MDScreen):
             else:
                 titulo = "Atenção: Necessidade Ignorada"
                 texto = p["msg_descartar"]
+                self.necessidade_ignorada = True
 
         # Se o dinheiro acabar, reinicia a fase
         if self.orcamento_atual < 0:
@@ -118,6 +120,12 @@ class ConsumoScreen(MDScreen):
             if self.item_atual_index < self.total_itens - 1:
                 # Vai para o próximo produto da mesma fase
                 botao_acao = self.proximo_item
+            elif self.necessidade_ignorada:
+                # v1.3: antes, a etapa era concluída mesmo descartando um item essencial
+                titulo = "Etapa Reiniciada"
+                texto += ("\n\nNesta etapa, um item essencial ficou de fora. Um orçamento "
+                          "equilibrado cobre primeiro as necessidades: refaça a etapa.")
+                botao_acao = self.game_over
             else:
                 # Concluiu a fase com saldo positivo
                 if self.nivel_desafio < len(self.fases_consumo) - 1:

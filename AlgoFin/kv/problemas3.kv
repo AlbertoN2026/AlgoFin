@@ -1,8 +1,9 @@
+#:import T tema
 #:import brl modelo_financeiro.formata_brl
 <Problemas3Screen>:
     MDBoxLayout:
         orientation: 'vertical'
-        md_bg_color: 0.95, 0.95, 0.97, 1
+        md_bg_color: T.FUNDO
 
         MDTopAppBar:
             title: "9. Problemas Investigativos"
@@ -65,7 +66,7 @@
                     MDCard:
                         id: card_fala
                         orientation: 'vertical'
-                        md_bg_color: 0.85, 0.92, 0.98, 1
+                        md_bg_color: T.PRIMARIA_CLARA
                         radius: [0, 20, 20, 20]
                         padding: "16dp"
                         spacing: "8dp"
@@ -98,20 +99,20 @@
                     size_hint_y: None
                     height: self.minimum_height
                     radius: [15]
-                    md_bg_color: 0.15, 0.15, 0.2, 1 
+                    md_bg_color: T.TEXTO 
 
                     MDLabel:
                         text: "LIVRARIA SABER - DRE MENSAL"
                         font_style: "Overline"
                         bold: True
                         theme_text_color: "Custom"
-                        text_color: 0.4, 0.8, 1, 1 
+                        text_color: T.SECUNDARIA 
                         halign: "center"
                         size_hint_y: None
                         height: self.texture_size[1]
                         
                     MDSeparator:
-                        color: 0.4, 0.4, 0.4, 1
+                        color: T.TEXTO_SUAVE
 
                     MDBoxLayout:
                         orientation: 'horizontal'
@@ -154,7 +155,7 @@
                             height: self.texture_size[1]
 
                     MDSeparator:
-                        color: 0.4, 0.4, 0.4, 1
+                        color: T.TEXTO_SUAVE
 
                     MDBoxLayout:
                         orientation: 'horizontal'
@@ -207,7 +208,7 @@
                     size_hint_y: None
                     height: self.minimum_height
                     radius: [10]
-                    md_bg_color: 1, 0.95, 0.8, 1 
+                    md_bg_color: T.DESTAQUE_CLARO 
 
                     MDLabel:
                         text: root.titulo_missao

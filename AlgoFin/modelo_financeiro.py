@@ -93,6 +93,32 @@ def montante_composto(capital, taxa, periodos):
     return saldo
 
 
+def evolucao_juros(capital, taxa, periodos):
+    """Evolução mês a mês dos juros simples e compostos (como a Tabela 6 da
+    dissertação), nos meses 0 a 3, nos múltiplos de 12 e no último mês.
+
+    Devolve linhas (mês, simples, compostos, diferença, acréscimo do mês nos
+    compostos); no mês 0, o acréscimo é None. Os compostos seguem a mesma
+    recorrência de montante_composto: M(k+1) = M(k)(1 + i)."""
+    if capital < 0 or taxa < 0 or periodos < 0:
+        raise ValueError("valores negativos")
+    selecionados = {m for m in (0, 1, 2, 3) if m <= periodos}
+    selecionados |= set(range(12, periodos + 1, 12))
+    selecionados.add(periodos)
+    linhas = []
+    saldo = capital
+    anterior = capital
+    for mes in range(periodos + 1):
+        if mes > 0:
+            anterior = saldo
+            saldo = saldo * (1 + taxa)
+        if mes in selecionados:
+            simples = capital * (1 + taxa * mes)
+            acrescimo = saldo - anterior if mes > 0 else None
+            linhas.append((mes, simples, saldo, saldo - simples, acrescimo))
+    return linhas
+
+
 def taxa_equivalente(taxa, periodos):
     """Taxa equivalente com juros compostos: (1 + i)^k - 1.
     Mensal -> anual: k = 12 ; anual -> mensal: k = 1/12."""
@@ -153,3 +179,51 @@ def tabela_price(pv, i, n):
         saldo = saldo - amortizacao
         linhas.append((mes, pmt, amortizacao, juros, saldo))
     return linhas
+
+
+# ---------------------------------------------------------------------------
+# Imposto de Renda mensal da pessoa física (regras de 2026), usado na fase
+# "Estruturas Condicionais" do Módulo III. Simulação didática: usa o desconto
+# simplificado mensal no lugar das deduções legais (INSS, dependentes etc.).
+# Fontes: tabela progressiva mensal vigente desde maio de 2025 e redução do
+# imposto instituída pela Lei nº 15.270/2025 (em vigor desde janeiro de 2026).
+# ---------------------------------------------------------------------------
+DESCONTO_SIMPLIFICADO_MENSAL = 607.20      # 25% de 2.428,80
+TABELA_IR_MENSAL = (                       # (limite da base, alíquota %, parcela a deduzir)
+    (2428.80, 0.0, 0.0),
+    (2826.65, 7.5, 182.16),
+    (3751.05, 15.0, 394.16),
+    (4664.68, 22.5, 675.49),
+    (None, 27.5, 908.73),
+)
+REDUCAO_LIMITE_ISENCAO = 5000.00           # até aqui, o imposto mensal é zerado
+REDUCAO_MAXIMA = 312.89
+REDUCAO_LIMITE_PARCIAL = 7350.00           # acima daqui, não há redução
+REDUCAO_A, REDUCAO_B = 978.62, 0.133145    # redução = A - B x rendimento
+
+
+def imposto_renda_mensal(rendimento):
+    """Calcula o IR mensal em dois blocos de decisão, como o algoritmo da fase.
+
+    Bloco 1 (tabela): IF/ELIF/ELSE sobre a base de cálculo.
+    Bloco 2 (redução da Lei 15.270/2025): IF/ELIF/ELSE sobre o rendimento.
+    Devolve um dicionário com os passos intermediários."""
+    if rendimento < 0:
+        raise ValueError("rendimento negativo")
+    base = max(0.0, rendimento - DESCONTO_SIMPLIFICADO_MENSAL)
+    for faixa, (limite, aliquota, deducao) in enumerate(TABELA_IR_MENSAL):
+        if limite is None or base <= limite:
+            break
+    imposto_tabela = max(0.0, base * aliquota / 100 - deducao)
+    if rendimento <= REDUCAO_LIMITE_ISENCAO:
+        bloco_reducao = 0
+        reducao = min(REDUCAO_MAXIMA, imposto_tabela)
+    elif rendimento <= REDUCAO_LIMITE_PARCIAL:
+        bloco_reducao = 1
+        reducao = min(imposto_tabela, max(0.0, REDUCAO_A - REDUCAO_B * rendimento))
+    else:
+        bloco_reducao = 2
+        reducao = 0.0
+    return {"base": base, "faixa": faixa, "aliquota": aliquota, "deducao": deducao,
+            "imposto_tabela": imposto_tabela, "bloco_reducao": bloco_reducao,
+            "reducao": reducao, "imposto": imposto_tabela - reducao}

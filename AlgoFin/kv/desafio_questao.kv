@@ -1,0 +1,141 @@
+#:import T tema
+
+<DesafioQuestaoScreen>:
+    md_bg_color: T.FUNDO
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: root.titulo
+            elevation: 2
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+
+        ScrollView:
+            id: rolagem
+
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: "16dp"
+                spacing: "12dp"
+                adaptive_height: True
+
+                # --- Posição na lista e situação da questão ---
+                MDBoxLayout:
+                    spacing: "8dp"
+                    adaptive_height: True
+
+                    MDLabel:
+                        text: root.progresso_texto
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.TEXTO_SUAVE
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.status_texto
+                        markup: True
+                        halign: "right"
+                        font_style: "Caption"
+                        adaptive_height: True
+
+                # --- Fonte da questão ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "14dp"
+                    spacing: "4dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.PRIMARIA_CLARA
+                    elevation: 0
+
+                    MDLabel:
+                        text: root.fonte_texto
+                        font_style: "Caption"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.PRIMARIA
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.tema_texto
+                        font_style: "Subtitle2"
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.nota_texto
+                        font_style: "Caption"
+                        theme_text_color: "Secondary"
+                        adaptive_height: True
+
+                # --- Enunciado ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "18dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    elevation: 1
+
+                    MDLabel:
+                        text: root.enunciado_texto
+                        font_style: "Body1"
+                        adaptive_height: True
+
+                # --- Etapa (alternativa ou justificativa) e opções ---
+                MDLabel:
+                    text: root.etapa_texto
+                    markup: True
+                    font_style: "Subtitle2"
+                    adaptive_height: True
+
+                MDBoxLayout:
+                    id: box_opcoes
+                    orientation: "vertical"
+                    spacing: "10dp"
+                    adaptive_height: True
+
+                # --- Retorno (dica, explicação ou orientação) ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height if root.retorno_texto else 0
+                    opacity: 1 if root.retorno_texto else 0
+                    md_bg_color: root.retorno_fundo
+                    elevation: 0
+
+                    MDLabel:
+                        text: root.retorno_texto
+                        markup: True
+                        font_style: "Body2"
+                        adaptive_height: True
+
+                # --- Ações ---
+                MDBoxLayout:
+                    spacing: "10dp"
+                    adaptive_height: True
+
+                    MDFillRoundFlatButton:
+                        text: "DICA DA TEORIA"
+                        size_hint_x: 0.5
+                        md_bg_color: T.MOEDA
+                        on_release: root.mostrar_dica()
+
+                    MDFillRoundFlatButton:
+                        text: root.texto_botao
+                        size_hint_x: 0.5
+                        md_bg_color: T.PRIMARIA
+                        on_release: root.acao_principal()
+
+                MDBoxLayout:
+                    adaptive_size: True
+                    pos_hint: {"center_x": 0.5}
+
+                    MDFlatButton:
+                        text: "VER SOLUÇÃO"
+                        theme_text_color: "Custom"
+                        text_color: T.TEXTO_SUAVE
+                        on_release: root.ver_solucao()

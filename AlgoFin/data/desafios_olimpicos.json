@@ -1,102 +1,1163 @@
 {
-    "questoes": [
-        {
-            "origem": "Inspirado em olimpíada de Educação Financeira",
-            "tema": "Inflação e poder de compra",
-            "pergunta": "Maria guardou R$ 1.000,00 numa gaveta por um ano. Nesse mesmo ano, a inflação do país foi de 5%. Do ponto de vista da Educação Financeira, o que aconteceu com o dinheiro da Maria?",
-            "opcoes": [
-                "A) O dinheiro rendeu 5%, pois estava num local seguro.",
-                "B) Ela perdeu cerca de R$ 50,00 em poder de compra.",
-                "C) O valor das notas na gaveta diminuiu para R$ 950,00.",
-                "D) O poder de compra se manteve exatamente igual."
-            ],
-            "correta": "B) Ela perdeu cerca de R$ 50,00 em poder de compra.",
-            "retorno": "Isso! As notas continuam somando R$ 1.000,00, mas os preços subiram 5%. O que custava R$ 1.000,00 no início do ano passou a custar R$ 1.050,00: faltam R$ 50,00 para comprar as mesmas coisas (perda medida em preços do fim do ano). Em preços do início do ano, os R$ 1.000,00 passam a comprar o que R$ 952,38 compravam (1.000 ÷ 1,05): uma perda de cerca de R$ 47,62. Por isso a alternativa diz \"cerca de\".",
-            "dica_ia": "Inflação é o aumento geral dos preços. Se os preços sobem 5% e o dinheiro parado não rende nada, a mesma quantia passa a comprar menos: perde-se poder de compra, mesmo sem perder nenhuma nota."
-        },
-        {
-            "origem": "OLITEF - Caderno Oficial",
-            "tema": "A Jornada do Dinheiro",
-            "pergunta": "Antes da invenção do dinheiro em moedas ou papel, as pessoas trocavam coisas entre si (ex: frutas por roupas). Como era conhecida essa prática que deu origem ao comércio?",
-            "opcoes": [
-                "A) Câmbio",
-                "B) Escambo",
-                "C) Crédito",
-                "D) Pix"
-            ],
-            "correta": "B) Escambo",
-            "dica_ia": "No começo era o Escambo! Depois, para facilitar, as pessoas passaram a usar o Sal como moeda de troca (sabia que é daí que vem a palavra 'salário'?). Só muito tempo depois surgiram as moedas, o papel e, hoje, o dinheiro eletrônico como o Pix!",
-            "retorno": "Isso! Escambo é a troca direta de mercadorias, sem dinheiro. O problema era encontrar alguém que quisesse exatamente o que você oferecia; a moeda surgiu para resolver isso."
-        },
-        {
-            "origem": "OLITEF - Caderno Oficial",
-            "tema": "Matemática Financeira",
-            "pergunta": "Qual é a principal diferença matemática entre os Juros Simples e os Juros Compostos ao longo do tempo?",
-            "opcoes": [
-                "A) Os juros simples são cobrados pelo Banco Central, os compostos não.",
-                "B) Juros simples crescem de forma linear (constante), enquanto os juros compostos crescem de forma exponencial (efeito bola de neve).",
-                "C) Juros compostos só existem em investimentos de Renda Variável.",
-                "D) Não há diferença, ambos rendem o mesmo valor no final do ano."
-            ],
-            "correta": "B) Juros simples crescem de forma linear (constante), enquanto os juros compostos crescem de forma exponencial (efeito bola de neve).",
-            "dica_ia": "O tempo é seu aliado ou seu pior inimigo! Nos Juros Compostos, o juro do segundo mês é calculado também sobre o juro do primeiro mês. Isso gera o famoso efeito 'bola de neve', que é ótimo para investimentos, mas um perigo para dívidas!",
-            "retorno": "Exato! Nos juros simples, o juro de cada mês é sempre o mesmo, calculado sobre o capital inicial. Nos compostos, o juro de cada mês é calculado sobre o saldo, que já inclui os juros anteriores; por isso o crescimento acelera."
-        },
-        {
-            "origem": "Desafio AlgoFin",
-            "tema": "Taxas equivalentes",
-            "pergunta": "Uma aplicação rende 1% ao mês, com juros compostos. Quanto ela rende em um ano?",
-            "opcoes": [
-                "A) Exatamente 12%, porque 12 × 1% = 12%.",
-                "B) Cerca de 12,68%, porque os juros de cada mês também rendem juros nos meses seguintes.",
-                "C) Exatamente 1%, porque a taxa não muda.",
-                "D) Cerca de 11,36%, porque os juros diminuem com o tempo."
-            ],
-            "correta": "B) Cerca de 12,68%, porque os juros de cada mês também rendem juros nos meses seguintes.",
-            "retorno": "Certo! Em um ano, o saldo é multiplicado por 1,01 doze vezes: (1,01)^12 ≈ 1,1268, um rendimento de cerca de 12,68%, e não de 12%. A taxa de 12% é a proporcional (12 × 1%); a de 12,68% é a equivalente. O mesmo raciocínio, ao contrário, mostra que 12% ao ano equivalem a cerca de 0,95% ao mês.",
-            "dica_ia": "Com juros compostos, multiplique os fatores: um mês a 1% multiplica o saldo por 1,01; doze meses multiplicam o saldo por 1,01 doze vezes seguidas."
-        },
-        {
-            "origem": "OLITEF - Caderno Oficial",
-            "tema": "Economia Básica",
-            "pergunta": "A inflação age como uma 'vilã' que faz os preços subirem e o seu dinheiro valer menos. Qual é a principal taxa que o Banco Central (COPOM) utiliza como um 'GPS' para combater a inflação?",
-            "opcoes": [
-                "A) Taxa de Desemprego",
-                "B) Produto Interno Bruto (PIB)",
-                "C) Taxa Selic Meta",
-                "D) Imposto de Renda"
-            ],
-            "correta": "C) Taxa Selic Meta",
-            "dica_ia": "A Taxa Selic é o GPS da economia! Se a inflação (alta dos preços) está subindo como uma panela de pressão prestes a estourar, o COPOM sobe a Taxa Selic para encarecer os empréstimos e esfriar o consumo.",
-            "retorno": "Correto! Quando a inflação sobe, o Copom pode aumentar a Selic: o crédito fica mais caro, o consumo desacelera e os preços tendem a subir menos."
-        },
-        {
-            "origem": "OLITEF - Caderno Oficial",
-            "tema": "Renda Fixa",
-            "pergunta": "Quando você investe no 'Tesouro Direto', para quem você está emprestando o seu dinheiro e o que você recebe em troca?",
-            "opcoes": [
-                "A) Empresta para a Bolsa de Valores (B3) e recebe ações.",
-                "B) Empresta para o Tesouro Nacional (Estado Brasileiro) e recebe juros.",
-                "C) Empresta para outros estudantes e recebe descontos.",
-                "D) Empresta para Bancos Privados e recebe CDBs."
-            ],
-            "correta": "B) Empresta para o Tesouro Nacional (Estado Brasileiro) e recebe juros.",
-            "dica_ia": "Os títulos públicos são considerados os investimentos mais seguros do Brasil! Você financia projetos de infraestrutura, educação e saúde do Estado, e em troca, o Tesouro Nacional te devolve o dinheiro corrigido com juros.",
-            "retorno": "Isso mesmo! No Tesouro Direto você empresta dinheiro ao governo federal, que devolve o valor com juros na data combinada."
-        },
-        {
-            "origem": "OLITEF - Caderno Oficial",
-            "tema": "Empreendedorismo",
-            "pergunta": "Na história de Manu e Dedé, eles transformaram uma sala bagunçada em um projeto de caixas organizadoras para a família. Qual a definição correta de empreendedorismo ensinada pelo Tio Tomaz?",
-            "opcoes": [
-                "A) Empreender é apenas abrir uma grande empresa na Bolsa de Valores.",
-                "B) Empreender é perceber um problema, ter uma ideia e tentar resolver com o que tem disponível.",
-                "C) Empreender é pegar dinheiro emprestado no banco para comprar roupas.",
-                "D) Empreender é guardar dinheiro debaixo do colchão."
-            ],
-            "correta": "B) Empreender é perceber um problema, ter uma ideia e tentar resolver com o que tem disponível.",
-            "dica_ia": "Radar ligado, mente aberta! Quando juntamos uma boa ideia com a vontade de ajudar, transformamos o mundo ao nosso redor. Isso é a base do Empreendedorismo Social!",
-            "retorno": "Perfeito! Empreender começa por perceber um problema real e testar uma solução com os recursos que se tem."
-        }
-    ]
+  "versao": 2,
+  "descricao": "Banco de questões do Módulo IV (Olimpíadas) do AlgoFin. As questões de olimpíadas têm o enunciado reescrito e citam a fonte; os gabaritos foram preservados.",
+  "competicoes": [
+    {
+      "id": "OLITEF",
+      "nome": "OLITEF",
+      "descricao": "Olimpíada do Tesouro Direto de Educação Financeira",
+      "detalhe": "Provas de 2024 e 2025, Nível 1 (6º e 7º anos). Gabarito oficial.",
+      "icone": "piggy-bank-outline"
+    },
+    {
+      "id": "OBMF",
+      "nome": "OBMF",
+      "descricao": "Olimpíada Brasileira de Matemática Financeira",
+      "detalhe": "Prova 2025.2, 6º e 7º anos. Resolução conferida pelo AlgoFin.",
+      "icone": "calculator-variant-outline"
+    },
+    {
+      "id": "BEBRAS",
+      "nome": "Desafio Bebras",
+      "descricao": "Competição internacional de Pensamento Computacional",
+      "detalhe": "Provas de 2023 e 2024, Nível B (6º e 7º anos). Resolução conferida pelo AlgoFin.",
+      "icone": "head-lightbulb-outline"
+    },
+    {
+      "id": "ALGOFIN",
+      "nome": "Desafios AlgoFin",
+      "descricao": "Problemas autorais no formato das olimpíadas",
+      "detalhe": "Ligados às telas do aplicativo e às tabelas da dissertação.",
+      "icone": "trophy-outline"
+    }
+  ],
+  "questoes": [
+    {
+      "id": "olitef-2025-n1-q01",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2025 · Nível 1 · Questão 1",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "A história do dinheiro",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "Complete a frase, na ordem: “Antes de existir o ____, as pessoas trocavam um produto por outro, prática chamada de ____. Um dos produtos usados como dinheiro foi o ____, e é dele que vem a palavra ____.”",
+      "alternativas": [
+        "Pix, escambo, açúcar, troca.",
+        "real, escambo, papel, rendimento.",
+        "escambo, dinheiro, sal, salário.",
+        "dinheiro, escambo, sal, salário.",
+        "cartão de crédito, dinheiro, papel, salário."
+      ],
+      "correta": 3,
+      "justificativas": [
+        "Primeiro veio a troca direta de produtos (escambo); o sal chegou a ser usado como pagamento e deu origem à palavra salário.",
+        "O Pix é a forma de pagamento mais antiga, por isso vem antes do escambo.",
+        "O escambo surgiu depois do dinheiro, quando faltavam moedas."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Escambo é a troca direta de um produto por outro, sem dinheiro. O que veio primeiro: a troca ou o dinheiro?",
+      "retorno": "Antes do dinheiro, as pessoas faziam escambo: trocavam diretamente um produto por outro. A dificuldade era achar alguém que quisesse exatamente o que você tinha. Produtos aceitos por todos, como o sal, passaram a funcionar como dinheiro, e a palavra salário vem daí."
+    },
+    {
+      "id": "olitef-2025-n1-q04",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2025 · Nível 1 · Questão 4",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Taxa Selic",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "Carolina consultou o site do Banco Central e viu que a taxa Selic estava em 13,25% ao ano. O que essa informação significa?",
+      "alternativas": [
+        "A inflação do último ano foi de 13,25%.",
+        "A taxa básica de juros da economia está em 13,25% ao ano.",
+        "Espera-se que o PIB cresça 13,25%.",
+        "As ações vão subir 13,25% no próximo ano.",
+        "Nenhum empréstimo no Brasil pode cobrar mais de 13,25% ao ano."
+      ],
+      "correta": 1,
+      "justificativas": [
+        "A Selic é a taxa básica de juros, definida pelo Copom do Banco Central, e serve de referência para as outras taxas.",
+        "A Selic mede quanto os preços subiram no ano.",
+        "A Selic é o limite máximo que os bancos podem cobrar."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Inflação, PIB e Selic são coisas diferentes. Qual delas é uma taxa de juros definida pelo Banco Central?",
+      "retorno": "A Selic é a taxa básica de juros da economia, definida pelo Comitê de Política Monetária (Copom) do Banco Central. Ela não mede a inflação (isso é o IPCA) nem é um limite para os empréstimos: os bancos cobram taxas maiores, que costumam subir e descer junto com a Selic."
+    },
+    {
+      "id": "olitef-2025-n1-q05",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2025 · Nível 1 · Questão 5",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Orçamento e investimento",
+      "pensamento_computacional": [
+        "Decomposição"
+      ],
+      "enunciado": "Otávio ganhava R$ 2.000,00 por mês, gastava R$ 1.800,00 e investia o restante no Tesouro Selic. Depois de um aumento de salário, passou a gastar R$ 1.900,00 por mês e, mesmo assim, conseguiu investir o dobro do que investia antes. De quanto foi o aumento?",
+      "alternativas": [
+        "R$ 200,00",
+        "R$ 250,00",
+        "R$ 300,00",
+        "R$ 350,00",
+        "R$ 400,00"
+      ],
+      "correta": 2,
+      "justificativas": [
+        "Antes ele investia R$ 200,00; agora investe R$ 400,00. O novo salário é 1.900 + 400 = 2.300, ou seja, R$ 300,00 a mais.",
+        "O investimento novo é de R$ 400,00, e todo esse valor veio do aumento.",
+        "Os gastos subiram R$ 100,00 e o investimento também, então o aumento foi de R$ 200,00."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Organize em duas colunas, antes e depois: salário = gastos + investimento.",
+      "retorno": "Antes: 2.000 = 1.800 + 200 (ele investia R$ 200,00). Depois: investe o dobro, R$ 400,00, e gasta R$ 1.900,00; o novo salário é 1.900 + 400 = R$ 2.300,00. O aumento foi de 2.300 - 2.000 = R$ 300,00."
+    },
+    {
+      "id": "olitef-2025-n1-q06",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2025 · Nível 1 · Questão 6",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Comparação de preços",
+      "pensamento_computacional": [
+        "Decomposição",
+        "Algoritmos"
+      ],
+      "enunciado": "Isaque quer comprar exatamente 3 pacotes de biscoito, gastando o mínimo possível. Na loja 1, cada pacote custa R$ 5,50. Na loja 2, o pacote avulso custa R$ 7,00, mas quem leva um par paga R$ 4,00 por pacote. Como ele deve comprar e quanto vai pagar?",
+      "alternativas": [
+        "Os 3 pacotes na loja 2, pagando R$ 21,00.",
+        "Os 3 pacotes na loja 1, pagando R$ 16,50.",
+        "Os 3 pacotes na loja 2, pagando R$ 15,00.",
+        "1 pacote na loja 1 e 2 pacotes na loja 2, pagando R$ 13,50.",
+        "2 pacotes na loja 1 e 1 pacote na loja 2, pagando R$ 13,50."
+      ],
+      "correta": 3,
+      "justificativas": [
+        "O par sai mais barato na loja 2 (R$ 8,00) e o pacote avulso sai mais barato na loja 1 (R$ 5,50): 8,00 + 5,50 = 13,50.",
+        "Comprar tudo na mesma loja sempre sai mais barato.",
+        "A loja 1 é a mais barata para pacotes avulsos, então vale comprar nela o maior número possível de pacotes."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Compare por partes: quanto custa um par em cada loja? E um pacote sozinho?",
+      "retorno": "Na loja 2, o par custa 2 × 4,00 = R$ 8,00, menos que dois pacotes na loja 1 (R$ 11,00). Já o terceiro pacote, sozinho, custa R$ 7,00 na loja 2 e R$ 5,50 na loja 1. A melhor combinação é o par na loja 2 e o avulso na loja 1: R$ 13,50. A alternativa E tem o mesmo valor, mas a combinação errada: 2 pacotes na loja 1 e 1 na loja 2 custariam 11,00 + 7,00 = R$ 18,00."
+    },
+    {
+      "id": "olitef-2025-n1-q07",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2025 · Nível 1 · Questão 7",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Juros simples e compostos",
+      "pensamento_computacional": [
+        "Reconhecimento de padrões"
+      ],
+      "enunciado": "Complete, na ordem: “No regime de juros ____, o dinheiro cresce de forma linear. No regime de juros ____, ele cresce de forma ____. No Brasil, o regime mais usado é o de juros ____.”",
+      "alternativas": [
+        "compostos, simples, exponencial, simples.",
+        "simples, compostos, exponencial, compostos.",
+        "simples, compostos, crescente, simples.",
+        "compostos, simples, crescente, simples.",
+        "simples, compostos, exponencial, simples."
+      ],
+      "correta": 1,
+      "justificativas": [
+        "Nos juros simples o acréscimo de cada período é sempre o mesmo; nos compostos os juros incidem sobre o saldo acumulado, e é assim que bancos e lojas calculam.",
+        "Os juros compostos crescem de forma linear porque a taxa é sempre a mesma.",
+        "O regime mais usado é o simples, porque é o mais fácil de calcular."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Pense na diferença entre somar sempre o mesmo valor e multiplicar sempre pelo mesmo fator.",
+      "retorno": "Nos juros simples, cada período acrescenta o mesmo valor (progressão aritmética: crescimento linear). Nos compostos, cada período multiplica o saldo pelo mesmo fator 1 + i (progressão geométrica: crescimento exponencial). Financiamentos, cartões e aplicações no Brasil usam juros compostos."
+    },
+    {
+      "id": "olitef-2025-n1-q08",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2025 · Nível 1 · Questão 8",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Poupar para uma meta",
+      "pensamento_computacional": [
+        "Decomposição",
+        "Algoritmos"
+      ],
+      "enunciado": "Natan quer comprar à vista um celular de R$ 1.340,00. Ele já tem R$ 150,00 guardados e vai poupar R$ 170,00 por mês. Em quantos meses terá o dinheiro necessário?",
+      "alternativas": [
+        "4 meses",
+        "5 meses",
+        "6 meses",
+        "8 meses",
+        "7 meses"
+      ],
+      "correta": 4,
+      "justificativas": [
+        "Faltam 1.340 - 150 = R$ 1.190,00, e 1.190 ÷ 170 = 7.",
+        "Basta dividir o preço pelo valor poupado: 1.340 ÷ 170 é quase 8.",
+        "Somando 150 + 170 a cada mês, o dinheiro dobra e chega lá em 4 meses."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Primeiro descubra quanto ainda falta; depois, quantas parcelas de R$ 170,00 cabem nesse valor. É o laço da Poupança Interativa do Módulo I.",
+      "retorno": "Falta juntar 1.340 - 150 = R$ 1.190,00. Como 7 × 170 = 1.190, em exatamente 7 meses Natan completa o valor. Quem divide 1.340 por 170 esquece o dinheiro já guardado e chega a 8 meses."
+    },
+    {
+      "id": "olitef-2025-n1-q17",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2025 · Nível 1 · Questão 17",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Inflação e rendimento",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "Com o dinheiro que tem hoje, a mãe de Carlinhos compra exatamente dez cestas básicas. Ela aplicou esse dinheiro em um título que rende 100% do CDI. Em qual situação, ao resgatar tudo, ela conseguirá comprar MAIS de dez cestas?",
+      "alternativas": [
+        "Se o CDI e o IPCA (a inflação) forem iguais no período.",
+        "Se o CDI ficar estável no período.",
+        "Se o CDI for maior que o IPCA no período.",
+        "Se o IPCA for maior que o CDI no período.",
+        "Se houver hiperinflação no período."
+      ],
+      "correta": 2,
+      "justificativas": [
+        "Se o rendimento (CDI) supera a inflação (IPCA), o dinheiro cresce mais que os preços: há ganho real de poder de compra.",
+        "Qualquer rendimento positivo aumenta o poder de compra, mesmo com inflação maior.",
+        "Basta o CDI não cair para que ela compre mais cestas."
+      ],
+      "justificativa_correta": 0,
+      "dica": "O preço da cesta acompanha a inflação (IPCA); o dinheiro aplicado acompanha o CDI. Qual dos dois precisa crescer mais?",
+      "retorno": "Para comprar mais cestas, o dinheiro precisa crescer mais do que o preço delas. O dinheiro rende o CDI e os preços sobem com o IPCA: só há ganho real se o CDI for maior que o IPCA. Se forem iguais, ela continua comprando dez cestas; se o IPCA for maior, compra menos."
+    },
+    {
+      "id": "olitef-2025-n1-q18",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2025 · Nível 1 · Questão 18",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Riscos dos investimentos",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "Leia três situações. I: o preço de um investimento sobe e desce muito em pouco tempo. II: uma empresa deixa de pagar o que deve a quem lhe emprestou dinheiro (dá um “calote”). III: o investidor quer vender um título, mas não consegue vendê-lo no dia em que precisa. Qual tipo de risco aparece em cada situação?",
+      "alternativas": [
+        "I: crédito; II: liquidez; III: liquidez.",
+        "I: mercado; II: crédito; III: liquidez.",
+        "I: crédito; II: liquidez; III: mercado.",
+        "I: mercado; II: mercado; III: liquidez.",
+        "I: mercado; II: liquidez; III: crédito."
+      ],
+      "correta": 1,
+      "justificativas": [
+        "Oscilação de preço é risco de mercado; calote é risco de crédito; dificuldade de vender é risco de liquidez.",
+        "Todo risco de perder dinheiro é risco de crédito.",
+        "Risco de liquidez é o risco de o preço subir e descer."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Crédito: quem deve pagar paga? Liquidez: dá para transformar em dinheiro rapidamente? Mercado: o preço varia?",
+      "retorno": "Situação I: o preço oscila, é risco de mercado. Situação II: o devedor não paga, é risco de crédito. Situação III: não há comprador no momento desejado, é risco de liquidez."
+    },
+    {
+      "id": "olitef-2025-n1-q20",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2025 · Nível 1 · Questão 20",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Renda variável",
+      "pensamento_computacional": [
+        "Reconhecimento de padrões"
+      ],
+      "enunciado": "No caminho da escola, Ivan passa por uma loja de canetas e percebe que o preço delas muda muito: em poucos dias, a mesma caneta já custou de R$ 2,00 a R$ 20,00. Que característica das ações esse comportamento lembra?",
+      "alternativas": [
+        "Dividendos.",
+        "Crescimento exponencial.",
+        "Volatilidade.",
+        "Rendimento constante.",
+        "Índice de lucro."
+      ],
+      "correta": 2,
+      "justificativas": [
+        "Volatilidade é a intensidade com que um preço sobe e desce; quanto mais oscila, mais volátil.",
+        "Como o preço chegou a R$ 20,00, ele cresceu de forma exponencial.",
+        "Dividendos são as variações de preço das ações."
+      ],
+      "justificativa_correta": 0,
+      "dica": "O preço da caneta subiu sempre ou ficou subindo e descendo?",
+      "retorno": "O preço da caneta oscila muito em pouco tempo, ora alto, ora baixo. Nas ações, essa característica se chama volatilidade. Dividendos são a parte do lucro que a empresa distribui aos acionistas e não têm relação com a oscilação do preço."
+    },
+    {
+      "id": "olitef-2024-n1-q01",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2024 · Nível 1 · Questão 1",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Juros compostos",
+      "pensamento_computacional": [
+        "Algoritmos",
+        "Reconhecimento de padrões"
+      ],
+      "enunciado": "Vânia e Nilza tinham, cada uma, R$ 10.000,00 guardados debaixo do colchão. Vânia aplicou o dinheiro em um investimento que rende 10% ao ano, em juros compostos; Nilza deixou o dinheiro onde estava. Depois de 3 anos, qual é a diferença entre os valores das duas?",
+      "alternativas": [
+        "R$ 3.000,00",
+        "R$ 3.300,00",
+        "R$ 13.000,00",
+        "R$ 3.310,00",
+        "R$ 13.620,00"
+      ],
+      "correta": 3,
+      "justificativas": [
+        "Em juros compostos, cada ano multiplica o saldo por 1,1: 11.000, depois 12.100, depois 13.310; a diferença é 13.310 - 10.000.",
+        "São 10% por ano durante 3 anos, ou seja, 30% de 10.000 = R$ 3.000,00.",
+        "A resposta é o valor final de Vânia, porque Nilza não teve rendimento."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Calcule ano a ano: os juros do 2º ano incidem sobre o saldo do fim do 1º ano.",
+      "retorno": "Ano 1: 10.000 × 1,1 = 11.000. Ano 2: 11.000 × 1,1 = 12.100. Ano 3: 12.100 × 1,1 = 13.310. Nilza continua com R$ 10.000,00, então a diferença é R$ 3.310,00. Quem calcula 3 × 10% = 30% usa juros simples e chega a R$ 3.000,00; os R$ 310,00 a mais são os juros sobre juros."
+    },
+    {
+      "id": "olitef-2024-n1-q03",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2024 · Nível 1 · Questão 3",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Consumo consciente",
+      "pensamento_computacional": [
+        "Decomposição"
+      ],
+      "enunciado": "Mila viu um cartaz na vitrine: “Compre 3 pares de sapatos, ganhe uma bolsa e pague em 12 parcelas que cabem no seu bolso!”. Os sapatos dela ainda estão em bom estado. Quais atitudes ajudam a evitar uma compra por impulso? I: fazer uma lista de desejos e não comprar o que estiver fora dela. II: comparar preços em outras lojas, físicas e on-line. III: montar um orçamento para saber se é possível pagar a compra. IV: perguntar a taxa de juros das parcelas, e não olhar só o valor de cada uma.",
+      "alternativas": [
+        "I e II.",
+        "II e III.",
+        "I, II e IV.",
+        "I e III.",
+        "I, II, III e IV."
+      ],
+      "correta": 4,
+      "justificativas": [
+        "Todas criam uma pausa para comparar, planejar e calcular antes de decidir.",
+        "Se a parcela cabe no bolso, não é preciso perguntar a taxa de juros.",
+        "Fazer orçamento não ajuda, porque a promoção dura pouco."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Para cada atitude, pergunte: ela ajuda a pensar antes de comprar?",
+      "retorno": "As quatro atitudes ajudam. A lista separa desejo de necessidade; comparar preços mostra se a oferta é mesmo boa; o orçamento diz se a compra cabe no mês; e a taxa de juros revela o custo real do parcelamento, que o valor da parcela esconde."
+    },
+    {
+      "id": "olitef-2024-n1-q05",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2024 · Nível 1 · Questão 5",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Juros simples e compostos",
+      "pensamento_computacional": [
+        "Reconhecimento de padrões"
+      ],
+      "enunciado": "Yasmin aplicou R$ 1.000,00 em um título que rende sempre R$ 100,00 por ano: depois de 6 anos, tinha R$ 1.600,00. Flávia aplicou R$ 1.000,00 em um título prefixado de 12,3% ao ano e, depois de 6 anos, tinha cerca de R$ 2.005,76: o dinheiro dobrou. Que tipo de juros paga cada título?",
+      "alternativas": [
+        "Yasmin: juros simples; Flávia: juros compostos.",
+        "Yasmin: juros compostos; Flávia: juros simples.",
+        "Yasmin: juros simples; Flávia: juros complexos.",
+        "Yasmin: juros compostos; Flávia: juros compostos.",
+        "Yasmin: juros complexos; Flávia: juros simples."
+      ],
+      "correta": 0,
+      "justificativas": [
+        "Yasmin ganha sempre o mesmo valor por ano; no título de Flávia, os juros de cada ano também rendem juros nos anos seguintes.",
+        "Flávia ganhou mais só porque a taxa dela é maior; o tipo de juros é o mesmo.",
+        "“Juros complexos” é o nome dos juros que dobram o dinheiro."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Teste: quanto dá 1.000 + 6 × 123? E 1.000 × 1,123 multiplicado seis vezes?",
+      "retorno": "Yasmin ganha R$ 100,00 todo ano: 1.000 + 6 × 100 = 1.600 (juros simples). Para Flávia, 1.000 × 1,123^6 é aproximadamente 2.005,76: cada ano multiplica o saldo por 1,123 (juros compostos). Com juros simples de 12,3% ao ano, ela teria só 1.000 + 6 × 123 = R$ 1.738,00. Não existem “juros complexos”."
+    },
+    {
+      "id": "olitef-2024-n1-q07",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2024 · Nível 1 · Questão 7",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Orçamento familiar",
+      "pensamento_computacional": [
+        "Decomposição"
+      ],
+      "enunciado": "A família de Ali recebe R$ 2.000,00 por mês. Despesas fixas: aluguel R$ 600,00, luz R$ 250,00 e água R$ 50,00. Despesas variáveis: alimentação R$ 400,00, transporte R$ 200,00 e lazer R$ 180,00. Qual afirmação é correta?",
+      "alternativas": [
+        "Sobram R$ 680,00 para investir.",
+        "As despesas são 18% maiores que a renda.",
+        "As despesas fixas são o dobro das variáveis.",
+        "As despesas correspondem a 84% da renda da família.",
+        "Se as despesas variáveis subirem 20%, a família passará a gastar mais do que recebe."
+      ],
+      "correta": 3,
+      "justificativas": [
+        "Fixas: R$ 900,00; variáveis: R$ 780,00; total: R$ 1.680,00, e 1.680 ÷ 2.000 = 0,84.",
+        "Basta comparar as despesas fixas (R$ 900,00) com a renda.",
+        "Com as variáveis 20% maiores, o total passa de R$ 2.000,00."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Decomponha: some as fixas, some as variáveis, some tudo e compare com a renda.",
+      "retorno": "Fixas: 600 + 250 + 50 = 900. Variáveis: 400 + 200 + 180 = 780. Total: 1.680, que é 84% de 2.000. Sobram R$ 320,00 (e não 680). Com as variáveis 20% maiores (780 × 1,2 = 936), o total seria 1.836, ainda abaixo da renda."
+    },
+    {
+      "id": "olitef-2024-n1-q08",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2024 · Nível 1 · Questão 8",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Planejamento de longo prazo",
+      "pensamento_computacional": [
+        "Decomposição"
+      ],
+      "enunciado": "Márcio tem 25 anos e quer se preparar para a aposentadoria aos 65. Ele planeja guardar R$ 500,00 por mês até os 45 anos e R$ 700,00 por mês dos 45 aos 65. Sem contar rendimentos, quanto ele terá guardado ao todo?",
+      "alternativas": [
+        "R$ 118.000,00",
+        "R$ 288.000,00",
+        "R$ 218.000,00",
+        "R$ 188.000,00",
+        "R$ 318.000,00"
+      ],
+      "correta": 1,
+      "justificativas": [
+        "São 20 × 12 × 500 = 120.000 na primeira fase e 20 × 12 × 700 = 168.000 na segunda: 288.000 ao todo.",
+        "Basta somar 500 + 700 e multiplicar por 12 meses.",
+        "São 40 anos guardando a média de R$ 600,00: 40 × 600."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Divida o problema em duas fases e conte os meses de cada uma.",
+      "retorno": "Dos 25 aos 45 anos são 20 anos, ou 240 meses: 240 × 500 = R$ 120.000,00. Dos 45 aos 65, mais 240 meses: 240 × 700 = R$ 168.000,00. Total: R$ 288.000,00. Com rendimentos, o valor final seria bem maior; veja os juros compostos no Módulo III."
+    },
+    {
+      "id": "olitef-2024-n1-q12",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2024 · Nível 1 · Questão 12",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Risco de crédito",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "Bruna decidiu investir em renda fixa e quer o título com o menor risco de crédito do Brasil, para não precisar se preocupar. Em que ela deve investir?",
+      "alternativas": [
+        "Em um título do Tesouro Direto.",
+        "Em um CDB do Banco Cristal.",
+        "Em um CDB do Banco Central.",
+        "Em uma debênture do BNDES.",
+        "Em uma debênture de uma empresa S/A."
+      ],
+      "correta": 0,
+      "justificativas": [
+        "No Tesouro Direto quem deve é o governo federal, considerado o devedor de menor risco de crédito do país.",
+        "O Banco Central emite CDBs, e por isso eles são os mais seguros.",
+        "Debêntures de empresas grandes nunca deixam de ser pagas."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Risco de crédito é o risco de quem pegou o dinheiro não devolver. Quem é o devedor em cada opção?",
+      "retorno": "Os títulos do Tesouro Direto são empréstimos ao governo federal (Tesouro Nacional), considerado o emissor de menor risco de crédito no Brasil. O Banco Central não emite CDB, que é emitido por bancos, e debêntures são dívidas de empresas, que podem atrasar ou deixar de pagar."
+    },
+    {
+      "id": "olitef-2024-n1-q13",
+      "competicao": "OLITEF",
+      "fonte": "OLITEF 2024 · Nível 1 · Questão 13",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "oficial",
+      "tema": "Risco e retorno",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "No aplicativo de uma corretora, dois CDBs com o mesmo prazo pagam rendimentos diferentes: 102% do CDI no Banco A e 110% do CDI no Banco B. Por que existe essa diferença?",
+      "alternativas": [
+        "Alguns bancos são mais generosos que outros.",
+        "A taxa básica de juros é diferente em cada estado.",
+        "Cada banco tem o seu próprio CDI, e no fim todos rendem igual.",
+        "Bancos com maior risco de crédito precisam pagar mais para compensar o risco.",
+        "Alguns CDBs são isentos de imposto de renda, por isso pagam mais."
+      ],
+      "correta": 3,
+      "justificativas": [
+        "Quem empresta a um banco mais arriscado exige rendimento maior: risco e retorno andam juntos.",
+        "O CDI muda de banco para banco.",
+        "Bancos que pagam mais são sempre os mais seguros."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Por que alguém emprestaria dinheiro a um banco menos conhecido?",
+      "retorno": "O CDI é o mesmo para todos; o que muda é o percentual que cada banco oferece. Bancos com maior risco de crédito precisam oferecer mais para atrair quem investe. Um rendimento maior costuma ser o preço de um risco maior."
+    },
+    {
+      "id": "obmf-2025-2-q01",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 1",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Impostos na nota fiscal",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "Um trecho da nota fiscal de compra de um celular mostra: valor total R$ 1.169,10; desconto R$ 0,00; base de cálculo do ICMS R$ 1.169,10; valor do ICMS R$ 198,75; valor do IPI R$ 0,00. Qual afirmação é correta?",
+      "alternativas": [
+        "O IPI, imposto municipal, corresponde a 17% do valor da compra.",
+        "O ICMS, imposto federal, corresponde a 20% do valor da compra.",
+        "O IPI, imposto estadual, não foi cobrado nesta compra.",
+        "O ICMS, imposto municipal, corresponde a 15% do valor da compra.",
+        "O ICMS, imposto estadual, corresponde a 17% do valor da compra."
+      ],
+      "correta": 4,
+      "justificativas": [
+        "198,75 ÷ 1.169,10 é aproximadamente 0,17, e o ICMS é um imposto estadual.",
+        "O IPI aparece zerado, então nenhum imposto foi cobrado.",
+        "O ICMS é federal, porque aparece em notas do país inteiro."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Divida o valor do imposto pela base de cálculo. O ICMS é cobrado pelos estados; o IPI, pela União.",
+      "retorno": "198,75 ÷ 1.169,10 é aproximadamente 0,17, isto é, 17%. O ICMS (Imposto sobre Circulação de Mercadorias e Serviços) é estadual; o IPI (Imposto sobre Produtos Industrializados) é federal e, nesta nota, foi zero. A alternativa C erra ao chamar o IPI de estadual."
+    },
+    {
+      "id": "obmf-2025-2-q13",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 13",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Porcentagem e base de cálculo",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "Carlos pesquisou três planos de academia: Básico, R$ 90,00 por mês; Intermediário, R$ 120,00 por mês; Premium, R$ 150,00 por mês. Qual é a única afirmação correta?",
+      "alternativas": [
+        "O Básico custa 65% do Premium.",
+        "O Intermediário é 25% mais caro que o Básico.",
+        "A diferença entre o Premium e o Básico é 45% do Intermediário.",
+        "O Intermediário custa 80% do Premium.",
+        "Em um ano, o Premium custa R$ 700,00 a mais que o Básico."
+      ],
+      "correta": 3,
+      "justificativas": [
+        "120 ÷ 150 = 0,8, ou seja, 80%.",
+        "120 - 90 = 30, e 30 é 25% de 120, então o Intermediário é 25% mais caro.",
+        "Em um ano, a diferença é 60 × 12 = 700."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Toda porcentagem tem uma base: 80% de quê? Divida o valor comparado pelo valor de referência.",
+      "retorno": "120 ÷ 150 = 0,80: o Intermediário custa 80% do Premium. As outras: 90 ÷ 150 é 60% (não 65%); o Intermediário é 30 ÷ 90, cerca de 33,3%, mais caro que o Básico (os 25% usam a base errada, 120); a diferença de R$ 60,00 é 50% de 120; e a diferença anual é 60 × 12 = R$ 720,00."
+    },
+    {
+      "id": "obmf-2025-2-q14",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 14",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Ponto de equilíbrio",
+      "pensamento_computacional": [
+        "Decomposição",
+        "Algoritmos"
+      ],
+      "enunciado": "A Livraria Saber vende cada livro, em média, por R$ 50,00 e paga R$ 20,00 ao fornecedor por livro. Os custos fixos do mês (aluguel, salários e contas) somam R$ 7.800,00. Qual é a única afirmação correta?",
+      "alternativas": [
+        "O ponto de equilíbrio é de 250 livros, com receita de R$ 12.500,00.",
+        "Para ter lucro de 30% sobre o faturamento, a receita precisa ser de R$ 39.000,00.",
+        "O ponto de equilíbrio é de 260 livros, com receita de R$ 13.000,00.",
+        "Para lucrar R$ 4.200,00, a loja precisa vender 350 livros.",
+        "Vendendo 350 livros, o lucro é de R$ 3.000,00."
+      ],
+      "correta": 2,
+      "justificativas": [
+        "Cada livro deixa R$ 30,00 para pagar os custos fixos: 7.800 ÷ 30 = 260 livros, e 260 × 50 = 13.000.",
+        "O ponto de equilíbrio é o custo fixo dividido pelo preço: 7.800 ÷ 50.",
+        "Basta vender livros suficientes para pagar o fornecedor."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Quanto sobra de cada livro vendido depois de pagar o fornecedor? Quantas dessas sobras cobrem R$ 7.800,00?",
+      "retorno": "Margem por livro: 50 - 20 = R$ 30,00. Ponto de equilíbrio: 7.800 ÷ 30 = 260 livros (receita de 260 × 50 = R$ 13.000,00). Conferindo as outras: lucro de 4.200 exige (7.800 + 4.200) ÷ 30 = 400 livros; com 350 livros o lucro é 350 × 30 - 7.800 = R$ 2.700,00; e lucro de 30% do faturamento exige receita de R$ 26.000,00. Explore na fase 9 do Módulo III."
+    },
+    {
+      "id": "obmf-2025-2-q16",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 16",
+      "adaptacao": "Texto reescrito; a alternativa B foi modificada (na prova, ela também era verdadeira). Dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Custo do crédito",
+      "pensamento_computacional": [
+        "Decomposição"
+      ],
+      "enunciado": "Ana Clara precisa de R$ 500,00 para completar o investimento da sua confeitaria e encontrou quatro opções de crédito: cheque especial (paga R$ 600,00 daqui a 1 mês); cartão de crédito (5 parcelas de R$ 110,00); empréstimo pessoal (10 parcelas de R$ 65,00); empréstimo com a avó (2 parcelas de R$ 260,00). Ela quer pagar o menor valor total. Qual afirmação é correta?",
+      "alternativas": [
+        "O cartão é a opção mais barata, pois sua parcela de R$ 110,00 é a menor.",
+        "No empréstimo pessoal, ela pagará ao todo R$ 600,00.",
+        "O empréstimo com a avó é o mais vantajoso, pois o total pago é o menor.",
+        "O cheque especial é a opção mais cara, com R$ 100,00 de juros em um mês.",
+        "O empréstimo pessoal e o da avó têm o mesmo custo total."
+      ],
+      "correta": 2,
+      "justificativas": [
+        "Comparando os totais, 600, 550, 650 e 520, o da avó é o menor.",
+        "A melhor opção é a de menor parcela, porque pesa menos no mês.",
+        "A melhor opção é a de menos parcelas, porque termina mais rápido."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Multiplique o número de parcelas pelo valor de cada parcela e compare os totais.",
+      "retorno": "Totais: cheque especial R$ 600,00; cartão 5 × 110 = R$ 550,00; empréstimo pessoal 10 × 65 = R$ 650,00 (o mais caro); avó 2 × 260 = R$ 520,00 (o menor). Menor parcela não significa menor custo: o empréstimo pessoal tem a menor parcela e o maior total. E o prazo também importa: o cheque especial cobra R$ 100,00 de juros em apenas 1 mês, ou seja, 20% ao mês."
+    },
+    {
+      "id": "obmf-2025-2-q17",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 17",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Sistemas de equações",
+      "pensamento_computacional": [
+        "Algoritmos"
+      ],
+      "enunciado": "Mariana e Lucas guardaram em um cofre apenas notas de R$ 10,00 e de R$ 20,00 para comprar um videogame de R$ 700,00. Ao abrir o cofre, contaram 40 notas, que somavam exatamente R$ 700,00. Qual afirmação é correta?",
+      "alternativas": [
+        "Havia 10 notas de R$ 10,00 e 30 notas de R$ 20,00.",
+        "As notas de R$ 20,00 somavam R$ 500,00.",
+        "Havia o dobro de notas de R$ 10,00 em relação às de R$ 20,00.",
+        "Havia 20 notas de cada tipo.",
+        "Com 15 notas de R$ 10,00, seriam necessárias 30 de R$ 20,00 para chegar ao total."
+      ],
+      "correta": 0,
+      "justificativas": [
+        "Se as 40 notas fossem de R$ 10,00, seriam R$ 400,00; faltam R$ 300,00, e cada troca de uma nota de 10 por uma de 20 acrescenta R$ 10,00: são 30 trocas.",
+        "Metade de cada tipo dá 20 × 10 + 20 × 20 = 700.",
+        "As notas de 20 valem o dobro, então devem ser o dobro das de 10."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Teste uma hipótese: e se todas as notas fossem de R$ 10,00? Quanto faltaria?",
+      "retorno": "Com x notas de 10 e y de 20: x + y = 40 e 10x + 20y = 700. Tirando 10 × (x + y) = 400 da segunda equação, 10y = 300; logo y = 30 e x = 10. Conferindo: 100 + 600 = 700. B erra (as notas de 20 somam R$ 600,00) e E também (150 + 600 = 750)."
+    },
+    {
+      "id": "obmf-2025-2-q18",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 18",
+      "adaptacao": "Texto reescrito; a alternativa E foi modificada (na prova, ela também era verdadeira). Dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Expressões algébricas e lucro",
+      "pensamento_computacional": [
+        "Abstração",
+        "Decomposição"
+      ],
+      "enunciado": "A turma do 9º ano vai fazer uma festa. O custo fixo (salão, som e segurança) é de R$ 2.500,00, e a plataforma de vendas fica com 10% do valor de cada ingresso. O ingresso Pista custa R$ 30,00 e o VIP, R$ 50,00. Foram vendidos X = 100 ingressos Pista e Y = 50 VIP. Qual afirmação é correta?",
+      "alternativas": [
+        "L = 30X + 50Y - 250, e o lucro foi de R$ 5.250,00.",
+        "L = 30X + 50Y - 0,10(30X + 50Y), e o lucro foi de R$ 4.950,00.",
+        "L = 0,90(30X + 50Y) - 2.500, e o lucro foi de R$ 2.450,00.",
+        "L = 30X + 50Y - 2.500, e o lucro foi de R$ 3.000,00.",
+        "Com L = 0,90(30X + 50Y) - 2.500, vendendo 200 Pista e 100 VIP, o lucro seria de R$ 8.000,00."
+      ],
+      "correta": 2,
+      "justificativas": [
+        "A turma recebe 90% do valor vendido e ainda paga o custo fixo: 0,9 × 5.500 - 2.500.",
+        "A taxa de 10% da plataforma é cobrada sobre o custo fixo.",
+        "Basta subtrair o custo fixo da receita; a taxa da plataforma não muda o lucro."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Escreva a receita bruta, tire os 10% da plataforma e, depois, o custo fixo.",
+      "retorno": "Receita bruta: 30 × 100 + 50 × 50 = 5.500. A plataforma fica com 10%: sobram 0,9 × 5.500 = 4.950. Tirando o custo fixo: 4.950 - 2.500 = R$ 2.450,00. Com 200 Pista e 100 VIP, o lucro seria 0,9 × 11.000 - 2.500 = R$ 7.400,00."
+    },
+    {
+      "id": "obmf-2025-2-q19",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 19",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Proporcionalidade",
+      "pensamento_computacional": [
+        "Decomposição",
+        "Abstração"
+      ],
+      "enunciado": "Na confeitaria Doce Encanto, 4 confeiteiros, trabalhando 6 horas por dia, fazem 200 bolos em 5 dias e gastam R$ 3.000,00 em ingredientes. Com mais 2 contratados (6 confeiteiros) trabalhando 8 horas por dia, no mesmo ritmo e com o mesmo custo de ingredientes por bolo, quanto será gasto em ingredientes em 10 dias?",
+      "alternativas": [
+        "R$ 12.000,00.",
+        "R$ 2.500,00, pois uma equipe maior é mais eficiente.",
+        "R$ 6.000,00, pois o número de dias dobrou.",
+        "R$ 4.500,00, pois os novos confeiteiros diluem os custos.",
+        "R$ 9.000,00, pois a equipe e as horas aumentaram na mesma proporção."
+      ],
+      "correta": 0,
+      "justificativas": [
+        "Em 4 × 6 × 5 = 120 horas de trabalho saem 200 bolos; em 6 × 8 × 10 = 480 horas saem 4 vezes mais, 800 bolos, a R$ 15,00 cada.",
+        "Só o número de dias muda o custo, então ele dobra.",
+        "Mais gente trabalhando reduz o custo dos ingredientes."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Use “horas de trabalho” (pessoas × horas por dia × dias) como unidade.",
+      "retorno": "Antes: 4 × 6 × 5 = 120 horas de trabalho para 200 bolos. Agora: 6 × 8 × 10 = 480 horas, 4 vezes mais, logo 800 bolos. Custo por bolo: 3.000 ÷ 200 = R$ 15,00; total: 800 × 15 = R$ 12.000,00. Os ingredientes dependem do número de bolos, não do tamanho da equipe."
+    },
+    {
+      "id": "obmf-2025-2-q21",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 21",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Divisão proporcional",
+      "pensamento_computacional": [
+        "Decomposição"
+      ],
+      "enunciado": "Uma empresa vai dividir um bônus de R$ 10.000,00 entre Ana e Bruno, em partes diretamente proporcionais às metas que cada um bateu: Ana bateu 8 metas e Bruno, 12. Quanto recebe cada um?",
+      "alternativas": [
+        "Ana R$ 5.000,00 e Bruno R$ 5.000,00.",
+        "Ana R$ 4.000,00 e Bruno R$ 6.000,00.",
+        "Ana R$ 3.333,33 e Bruno R$ 6.666,67.",
+        "Ana R$ 6.000,00 e Bruno R$ 4.000,00.",
+        "Ana R$ 4.500,00 e Bruno R$ 5.500,00."
+      ],
+      "correta": 1,
+      "justificativas": [
+        "São 20 metas ao todo; cada meta vale 10.000 ÷ 20 = R$ 500,00.",
+        "Quem bateu mais metas recebe o dobro, então Bruno fica com 2/3.",
+        "Dividir igualmente é o justo, já que os dois se dedicaram."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Some as metas e descubra quanto vale cada uma.",
+      "retorno": "Total de metas: 8 + 12 = 20; cada meta vale 10.000 ÷ 20 = R$ 500,00. Ana: 8 × 500 = R$ 4.000,00; Bruno: 12 × 500 = R$ 6.000,00. A razão 8 : 12 é igual a 2 : 3, e não 1 : 2."
+    },
+    {
+      "id": "obmf-2025-2-q22",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 22",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Custos de uma viagem",
+      "pensamento_computacional": [
+        "Decomposição"
+      ],
+      "enunciado": "João vai viajar 520 km de carro. O carro faz, em média, 14 km por litro, e a gasolina custa R$ 5,80 o litro. No caminho há 3 pedágios de R$ 7,00 cada. Considerando só combustível e pedágios, qual será o custo da viagem?",
+      "alternativas": [
+        "R$ 208,43",
+        "R$ 215,43",
+        "R$ 222,43",
+        "R$ 236,43",
+        "R$ 243,43"
+      ],
+      "correta": 3,
+      "justificativas": [
+        "520 ÷ 14 litros a R$ 5,80 dão cerca de R$ 215,43; com 3 × 7 = R$ 21,00 de pedágios, o total é R$ 236,43.",
+        "O custo da viagem é só o combustível, R$ 215,43.",
+        "Basta somar um pedágio ao combustível: 215,43 + 7."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Decomponha: litros necessários, custo do combustível, custo dos pedágios.",
+      "retorno": "Litros: 520 ÷ 14, cerca de 37,14 L. Combustível: 37,14 × 5,80, cerca de R$ 215,43. Pedágios: 3 × 7 = R$ 21,00. Total: R$ 236,43. A alternativa B esquece os pedágios."
+    },
+    {
+      "id": "obmf-2025-2-q24",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 24",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Média ponderada",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "Um investidor comprou 100 ações de uma empresa a R$ 15,00 cada e, depois, mais 200 ações da mesma empresa a R$ 18,00 cada. Qual foi o preço médio (ponderado) pago por ação?",
+      "alternativas": [
+        "R$ 15,00",
+        "R$ 16,50",
+        "R$ 17,00",
+        "R$ 17,50",
+        "R$ 18,00"
+      ],
+      "correta": 2,
+      "justificativas": [
+        "Total pago: 1.500 + 3.600 = 5.100, dividido por 300 ações dá R$ 17,00.",
+        "A média de 15 e 18 é 16,50.",
+        "O preço médio é o da compra maior, R$ 18,00."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Na média ponderada, cada preço pesa conforme a quantidade comprada.",
+      "retorno": "Primeira compra: 100 × 15 = R$ 1.500,00. Segunda: 200 × 18 = R$ 3.600,00. Total: R$ 5.100,00 por 300 ações, ou seja, R$ 17,00 por ação. A média simples, R$ 16,50, trataria as duas compras como se tivessem a mesma quantidade."
+    },
+    {
+      "id": "obmf-2025-2-q26",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 26",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Ponto de equilíbrio",
+      "pensamento_computacional": [
+        "Abstração",
+        "Algoritmos"
+      ],
+      "enunciado": "Uma empresa vende camisetas a R$ 20,00 cada. O custo tem uma parte fixa de R$ 500,00 e uma parte variável de R$ 10,00 por camiseta. Sendo x o número de camisetas, qual alternativa traz a equação do ponto de equilíbrio (receita = custo) e a quantidade correta?",
+      "alternativas": [
+        "20x + 10x = 500; 20 camisetas.",
+        "20x = 500 - 10x; 50 camisetas.",
+        "20x - 500 = 10x; 25 camisetas.",
+        "20x = 500 + 10x; 50 camisetas.",
+        "20 + x = 500 + 10x; 55 camisetas."
+      ],
+      "correta": 3,
+      "justificativas": [
+        "Receita 20x e custo 500 + 10x; igualando, 10x = 500 e x = 50.",
+        "O custo variável deve ser subtraído do custo fixo.",
+        "Basta dividir o custo fixo pelo preço: 500 ÷ 20 = 25."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Escreva a receita e o custo separadamente, em função de x, e só depois iguale.",
+      "retorno": "Receita: R = 20x. Custo: C = 500 + 10x. R = C dá 20x = 500 + 10x, logo 10x = 500 e x = 50. Curiosidade: a equação da alternativa C é equivalente (20x - 500 = 10x), mas a quantidade, 25, está errada, e por isso a alternativa inteira é falsa. Com 50 camisetas, receita e custo valem R$ 1.000,00."
+    },
+    {
+      "id": "obmf-2025-2-q27",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 27",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Rendimento de aplicações",
+      "pensamento_computacional": [
+        "Decomposição"
+      ],
+      "enunciado": "Mariana tem R$ 10.000,00 para aplicar por um ano e encontrou estas rentabilidades brutas anuais: poupança, 6%; Tesouro Selic, 13%; CDB, 15%. Qual alternativa traz os rendimentos corretos e o investimento de maior ganho?",
+      "alternativas": [
+        "Poupança R$ 60,00; Tesouro Selic R$ 1.300,00; CDB R$ 1.500,00. O CDB rende mais.",
+        "Poupança R$ 600,00; Tesouro Selic R$ 1.300,00; CDB R$ 1.500,00. O CDB rende mais.",
+        "Poupança R$ 600,00; Tesouro Selic R$ 1.300,00; CDB R$ 1.500,00. O Tesouro Selic rende mais.",
+        "Poupança R$ 600,00; Tesouro Selic R$ 130,00; CDB R$ 1.500,00. O CDB rende mais.",
+        "Poupança R$ 600,00; Tesouro Selic R$ 1.300,00; CDB R$ 150,00. O Tesouro Selic rende mais."
+      ],
+      "correta": 1,
+      "justificativas": [
+        "1% de 10.000 é 100; logo 6% = 600, 13% = 1.300 e 15% = 1.500, e o maior é o do CDB.",
+        "6% de 10.000 é 60, porque basta multiplicar 10.000 por 0,006.",
+        "O Tesouro Selic é o mais seguro, por isso é o que rende mais."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Calcule 1% de R$ 10.000,00 e use esse valor como unidade.",
+      "retorno": "1% de 10.000 é R$ 100,00. Poupança: 6 × 100 = R$ 600,00; Tesouro Selic: 13 × 100 = R$ 1.300,00; CDB: 15 × 100 = R$ 1.500,00. O CDB tem o maior ganho bruto. Na vida real, também contam os impostos e o risco de cada aplicação."
+    },
+    {
+      "id": "obmf-2025-2-q28",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 28",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Probabilidade e desconto",
+      "pensamento_computacional": [
+        "Decomposição"
+      ],
+      "enunciado": "Uma loja sorteia um cupom de desconto de uma urna com 10 cupons: 5 de 10%, 3 de 20% e 2 de 30%. Um cliente vai pagar uma compra de R$ 300,00. Qual é a probabilidade de ele tirar um cupom de pelo menos 20%, e qual é o menor desconto possível, em reais?",
+      "alternativas": [
+        "50% e R$ 90,00.",
+        "30% e R$ 30,00.",
+        "50% e R$ 30,00.",
+        "20% e R$ 60,00.",
+        "50% e R$ 60,00."
+      ],
+      "correta": 2,
+      "justificativas": [
+        "São 3 + 2 = 5 cupons favoráveis em 10 (50%); o menor desconto é 10% de 300, ou R$ 30,00.",
+        "“Pelo menos 20%” conta só os cupons de 20%: 3 em 10.",
+        "O menor desconto é o de 20%, que é o valor citado na pergunta."
+      ],
+      "justificativa_correta": 0,
+      "dica": "“Pelo menos 20%” inclui os cupons de 20% e os de 30%.",
+      "retorno": "Cupons de pelo menos 20%: 3 + 2 = 5 em 10, probabilidade de 5/10 = 50%. O menor desconto possível vem do cupom de 10%: 10% de R$ 300,00 = R$ 30,00."
+    },
+    {
+      "id": "obmf-2025-2-q29",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 29",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Ganho real e inflação",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "Carlos ganhava R$ 3.000,00 e recebeu um aumento de 8%. No mesmo período, a inflação (IPCA) foi de 5%. Qual foi o ganho real do salário de Carlos, em porcentagem e em reais, a preços do início do período?",
+      "alternativas": [
+        "3%, que correspondem a R$ 90,00.",
+        "3%, que correspondem a R$ 85,71.",
+        "2,86%, que correspondem a R$ 85,71.",
+        "2,86%, que correspondem a R$ 90,00.",
+        "13%, que correspondem a R$ 390,00."
+      ],
+      "correta": 2,
+      "justificativas": [
+        "O ganho real compara fatores: 1,08 ÷ 1,05 é cerca de 1,0286; o salário novo, R$ 3.240,00, vale 3.240 ÷ 1,05, cerca de R$ 3.085,71, em preços do início.",
+        "Ganho real é a diferença das taxas: 8% - 5% = 3%.",
+        "Aumento e inflação se somam: 8% + 5% = 13%."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Taxas se combinam multiplicando ou dividindo fatores (1 + taxa), e não somando ou subtraindo porcentagens.",
+      "retorno": "Salário novo: 3.000 × 1,08 = R$ 3.240,00. Em preços do início do período, ele vale 3.240 ÷ 1,05, cerca de R$ 3.085,71: um ganho real de R$ 85,71, que é 85,71 ÷ 3.000, cerca de 2,86%. A subtração 8% - 5% = 3% é só uma aproximação. É o mesmo raciocínio do desafio do dinheiro na gaveta."
+    },
+    {
+      "id": "obmf-2025-2-q30",
+      "competicao": "OBMF",
+      "fonte": "OBMF 2025.2 · 6º e 7º anos · Questão 30",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Área e custo",
+      "pensamento_computacional": [
+        "Decomposição"
+      ],
+      "enunciado": "Um aquário em forma de cubo, com 1 m de aresta, não tem tampa. O vidro das quatro paredes laterais custa R$ 150,00 o metro quadrado, e o da base, mais reforçado, R$ 250,00 o metro quadrado. Quanto custa todo o vidro?",
+      "alternativas": [
+        "R$ 600,00",
+        "R$ 750,00",
+        "R$ 850,00",
+        "R$ 900,00",
+        "R$ 1.000,00"
+      ],
+      "correta": 2,
+      "justificativas": [
+        "São 4 laterais de 1 m² (4 × 150 = 600) e 1 base de 1 m² (250): 850.",
+        "O cubo tem 6 faces, todas com o preço das laterais: 6 × 150 = 900.",
+        "São 5 faces a R$ 150,00: 5 × 150 = 750."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Sem tampa, quantas faces o aquário tem? Quais têm preço diferente?",
+      "retorno": "Cada face mede 1 m × 1 m = 1 m². Laterais: 4 × 150 = R$ 600,00. Base: 1 × 250 = R$ 250,00. Sem tampa, o total é R$ 850,00."
+    },
+    {
+      "id": "bebras-2023-b-t09",
+      "competicao": "BEBRAS",
+      "fonte": "Bebras 2023 · Nível B · Tarefa 9",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Filas e escalonamento",
+      "pensamento_computacional": [
+        "Algoritmos",
+        "Decomposição"
+      ],
+      "enunciado": "Cinco castores vão usar, um de cada vez, uma máquina de fazer brinquedos. Quem chega espera numa área de espera. Sempre que a máquina fica livre, entra o castor que já está esperando e cujo brinquedo leva MENOS tempo. André: carrinho, 5 min, chega às 8h00. Beto: urso, 10 min, chega às 8h00. Carlos: boneca, 7 min, chega às 8h04. Daniel: trenzinho, 12 min, chega às 8h10. Elias: foguete, 9 min, chega às 8h10. Em que ordem eles usam a máquina?",
+      "alternativas": [
+        "André, Beto, Carlos, Daniel, Elias.",
+        "André, Beto, Carlos, Elias, Daniel.",
+        "André, Carlos, Elias, Beto, Daniel.",
+        "André, Carlos, Beto, Elias, Daniel."
+      ],
+      "correta": 2,
+      "justificativas": [
+        "Simulando o relógio: às 8h05 a escolha é entre Beto (10) e Carlos (7); às 8h12, entre Beto (10), Daniel (12) e Elias (9); depois vêm Beto e Daniel.",
+        "Quem chega primeiro é atendido primeiro.",
+        "Basta ordenar todos pelo tempo do brinquedo, sem olhar o horário de chegada."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Simule o relógio: anote a hora em que a máquina fica livre e quem está esperando nesse momento.",
+      "retorno": "8h00: esperam André (5) e Beto (10); André usa a máquina até 8h05. 8h05: esperam Beto (10) e Carlos (7, chegou às 8h04); Carlos usa até 8h12. 8h12: esperam Beto (10), Daniel (12) e Elias (9); Elias usa até 8h21. Depois Beto, até 8h31, e por fim Daniel. Atenção: aqui a ordem coincide com a de “menor tempo”, mas por sorte. Se Carlos chegasse às 8h06, Beto entraria antes dele: o algoritmo precisa olhar quem já está esperando. Sistemas de pagamento usam regras de fila parecidas."
+    },
+    {
+      "id": "bebras-2024-b-t06",
+      "competicao": "BEBRAS",
+      "fonte": "Bebras 2024 · Nível B · Tarefa 6",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Sequência de comandos",
+      "pensamento_computacional": [
+        "Algoritmos"
+      ],
+      "enunciado": "Um castor-robô leva tocos de madeira até uma barragem. Há tocos nas posições 1 e 2, uma ponte na posição 3 e a barragem na posição 4. O robô carrega um toco por vez, só atravessa o rio pela ponte e entende três comandos: Tx (ir até a posição x), P (pegar um toco) e S (soltar o toco). Por exemplo, T3-T1-P-T3-S leva o robô à ponte e à posição 1, onde pega um toco, e depois o faz voltar à ponte e soltar o toco ali. Qual sequência leva um toco da posição 1 e um da posição 2 até a barragem?",
+      "alternativas": [
+        "T3-T1-P-T3-T4-S-T3-T1-P-T3-T4-S",
+        "T3-T1-P-T3-T4-S-T3-T2-S-T3-T4-S",
+        "T3-T2-P-T3-T4-S-T3-T1-P-T3-T4-S",
+        "T3-T1-P-T3-S-T3-T2-P-T3-S-T4-T3"
+      ],
+      "correta": 2,
+      "justificativas": [
+        "É a única que pega (P) um toco na posição 2 e outro na posição 1 e solta (S) cada um na posição 4.",
+        "A ordem dos comandos não importa, desde que o robô termine perto da posição 4.",
+        "Pegar dois tocos na posição 1 dá no mesmo, porque os tocos são iguais."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Execute cada sequência como se você fosse o robô: onde ele está quando faz cada P e cada S?",
+      "retorno": "A pega duas vezes na posição 1. B vai à posição 2, mas solta (S) em vez de pegar (P). D solta os tocos na ponte (posição 3). Só C pega em 2, solta em 4, pega em 1 e solta em 4. Executar o algoritmo passo a passo para conferir é depurar."
+    },
+    {
+      "id": "bebras-2024-b-t12",
+      "competicao": "BEBRAS",
+      "fonte": "Bebras 2024 · Nível B · Tarefa 12",
+      "adaptacao": "Texto reescrito pelo AlgoFin; dados e gabarito preservados.",
+      "gabarito": "resolvido",
+      "tema": "Ordenação",
+      "pensamento_computacional": [
+        "Algoritmos",
+        "Reconhecimento de padrões"
+      ],
+      "enunciado": "Numa estação, um guindaste retira as caixas dos vagões de um trem, sempre da mais leve para a mais pesada, e só consegue retirar a caixa do vagão que está passando embaixo dele. O trem passa pelo guindaste quantas voltas forem necessárias, sempre com os vagões na mesma ordem. Exemplo: com as caixas 12, 47, 25 e 33, nessa ordem, a 1ª volta retira 12, 25 e 33, e a 2ª volta retira 47: são 2 voltas. Qual trem precisa de MAIS voltas?",
+      "alternativas": [
+        "23, 17, 45, 58, 34, 65, 77",
+        "17, 45, 58, 23, 65, 77, 34",
+        "65, 23, 77, 45, 17, 58, 34",
+        "23, 17, 34, 58, 65, 45, 77"
+      ],
+      "correta": 2,
+      "justificativas": [
+        "Cada vez que a próxima caixa mais leve está num vagão que já passou, é preciso mais uma volta; no trem C isso acontece 3 vezes, e são 4 voltas.",
+        "Precisa de mais voltas o trem que começa com a caixa mais pesada.",
+        "Todos precisam do mesmo número de voltas, porque têm as mesmas caixas."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Simule: risque as caixas na ordem 17, 23, 34, 45, 58, 65, 77 e conte quantas vezes precisa voltar ao início do trem.",
+      "retorno": "No trem C: a 1ª volta retira 17; a 2ª, 23 e 34; a 3ª, 45 e 58; a 4ª, 65 e 77. Os trens A e D precisam de 3 voltas, e o B, de 2. Contar quantas vezes a sequência ordenada “volta para trás” é uma ideia usada em algoritmos de ordenação."
+    },
+    {
+      "id": "algofin-inflacao-gaveta",
+      "competicao": "ALGOFIN",
+      "fonte": "Desafio AlgoFin (inspirado em olimpíada de Educação Financeira)",
+      "adaptacao": "Problema autoral do AlgoFin.",
+      "gabarito": "autoral",
+      "tema": "Inflação e poder de compra",
+      "pensamento_computacional": [
+        "Abstração"
+      ],
+      "enunciado": "Maria guardou R$ 1.000,00 numa gaveta por um ano. Nesse mesmo ano, a inflação do país foi de 5%. Do ponto de vista da Educação Financeira, o que aconteceu com o dinheiro da Maria?",
+      "alternativas": [
+        "O dinheiro rendeu 5%, pois estava num local seguro.",
+        "Ela perdeu cerca de R$ 50,00 em poder de compra.",
+        "O valor das notas na gaveta diminuiu para R$ 950,00.",
+        "O poder de compra se manteve exatamente igual."
+      ],
+      "correta": 1,
+      "justificativas": [
+        "As notas não mudam, mas com preços 5% mais altos o mesmo dinheiro compra menos: cerca de R$ 50,00 a menos.",
+        "Dinheiro guardado em lugar seguro rende juros.",
+        "Com inflação, o valor escrito nas notas diminui."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Inflação é o aumento geral dos preços. Se os preços sobem 5% e o dinheiro parado não rende nada, a mesma quantia passa a comprar menos: perde-se poder de compra, mesmo sem perder nenhuma nota.",
+      "retorno": "As notas continuam somando R$ 1.000,00, mas os preços subiram 5%. O que custava R$ 1.000,00 no início do ano passou a custar R$ 1.050,00: faltam R$ 50,00 para comprar as mesmas coisas (perda medida em preços do fim do ano). Em preços do início do ano, os R$ 1.000,00 passam a comprar o que R$ 952,38 compravam (1.000 ÷ 1,05): uma perda de cerca de R$ 47,62. Por isso a alternativa diz “cerca de”."
+    },
+    {
+      "id": "algofin-taxa-equivalente",
+      "competicao": "ALGOFIN",
+      "fonte": "Desafio AlgoFin (inspirado em olimpíadas)",
+      "adaptacao": "Problema autoral do AlgoFin.",
+      "gabarito": "autoral",
+      "tema": "Taxas equivalentes",
+      "pensamento_computacional": [
+        "Reconhecimento de padrões"
+      ],
+      "enunciado": "Uma aplicação rende 1% ao mês, com juros compostos. Quanto ela rende em um ano?",
+      "alternativas": [
+        "Exatamente 12%, porque 12 × 1% = 12%.",
+        "Exatamente 1%, porque a taxa não muda.",
+        "Cerca de 12,68%, porque os juros de cada mês também rendem juros nos meses seguintes.",
+        "Cerca de 11,36%, porque os juros diminuem com o tempo."
+      ],
+      "correta": 2,
+      "justificativas": [
+        "Cada mês multiplica o saldo por 1,01; doze meses multiplicam por 1,01^12, cerca de 1,1268.",
+        "Taxas mensais viram anuais multiplicando por 12.",
+        "Os juros diminuem com o tempo, por isso a taxa anual fica abaixo de 12%."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Com juros compostos, multiplique os fatores: um mês a 1% multiplica o saldo por 1,01; doze meses multiplicam o saldo por 1,01 doze vezes seguidas.",
+      "retorno": "Em um ano, o saldo é multiplicado por 1,01 doze vezes: 1,01^12 é cerca de 1,1268, um rendimento de cerca de 12,68%, e não de 12%. A taxa de 12% é a proporcional (12 × 1%); a de 12,68% é a equivalente. O mesmo raciocínio, ao contrário, mostra que 12% ao ano equivalem a cerca de 0,95% ao mês."
+    },
+    {
+      "id": "algofin-descontos-sucessivos",
+      "competicao": "ALGOFIN",
+      "fonte": "Desafio AlgoFin (inspirado em olimpíadas)",
+      "adaptacao": "Problema autoral do AlgoFin.",
+      "gabarito": "autoral",
+      "tema": "Descontos sucessivos",
+      "pensamento_computacional": [
+        "Abstração",
+        "Reconhecimento de padrões"
+      ],
+      "enunciado": "Uma loja dá 20% de desconto em um produto e, no caixa, mais 10% sobre o preço já com desconto. Qual é o desconto total sobre o preço original?",
+      "alternativas": [
+        "30%",
+        "20%",
+        "25%",
+        "28%",
+        "32%"
+      ],
+      "correta": 3,
+      "justificativas": [
+        "Cada desconto é um fator: 0,8 × 0,9 = 0,72; o preço final é 72% do original.",
+        "Descontos se somam: 20% + 10% = 30%.",
+        "Só vale o maior desconto, 20%."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Teste com um preço de R$ 100,00 e aplique um desconto de cada vez.",
+      "retorno": "R$ 100,00 com 20% de desconto: R$ 80,00. Com mais 10% sobre 80: R$ 72,00. O desconto total foi de 28%, e não de 30%. Com fatores: 0,8 × 0,9 = 0,72, logo 1 - 0,72 = 0,28. É a mesma estrutura dos juros compostos, com sinal trocado."
+    },
+    {
+      "id": "algofin-parcelado-sem-juros",
+      "competicao": "ALGOFIN",
+      "fonte": "Desafio AlgoFin (inspirado em olimpíadas)",
+      "adaptacao": "Problema autoral do AlgoFin.",
+      "gabarito": "autoral",
+      "tema": "Juros embutidos",
+      "pensamento_computacional": [
+        "Algoritmos",
+        "Decomposição"
+      ],
+      "enunciado": "Um produto custa R$ 1.080,00 à vista ou 10 parcelas “sem juros” de R$ 120,00, a primeira um mês após a compra. Usando a tabela Price do AlgoFin com valor R$ 1.080,00 e 10 meses, um estudante obteve: taxa de 1,5% ao mês, parcela de R$ 117,11; 1,9%, parcela de R$ 119,60; 2%, parcela de R$ 120,23. O que se pode concluir?",
+      "alternativas": [
+        "Não há juros, porque o anúncio diz “sem juros”.",
+        "Os juros são de 11,1% ao mês, porque 1.200 é 11,1% maior que 1.080.",
+        "Os juros são de exatamente 2% ao mês.",
+        "Os juros são de 1,5% ao mês.",
+        "Há juros de cerca de 1,96% ao mês, uma taxa entre 1,9% e 2%."
+      ],
+      "correta": 4,
+      "justificativas": [
+        "A taxa procurada faz a parcela ser R$ 120,00; como 119,60 < 120 < 120,23, ela fica entre 1,9% e 2%.",
+        "Basta comparar os totais: 1.200 - 1.080 = 120, ou 11,1% ao mês.",
+        "Se a loja diz que não há juros, a taxa é zero."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Procure a taxa que faz a parcela da Price ficar igual a R$ 120,00: teste, compare e ajuste.",
+      "retorno": "Sem juros, a parcela seria 1.080 ÷ 10 = R$ 108,00. Como a loja cobra R$ 120,00, há juros embutidos. A parcela cresce com a taxa: 1,9% dá R$ 119,60 e 2% dá R$ 120,23, então a taxa está entre as duas, perto de 1,96% ao mês. Testar, comparar e ajustar é o método das aproximações sucessivas. Os 11,1% comparam totais sem considerar o tempo e não são uma taxa mensal."
+    },
+    {
+      "id": "algofin-sac-padrao",
+      "competicao": "ALGOFIN",
+      "fonte": "Desafio AlgoFin (inspirado em olimpíadas)",
+      "adaptacao": "Problema autoral do AlgoFin.",
+      "gabarito": "autoral",
+      "tema": "Sistema SAC",
+      "pensamento_computacional": [
+        "Reconhecimento de padrões"
+      ],
+      "enunciado": "Um financiamento de R$ 1.200,00 a 2% ao mês em 6 meses, pelo SAC, tem amortização de R$ 200,00 por mês. Os juros do 1º mês são de R$ 24,00. De quanto os juros diminuem de um mês para o seguinte?",
+      "alternativas": [
+        "R$ 4,00",
+        "R$ 2,00",
+        "R$ 24,00",
+        "R$ 200,00",
+        "Não diminuem: são sempre R$ 24,00."
+      ],
+      "correta": 0,
+      "justificativas": [
+        "O saldo cai R$ 200,00 por mês, e 2% de 200 é R$ 4,00: os juros formam uma progressão aritmética de razão -4.",
+        "Os juros são sempre 2% do valor financiado.",
+        "Os juros caem pela metade a cada mês."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Juros do mês = 2% do saldo devedor. Quanto o saldo diminui por mês?",
+      "retorno": "Saldos no início de cada mês: 1.200, 1.000, 800, 600, 400 e 200. Juros: 24, 20, 16, 12, 8 e 4. Eles caem 2% × 200 = R$ 4,00 por mês. Confira gerando a tabela do SAC no Módulo III."
+    },
+    {
+      "id": "algofin-tempo-dobrar",
+      "competicao": "ALGOFIN",
+      "fonte": "Desafio AlgoFin (inspirado em olimpíadas)",
+      "adaptacao": "Problema autoral do AlgoFin.",
+      "gabarito": "autoral",
+      "tema": "Crescimento exponencial",
+      "pensamento_computacional": [
+        "Algoritmos",
+        "Reconhecimento de padrões"
+      ],
+      "enunciado": "Um capital é aplicado a 1% ao mês, em juros compostos. Em quantos meses, no mínimo, ele dobra de valor?",
+      "alternativas": [
+        "50 meses",
+        "100 meses",
+        "12 meses",
+        "70 meses",
+        "200 meses"
+      ],
+      "correta": 3,
+      "justificativas": [
+        "Repetindo “saldo = saldo × 1,01”, o saldo passa de 2 vezes o capital pela primeira vez no 70º mês.",
+        "Para dobrar, são precisos 100% de juros, e 100% ÷ 1% = 100 meses.",
+        "Juros compostos dobram o dinheiro na metade do tempo dos simples: 50 meses."
+      ],
+      "justificativa_correta": 0,
+      "dica": "Use o simulador de juros: teste prazos e veja quando o montante passa de 2 vezes o capital.",
+      "retorno": "1,01^69 é cerca de 1,987, e 1,01^70 é cerca de 2,007: o capital dobra no 70º mês. Com juros simples seriam 100 meses. Regra prática: 70 dividido pela taxa (em %) estima o tempo para dobrar."
+    }
+  ]
 }
