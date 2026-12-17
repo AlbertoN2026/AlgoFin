@@ -32,6 +32,9 @@ android.minapi = 24
 android.ndk = 25b
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
+# Versão fixa das build-tools: sem ela, o Buildozer tenta instalar a mais nova
+# listada pelo Google (às vezes uma versão de teste, como 38.0.0rc1, que não
+# pode ser instalada), e a compilação para com "Aidl not found".
 android.build_tools_version = 34.0.0
 
 # 4. A MÁQUINA DO TEMPO: O Segredo do Sucesso
