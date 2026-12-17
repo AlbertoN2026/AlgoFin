@@ -37,6 +37,21 @@ jobs:
       - name: Instalar Buildozer
         run: pip install buildozer cython==0.29.33 virtualenv
 
+      # O Buildozer instala sempre as build-tools mais novas da lista do Google,
+      # mesmo quando é uma versão de teste (por exemplo, 38.0.0rc1) que não pode
+      # ser baixada; aí a compilação para com "Aidl not found". Por isso:
+      # 1) a primeira passagem baixa o SDK e o NDK (e pode parar nesse erro);
+      # 2) instalamos uma versão estável das build-tools no SDK do Buildozer;
+      # 3) a segunda passagem encontra o aidl e gera o APK.
+      - name: Preparar o SDK do Android (primeira passagem)
+        run: yes | buildozer -v android debug || true
+
+      - name: Instalar build-tools estáveis
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;34.0.0"
+          ls "$SDK/build-tools"
+
       - name: Gerar o APK
         run: yes | buildozer -v android debug
 
