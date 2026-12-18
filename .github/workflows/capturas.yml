@@ -1,0 +1,42 @@
+name: Capturar telas do AlgoFin
+
+# Abre o aplicativo (Kivy 2.3.0 e KivyMD 1.1.1, as versões do APK) numa tela
+# virtual, percorre as telas com dados de exemplo e guarda as imagens como
+# artefato "AlgoFin-capturas". Execução manual: Actions > Capturar telas do
+# AlgoFin > Run workflow.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  capturas:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Tela virtual e OpenGL por software
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1 libgl1-mesa-dri libegl1 libgles2 libmtdev1
+
+      - name: Kivy e KivyMD
+        run: pip install "kivy[base]==2.3.0" kivymd==1.1.1 requests
+
+      - name: Capturar as telas
+        env:
+          KIVY_NO_ARGS: "1"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          xvfb-run -a -s "-screen 0 1280x1024x24" python conferencia/capturar_telas.py capturas
+          ls -l capturas
+
+      - name: Guardar as imagens
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlgoFin-capturas
+          path: capturas/
