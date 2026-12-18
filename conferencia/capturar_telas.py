@@ -1,9 +1,11 @@
 """Capturas das telas do AlgoFin para a dissertação (v1.4).
 
 Abre o aplicativo de verdade (Kivy e KivyMD), com dados de exemplo gravados
-numa pasta temporária, percorre as telas e grava uma imagem de cada uma no
-tamanho de janela usado nas capturas anteriores (360 x 640), ampliada três
-vezes para impressão (1080 x 1920). Nada é gravado na pasta de dados real.
+numa pasta temporária, percorre as telas e fotografa a janela em cada uma. O
+leiaute é o de um celular de 360 x 640 dp, como nas capturas anteriores, com
+densidade 3 (1080 x 1920 pixels), como num celular de alta resolução. A imagem
+é lida da própria janela, depois de desenhada, para sair igual ao que aparece
+na tela (sombras e fundo incluídos). Nada é gravado na pasta de dados real.
 
 Uso, na raiz do repositório:
     python conferencia/capturar_telas.py capturas
@@ -20,7 +22,8 @@ import traceback
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PASTA_APP = os.path.join(RAIZ, "AlgoFin")
-ESCALA = 3
+DENSIDADE = 3                       # 1 dp = 3 pixels
+LARGURA, ALTURA = 360 * DENSIDADE, 640 * DENSIDADE
 REGISTRO = []
 
 
@@ -67,12 +70,13 @@ def preparar_dados(pasta, hoje=None):
 def executar(saida):
     os.makedirs(saida, exist_ok=True)
     os.environ.setdefault("KIVY_NO_ARGS", "1")
+    os.environ["KIVY_METRICS_DENSITY"] = str(DENSIDADE)
     sys.path.insert(0, PASTA_APP)
     os.chdir(PASTA_APP)
 
     from kivy.config import Config
-    Config.set("graphics", "width", "360")
-    Config.set("graphics", "height", "640")
+    Config.set("graphics", "width", str(LARGURA))
+    Config.set("graphics", "height", str(ALTURA))
     Config.set("graphics", "resizable", "0")
     Config.set("input", "mouse", "mouse,disable_multitouch")
 
@@ -85,7 +89,9 @@ def executar(saida):
     from kivy.uix.screenmanager import NoTransition
     from kivy.uix.scrollview import ScrollView
 
-    log(f"Kivy {kivy.__version__}; KivyMD {kivymd.__version__}")
+    Window.size = (LARGURA, ALTURA)   # main.py define 360 x 640 para densidade 1
+    log(f"Kivy {kivy.__version__}; KivyMD {kivymd.__version__}; "
+        f"janela {LARGURA} x {ALTURA}; densidade {DENSIDADE}")
     pasta_dados = tempfile.mkdtemp(prefix="algofin_capturas_")
     preparar_dados(pasta_dados)
 
@@ -113,6 +119,14 @@ def executar(saida):
         if sv is not None:
             sv.scroll_y = 1
 
+    def alinhar_no_topo(sv, w, margem):
+        """Rola até o elemento ficar no alto da área visível (mesma conta do
+        ScrollView.scroll_to, mas sempre alinhando pelo topo)."""
+        topo_w = sv.parent.to_widget(*w.to_window(w.right, w.top))[1]
+        dy = sv.top - (topo_w + margem)
+        _, dsy = sv.convert_distance_to_scroll(0, dy)
+        sv.scroll_y = max(0.0, min(1.0, sv.scroll_y - dsy))
+
     def rolar_para(trecho, exato=False):
         def ajuste(app):
             base = area(app)
@@ -121,7 +135,7 @@ def executar(saida):
                 texto = str(getattr(w, "text", "") or "")
                 if (texto == trecho) if exato else (trecho in texto):
                     if sv is not None:
-                        sv.scroll_to(w, padding=dp(8), animate=False)
+                        alinhar_no_topo(sv, w, dp(24))
                     return
             log(f"  aviso: texto não encontrado: {trecho!r}")
         return ajuste
@@ -233,18 +247,45 @@ def executar(saida):
             Clock.schedule_once(lambda dt: self._capturar(nome), 0.6)
 
         def _capturar(self, nome):
+            """Lê a imagem da janela logo depois de um quadro desenhado (evento
+            on_flip, o mesmo usado nos testes gráficos do próprio Kivy)."""
             caminho = os.path.join(saida, nome)
-            try:
-                self.root.export_to_png(caminho, scale=ESCALA)
-                log(f"ok {nome}")
-            except Exception:
-                log(f"ERRO ao capturar {nome} (tentando a janela):\n{traceback.format_exc()}")
+            estado = {"feito": False}
+
+            def ao_desenhar(*args):
+                if estado["feito"]:
+                    return
+                estado["feito"] = True
+                Window.unbind(on_flip=ao_desenhar)
                 try:
-                    Window.screenshot(name=caminho)
-                    log(f"ok {nome} (janela)")
+                    gerado = Window.screenshot(name=caminho)
+                    if gerado and os.path.abspath(gerado) != caminho:
+                        os.replace(gerado, caminho)   # o Kivy acrescenta um número ao nome
+                    log(f"ok {nome}")
                 except Exception:
-                    log(f"ERRO na captura da janela {nome}:\n{traceback.format_exc()}")
-            Clock.schedule_once(self._proximo, 0.3)
+                    log(f"ERRO ao fotografar a janela em {nome}:\n{traceback.format_exc()}")
+                    self._exportar(nome, caminho)
+                Clock.schedule_once(self._proximo, 0.3)
+
+            def sem_quadro(*args):
+                if estado["feito"]:
+                    return
+                estado["feito"] = True
+                Window.unbind(on_flip=ao_desenhar)
+                log(f"  aviso: nenhum quadro desenhado em {nome}; exportando o widget")
+                self._exportar(nome, caminho)
+                Clock.schedule_once(self._proximo, 0.3)
+
+            Window.bind(on_flip=ao_desenhar)
+            Window.canvas.ask_update()
+            Clock.schedule_once(sem_quadro, 3.0)
+
+        def _exportar(self, nome, caminho):
+            try:
+                self.root.export_to_png(caminho)
+                log(f"ok {nome} (exportado; sombras podem sair erradas)")
+            except Exception:
+                log(f"ERRO ao exportar {nome}:\n{traceback.format_exc()}")
 
         def _fim(self, motivo):
             if getattr(self, "_encerrado", False):
