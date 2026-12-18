@@ -63,6 +63,48 @@
         adaptive_height: True
 
 
+# Cartão de jogo da tela inicial (v1.4): ícone colorido, título e subtítulo,
+# no mesmo formato horizontal do cartão "Materiais de apoio"
+<JogoCard@MDCard>:
+    icon: "gamepad-variant-outline"
+    text: ""
+    subtext: ""
+    cor: 0, 0.412, 0.361, 1
+    orientation: "horizontal"
+    size_hint_y: None
+    height: "72dp"
+    padding: "16dp", "10dp", "16dp", "10dp"
+    spacing: "14dp"
+    radius: [16]
+    ripple_behavior: True
+    elevation: 1
+    md_bg_color: 1, 1, 1, 1
+
+    MDIcon:
+        icon: root.icon
+        font_size: "32sp"
+        theme_text_color: "Custom"
+        text_color: root.cor
+        pos_hint: {"center_y": .5}
+
+    MDBoxLayout:
+        orientation: "vertical"
+        adaptive_height: True
+        pos_hint: {"center_y": .5}
+
+        MDLabel:
+            text: root.text
+            bold: True
+            font_style: "Subtitle2"
+            adaptive_height: True
+
+        MDLabel:
+            text: root.subtext
+            font_style: "Caption"
+            theme_text_color: "Secondary"
+            adaptive_height: True
+
+
 # Cartão de módulo da tela inicial (trilhas modulares)
 <ModuloCard@MDCard>:
     icone: "book-open-variant"

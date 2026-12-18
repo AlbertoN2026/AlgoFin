@@ -1,0 +1,221 @@
+#:import T tema
+
+<CorridaScreen>:
+    md_bg_color: T.FUNDO
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Corrida dos Juros"
+            elevation: 2
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: "16dp"
+                spacing: "14dp"
+                adaptive_height: True
+
+                # --- Cenário ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "18dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.PRIMARIA
+                    elevation: 2
+
+                    MDLabel:
+                        text: root.cenario_titulo
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Quem chega mais longe?"
+                        font_style: "H6"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.cenario_texto
+                        markup: True
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Em que mês os juros compostos passam à frente?"
+                        font_style: "Subtitle2"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.MOEDA
+                        adaptive_height: True
+
+                # --- Pista ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    spacing: "8dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    elevation: 1
+
+                    MDLabel:
+                        text: root.mes_texto
+                        font_style: "Subtitle1"
+                        bold: True
+                        halign: "center"
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.simples_texto
+                        markup: True
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.MODULO_2
+                        adaptive_height: True
+
+                    MDBoxLayout:
+                        size_hint_y: None
+                        height: "44dp"
+                        md_bg_color: T.FUNDO
+                        radius: [10]
+
+                        FloatLayout:
+                            MDIcon:
+                                icon: "car-side"
+                                font_size: "32sp"
+                                theme_text_color: "Custom"
+                                text_color: T.MODULO_2
+                                size_hint: None, None
+                                size: "40dp", "40dp"
+                                halign: "center"
+                                valign: "middle"
+                                pos_hint: {"x": root.pos_simples * 0.86, "center_y": .5}
+
+                    MDLabel:
+                        text: root.composto_texto
+                        markup: True
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.MODULO_3
+                        adaptive_height: True
+
+                    MDBoxLayout:
+                        size_hint_y: None
+                        height: "44dp"
+                        md_bg_color: T.FUNDO
+                        radius: [10]
+
+                        FloatLayout:
+                            MDIcon:
+                                icon: "car-side"
+                                font_size: "32sp"
+                                theme_text_color: "Custom"
+                                text_color: T.MODULO_3
+                                size_hint: None, None
+                                size: "40dp", "40dp"
+                                halign: "center"
+                                valign: "middle"
+                                pos_hint: {"x": root.pos_composto * 0.86, "center_y": .5}
+
+                # --- Palpite e largada ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    spacing: "8dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    elevation: 1
+
+                    MDLabel:
+                        text: "Seu palpite"
+                        font_style: "Subtitle2"
+                        bold: True
+                        adaptive_height: True
+
+                    MDBoxLayout:
+                        size_hint_y: None
+                        height: "48dp"
+                        spacing: "8dp"
+
+                        MDIconButton:
+                            icon: "minus-circle-outline"
+                            theme_icon_color: "Custom"
+                            icon_color: T.PRIMARIA
+                            pos_hint: {"center_y": .5}
+                            disabled: root.correndo or root.terminou
+                            on_release: root.mudar_palpite(-1)
+
+                        MDLabel:
+                            text: "mês %d" % root.palpite
+                            font_style: "H6"
+                            bold: True
+                            halign: "center"
+                            valign: "middle"
+
+                        MDIconButton:
+                            icon: "plus-circle-outline"
+                            theme_icon_color: "Custom"
+                            icon_color: T.PRIMARIA
+                            pos_hint: {"center_y": .5}
+                            disabled: root.correndo or root.terminou
+                            on_release: root.mudar_palpite(1)
+
+                    MDLabel:
+                        text: "Antes de largar, pense: os juros simples crescem sempre o mesmo valor por mês; os compostos crescem uma porcentagem do que já acumularam. Anote o palpite no caderno e justifique."
+                        font_style: "Caption"
+                        theme_text_color: "Secondary"
+                        adaptive_height: True
+
+                    MDFillRoundFlatButton:
+                        text: root.texto_botao
+                        pos_hint: {"center_x": .5}
+                        md_bg_color: T.DESTAQUE
+                        disabled: root.correndo
+                        on_release: root.acao()
+
+                # --- Resultado ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height if root.resultado_texto else 0
+                    opacity: 1 if root.resultado_texto else 0
+                    md_bg_color: root.resultado_fundo
+                    elevation: 0
+
+                    MDLabel:
+                        text: root.resultado_texto
+                        markup: True
+                        font_style: "Body2"
+                        adaptive_height: True
+
+                # --- Por que os compostos vencem ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height if root.explicacao_texto else 0
+                    opacity: 1 if root.explicacao_texto else 0
+                    md_bg_color: T.PRIMARIA_CLARA
+                    elevation: 0
+
+                    MDLabel:
+                        text: root.explicacao_texto
+                        markup: True
+                        font_style: "Body2"
+                        adaptive_height: True

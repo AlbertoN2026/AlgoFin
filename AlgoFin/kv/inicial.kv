@@ -100,6 +100,34 @@
                         cor: T.PRIMARIA
                         on_release: root.manager.current = 'tutor_ia'
 
+                # --- Jogos (v1.4) ---
+                MDLabel:
+                    text: "Jogos"
+                    font_style: "Subtitle1"
+                    bold: True
+                    adaptive_height: True
+
+                JogoCard:
+                    icon: "piggy-bank-outline"
+                    text: "Banco AlgoFin"
+                    subtext: app.texto_banco
+                    cor: T.MOEDA
+                    on_release: root.manager.current = 'banco'
+
+                JogoCard:
+                    icon: "flag-checkered"
+                    text: "Corrida dos Juros"
+                    subtext: "Simples ou compostos: quem vence?"
+                    cor: T.MODULO_2
+                    on_release: root.manager.current = 'corrida'
+
+                JogoCard:
+                    icon: "account-multiple-outline"
+                    text: "Duelo"
+                    subtext: "Dois jogadores, um celular"
+                    cor: T.MODULO_3
+                    on_release: root.manager.current = 'duelo'
+
                 # --- Trilhas modulares ---
                 MDLabel:
                     text: "Trilhas modulares"

@@ -51,14 +51,23 @@ O teste `conferencia/test_modelo_app.py` compara todas as linhas das tabelas do 
 - `test_olimpiadas.py` valida o banco do Módulo IV e refaz, em aritmética exata, o cálculo de cada questão com contas;
 - `test_modelo_v13.py` confere a evolução mês a mês (Tabela 6 da dissertação) e o imposto de renda de 2026;
 - `test_estrutura_app.py` confere, sem o Kivy, a sintaxe dos .py e dos .kv, o registro das telas, os destinos de navegação e os ids;
-- `test_telas_simuladas.py` abre todas as telas com um Kivy simulado e percorre o Módulo IV como um estudante.
+- `test_telas_simuladas.py` abre todas as telas com um Kivy simulado, percorre o Módulo IV como um estudante e joga os três jogos da v1.4;
+- `test_jogos.py` confere a lógica dos jogos: juros por dia de uso do cofre e da dívida (em centésimos de moeda), mês da ultrapassagem na Corrida dos Juros (frações exatas, com conferência independente por logaritmos) e pontuação do Duelo.
 
 ## Como gerar o APK
 
 Na aba **Actions** do GitHub, execute o fluxo **Compilar APK AlgoFin**. O APK fica disponível para download como artefato da execução.
 
+Para gerar imagens das telas (as figuras da dissertação), execute o fluxo **Capturar telas do AlgoFin**; as imagens ficam no artefato **AlgoFin-capturas** (script `conferencia/capturar_telas.py`).
+
 ## Versões
 
+- **v1.4** — jogos, com o mesmo visual da v1.3 (paleta, cartões e transições não mudaram):
+  - **Banco AlgoFin**: as moedas ganhas nas fases e nas olimpíadas podem ir para um cofre que rende juros compostos de 1% a cada dia de uso do aplicativo; o empréstimo (até 50 moedas) cobra 5% por dia de uso. A tela mostra a fórmula, a projeção para 7 e 30 dias, o tempo para dobrar e o extrato. Valores em centésimos de moeda, com arredondamento ao centésimo a cada dia;
+  - **Corrida dos Juros**: um capital a juros simples (taxa maior) contra o mesmo capital a juros compostos (taxa menor), em 10 cenários; o estudante dá um palpite sobre o mês da ultrapassagem e acompanha a corrida mês a mês; o resultado traz a tabela em torno da ultrapassagem e a explicação (progressão aritmética contra geométrica). Cada cenário dá moedas uma única vez;
+  - **Duelo no mesmo celular**: dois estudantes se alternam respondendo questões reais de olimpíadas em dois níveis, sem internet; em cada rodada, os dois recebem questões da mesma olimpíada. Pontuação 2/1/0; o duelo não altera o progresso do Módulo IV nem dá moedas;
+  - os dados dos jogos ficam em `jogos.json` (gravação atômica), separado do perfil e do progresso das olimpíadas; seção "Jogos" na tela inicial e no menu lateral;
+  - 139 testes automatizados (antes 118).
 - **v1.3** — reorganização do Módulo IV e revisão geral (os cálculos das tabelas do SAC e do Price não mudaram):
   - Módulo IV com questões reais de olimpíadas (OLITEF, OBMF e Bebras), fonte citada, questões de dois níveis (alternativa + justificativa), simulado, progresso salvo (`olimpiadas.json`) e relatório para o professor; a fase 9 do Módulo II passa a usar o mesmo banco;
   - novo visual: paleta verde-petróleo e coral, sem logotipo (`tema.py`, `icone.png`, `presplash.png`), tela inicial com o progresso de cada módulo, fases com título, situação e cadeado, nomes dos módulos uniformizados, menu lateral com todos os módulos, tela "Materiais de apoio";

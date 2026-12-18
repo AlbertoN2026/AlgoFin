@@ -1,0 +1,210 @@
+#:import T tema
+
+<BancoScreen>:
+    md_bg_color: T.FUNDO
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Banco AlgoFin"
+            elevation: 2
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: "16dp"
+                spacing: "14dp"
+                adaptive_height: True
+
+                # --- Cofre, carteira e dívida ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "18dp"
+                    spacing: "4dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.PRIMARIA
+                    elevation: 2
+
+                    MDLabel:
+                        text: "Cofre"
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.cofre_texto
+                        font_style: "H5"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.MOEDA
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.carteira_texto
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.divida_texto
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.dia_texto
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                # --- Valor e operação ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    spacing: "10dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    elevation: 1
+
+                    MDLabel:
+                        text: "Escolha o valor e a operação"
+                        font_style: "Subtitle2"
+                        bold: True
+                        adaptive_height: True
+
+                    MDBoxLayout:
+                        size_hint_y: None
+                        height: "48dp"
+                        spacing: "8dp"
+
+                        MDIconButton:
+                            icon: "minus-circle-outline"
+                            theme_icon_color: "Custom"
+                            icon_color: T.PRIMARIA
+                            pos_hint: {"center_y": .5}
+                            on_release: root.mudar_valor(-1)
+
+                        MDLabel:
+                            text: "%d moedas" % root.valor
+                            font_style: "H6"
+                            bold: True
+                            halign: "center"
+                            valign: "middle"
+
+                        MDIconButton:
+                            icon: "plus-circle-outline"
+                            theme_icon_color: "Custom"
+                            icon_color: T.PRIMARIA
+                            pos_hint: {"center_y": .5}
+                            on_release: root.mudar_valor(1)
+
+                    MDBoxLayout:
+                        spacing: "10dp"
+                        adaptive_height: True
+
+                        MDFillRoundFlatButton:
+                            text: "DEPOSITAR"
+                            size_hint_x: 0.5
+                            md_bg_color: T.PRIMARIA
+                            on_release: root.depositar()
+
+                        MDFillRoundFlatButton:
+                            text: "SACAR"
+                            size_hint_x: 0.5
+                            md_bg_color: T.SECUNDARIA
+                            on_release: root.sacar()
+
+                    MDBoxLayout:
+                        spacing: "10dp"
+                        adaptive_height: True
+
+                        MDFillRoundFlatButton:
+                            text: "EMPRÉSTIMO"
+                            size_hint_x: 0.5
+                            md_bg_color: T.DESTAQUE
+                            on_release: root.emprestar()
+
+                        MDFillRoundFlatButton:
+                            text: "PAGAR DÍVIDA"
+                            size_hint_x: 0.5
+                            md_bg_color: T.MODULO_3
+                            on_release: root.pagar()
+
+                # --- Retorno da operação ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height if root.retorno_texto else 0
+                    opacity: 1 if root.retorno_texto else 0
+                    md_bg_color: root.retorno_fundo
+                    elevation: 0
+
+                    MDLabel:
+                        text: root.retorno_texto
+                        markup: True
+                        font_style: "Body2"
+                        adaptive_height: True
+
+                # --- Quanto o cofre vai render ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: T.PRIMARIA_CLARA
+                    elevation: 0
+
+                    MDLabel:
+                        text: "Quanto o cofre vai render?"
+                        font_style: "Subtitle2"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: T.PRIMARIA
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.projecao_texto
+                        markup: True
+                        font_style: "Body2"
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: "Juros compostos: M = C · (1 + i)ⁿ, com i = 1% e n = dias de uso. O aplicativo repete um passo a cada dia de uso: saldo = saldo × 1,01, arredondado ao centésimo. No jogo os juros são por dia para que o efeito apareça depressa; na poupança de verdade, o rendimento é mensal e bem menor."
+                        font_style: "Caption"
+                        theme_text_color: "Secondary"
+                        adaptive_height: True
+
+                # --- Extrato ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    elevation: 1
+
+                    MDLabel:
+                        text: "Extrato (últimas movimentações)"
+                        font_style: "Subtitle2"
+                        bold: True
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.extrato_texto
+                        markup: True
+                        font_style: "Body2"
+                        adaptive_height: True

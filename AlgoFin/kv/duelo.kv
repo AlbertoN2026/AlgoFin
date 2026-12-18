@@ -1,0 +1,71 @@
+#:import T tema
+
+<DueloScreen>:
+    md_bg_color: T.FUNDO
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Duelo"
+            elevation: 2
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+
+        ScrollView:
+            id: rolagem
+
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: "16dp"
+                spacing: "12dp"
+                adaptive_height: True
+
+                # --- Placar (a cor muda conforme o jogador da vez) ---
+                MDCard:
+                    orientation: "vertical"
+                    padding: "18dp"
+                    spacing: "6dp"
+                    radius: [T.RAIO]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    md_bg_color: root.placar_fundo
+                    elevation: 2
+
+                    MDLabel:
+                        text: root.placar_texto
+                        markup: True
+                        font_style: "H6"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO
+                        adaptive_height: True
+
+                    MDLabel:
+                        text: root.vez_texto
+                        markup: True
+                        font_style: "Body2"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: T.BRANCO_SUAVE
+                        adaptive_height: True
+
+                # --- Configuração, questão da vez ou resultado ---
+                MDBoxLayout:
+                    id: conteudo
+                    orientation: "vertical"
+                    spacing: "10dp"
+                    adaptive_height: True
+
+        # --- Botão fixo na parte de baixo ---
+        MDBoxLayout:
+            size_hint_y: None
+            height: "68dp"
+            padding: "16dp", "10dp"
+            md_bg_color: T.CARTAO
+
+            MDFillRoundFlatButton:
+                text: root.texto_acao
+                size_hint_x: 1
+                md_bg_color: T.PRIMARIA
+                disabled: not root.acao_ativa
+                on_release: root.acao()

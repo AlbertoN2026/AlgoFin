@@ -1,4 +1,4 @@
-"""Paleta e medidas do AlgoFin (v1.3).
+"""Paleta e medidas do AlgoFin (v1.3; mantidas na v1.4).
 
 Paleta verde-petróleo e coral, sem logotipo. As cores ficam num só lugar para
 que todas as telas usem os mesmos tons: nos arquivos .kv, use

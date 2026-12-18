@@ -77,6 +77,10 @@ TELAS = {
     # Módulo IV
     'desafios': ('screens.desafios', 'DesafiosScreen', 'desafios.kv', 'inicial'),
     'desafio_questao': ('screens.desafio_questao', 'DesafioQuestaoScreen', 'desafio_questao.kv', 'desafios'),
+    # Jogos (v1.4)
+    'banco': ('screens.banco', 'BancoScreen', 'banco.kv', 'inicial'),
+    'corrida': ('screens.corrida', 'CorridaScreen', 'corrida.kv', 'inicial'),
+    'duelo': ('screens.duelo', 'DueloScreen', 'duelo.kv', 'inicial'),
 }
 
 # Telas montadas em segundo plano logo depois da abertura, uma por vez, para
@@ -168,6 +172,18 @@ MDNavigationLayout:
                 text: "Módulo IV: Olimpíadas"
                 on_release: screen_manager.current = 'desafios'; nav_drawer.set_state("close")
             MDNavigationDrawerItem:
+                icon: "piggy-bank-outline"
+                text: "Banco AlgoFin"
+                on_release: screen_manager.current = 'banco'; nav_drawer.set_state("close")
+            MDNavigationDrawerItem:
+                icon: "flag-checkered"
+                text: "Corrida dos Juros"
+                on_release: screen_manager.current = 'corrida'; nav_drawer.set_state("close")
+            MDNavigationDrawerItem:
+                icon: "account-multiple-outline"
+                text: "Duelo"
+                on_release: screen_manager.current = 'duelo'; nav_drawer.set_state("close")
+            MDNavigationDrawerItem:
                 icon: "file-document-outline"
                 text: "Materiais de apoio"
                 on_release: screen_manager.current = 'materias'; nav_drawer.set_state("close")
@@ -206,6 +222,9 @@ class AlgoFinApp(MDApp):
     # Módulo IV (o progresso fica em arquivo próprio: olimpiadas.json)
     progresso_olimpiadas = NumericProperty(0)
     texto_olimpiadas = StringProperty("")
+    # Jogos (v1.4; o registro fica em arquivo próprio: jogos.json)
+    texto_banco = StringProperty("No cofre: 0,00 moedas")
+    jogos = None
 
     def build(self):
         self.title = "AlgoFin"
@@ -216,6 +235,7 @@ class AlgoFinApp(MDApp):
         self.theme_cls.accent_hue = T.TOM_DESTAQUE_KIVYMD
         self.load_data()
         self.atualizar_resumo_olimpiadas()
+        self.atualizar_banco()
 
         # Componentes comuns e tela inicial; as demais telas são carregadas sob demanda
         carregar_kv("componentes.kv")
@@ -265,6 +285,11 @@ class AlgoFinApp(MDApp):
 
     def ir_para(self, nome):
         self.root.ids.screen_manager.current = nome
+
+    def atualizar_banco(self):
+        """Lê o registro dos jogos e marca o dia de uso (juros do cofre)."""
+        from screens.jogos_comum import registro_jogos
+        registro_jogos(self)
 
     def atualizar_resumo_olimpiadas(self):
         caminho = os.path.join(self.user_data_dir, NOME_ARQUIVO_PROGRESSO)

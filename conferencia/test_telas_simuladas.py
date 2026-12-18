@@ -8,12 +8,15 @@ que não abrem janela). Assim é possível:
   - percorrer o Módulo IV como um estudante: escolher a olimpíada, a
     alternativa e a justificativa, receber moedas e gravar o progresso;
   - conferir as telas alteradas na v1.3 (descontos sucessivos, imposto de
-    renda, evolução dos juros, botão voltar do Android).
+    renda, evolução dos juros, botão voltar do Android);
+  - jogar os jogos da v1.4 (Banco AlgoFin, Corrida dos Juros e Duelo) e
+    conferir moedas, juros por dia de uso, prêmios e o arquivo jogos.json.
 Não substitui o roteiro no aparelho (Apêndice C), que confere o desenho das
 telas; confere a lógica dos controladores.
 """
 import copy
 import importlib
+import json
 import os
 import sys
 import tempfile
@@ -169,6 +172,17 @@ class _Relogio:
     def schedule_once(cb, tempo=0):
         cb(0)
 
+    @staticmethod
+    def schedule_interval(cb, tempo):
+        """Executa o passo repetidamente até ele devolver False (sem esperar)."""
+        _Relogio.passos = 0
+        evento = types.SimpleNamespace(cancel=lambda: None)
+        for _ in range(10000):
+            _Relogio.passos += 1
+            if cb(tempo) is False:
+                break
+        return evento
+
 
 class _AppFalso:
     """Faz o papel de AlgoFinApp nas telas (moedas, níveis, avisos)."""
@@ -182,6 +196,8 @@ class _AppFalso:
         self.texto_olimpiadas = ""
         self.avisos = []
         self.gravacoes = 0
+        self.texto_banco = ""
+        self.jogos = None
         self.theme_cls = types.SimpleNamespace(primary_color=(0, 0, 1, 1))
 
     def save_data(self):
@@ -258,7 +274,7 @@ def _modulos_falsos():
 
 _SALVOS = {}
 _PREFIXOS_APP = ("main", "screens", "olimpiadas", "tema", "links", "modelo_financeiro",
-                 "config_segura")
+                 "config_segura", "jogos")
 
 
 def setUpModule():
@@ -503,6 +519,160 @@ class TestTelas(unittest.TestCase):
         tela.etapa_atual = len(tela.etapas) - 1
         tela.avancar_etapa()
         self.assertEqual(self.app.nivel_modulo3, 11)
+
+    # ------------------------------------------------------------------
+    # Jogos (v1.4)
+    # ------------------------------------------------------------------
+    def _jogos_json(self):
+        with open(os.path.join(self.pasta, "jogos.json"), encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_banco_algofin(self):
+        from screens.jogos_comum import gravar_jogos
+        self.app.moedas = 30
+        tela = self.ir("banco")
+        self.assertEqual(self.app.jogos.cofrinho.dias_de_uso, 1)
+        self.assertIn("Nenhuma movimentação", tela.extrato_texto)
+        self.assertEqual(tela.valor, 10)
+        tela.mudar_valor(1)
+        self.assertEqual(tela.valor, 20)
+        self.assertTrue(tela.depositar())
+        self.assertEqual(self.app.moedas, 10)
+        self.assertEqual(tela.cofre_texto, "20,00 moedas")
+        self.assertIn("+0,20", tela.retorno_texto)
+        self.assertEqual(self.app.texto_banco, "No cofre: 20,00 moedas")
+        self.assertEqual(self._jogos_json()["banco"]["cofre"], 2000)
+        self.assertGreater(self.app.gravacoes, 0)
+        self.assertFalse(tela.depositar())                # carteira tem só 10
+        self.assertIn("só 10 moedas", tela.retorno_texto)
+        self.assertEqual(self.app.moedas, 10)
+        tela.mudar_valor(-1)
+        self.assertTrue(tela.emprestar())                 # 10 moedas emprestadas
+        self.assertEqual(self.app.moedas, 20)
+        self.assertIn("dívida: 10,00", self.app.texto_banco)
+        self.assertIn("em 7 dias de uso", tela.projecao_texto)
+        # um novo dia de uso: juros de 1% no cofre e de 5% na dívida
+        self.app.jogos.cofrinho.ultimo_dia = "2000-01-01"
+        gravar_jogos(self.app)
+        self.app.jogos = None
+        self.ir("inicial")
+        tela = self.ir("banco")
+        self.assertEqual(tela.cofre_texto, "20,20 moedas")
+        self.assertIn("10,50", tela.divida_texto)
+        self.assertIn("Dia 2 · Juros de 5% sobre a dívida", tela.extrato_texto)
+        self.assertTrue(tela.pagar())                     # paga 10 dos 10,50
+        self.assertIn("Ainda faltam 0,50", tela.retorno_texto)
+        tela.mudar_valor(-1)
+        tela.mudar_valor(-1)
+        self.assertEqual(tela.valor, 1)
+        self.assertTrue(tela.pagar())                     # 1 moeda paga 0,50 + troco
+        self.assertIn("Dívida quitada", tela.retorno_texto)
+        self.assertIn("troco de 0,50", tela.retorno_texto)
+        self.assertEqual(self.app.moedas, 9)
+        self.assertEqual(tela.cofre_texto, "20,70 moedas")
+        self.assertEqual(tela.divida_texto, "Sem dívidas")
+        tela.valor = 20
+        self.assertTrue(tela.sacar())
+        self.assertEqual((self.app.moedas, tela.cofre_texto), (29, "0,70 moedas"))
+        self.assertIn("dobra em [b]70[/b]", tela.projecao_texto)
+        self.app.jogos.cofrinho.cofre = 40                # 0,40: o juro do dia arredonda para 0
+        tela.atualizar()
+        self.assertIn("arredonda para zero", tela.projecao_texto)
+
+    def test_corrida_dos_juros(self):
+        tela = self.ir("corrida")
+        self.assertEqual(tela.cenario_titulo, "Corrida 1 de 10")
+        corrida = tela.corrida
+        self.assertEqual(corrida.mes_real, 5)
+        for _ in range(7):
+            tela.mudar_palpite(-1)
+        self.assertEqual(tela.palpite, 5)
+        tela.acao()                                       # largada
+        self.assertTrue(tela.terminou)
+        self.assertFalse(tela.correndo)
+        self.assertEqual(corrida.mes, 8)
+        self.assertEqual(self.app.moedas, 15)
+        self.assertIn("passaram à frente no mês 5", tela.resultado_texto)
+        self.assertIn("Certeiro", tela.resultado_texto)
+        self.assertIn("progressão geométrica", tela.explicacao_texto)
+        self.assertIn("Mês 5: ", tela.explicacao_texto)
+        self.assertEqual(tela.texto_botao, "PRÓXIMA CORRIDA")
+        tela.mudar_palpite(1)
+        self.assertEqual(tela.palpite, 5)                 # palpite travado depois da corrida
+        self.assertEqual(self._jogos_json()["corrida"]["premiados"], ["c01"])
+        tela.acao()                                       # próxima corrida
+        self.assertEqual(tela.cenario_titulo, "Corrida 2 de 10")
+        self.assertEqual((tela.resultado_texto, tela.palpite), ("", 12))
+        self.assertEqual(self._jogos_json()["corrida"]["indice"], 1)
+        # repetir um cenário já premiado não dá moedas de novo
+        self.app.jogos.corrida.indice = 0
+        tela.corrida = None
+        tela.preparar()
+        tela.corrida.palpite = tela.corrida.mes_real
+        tela.acao()
+        self.assertEqual(self.app.moedas, 15)
+        self.assertIn("já foram contadas", tela.resultado_texto)
+        # sair no meio da corrida a cancela
+        tela.acao()
+        tela.correndo = True
+        self.ir("inicial")
+        self.assertFalse(tela.correndo)
+        self.assertEqual(tela.corrida.mes, 0)
+
+    def test_duelo_no_mesmo_celular(self):
+        tema = importlib.import_module("tema")
+        tela = self.ir("duelo")
+        caixa = tela.ids.conteudo
+        tela._campos[0].text = "Ana"
+        tela._campos[1].text = "Beto"
+        tocar(caixa.children[3])                          # 5 rodadas
+        self.assertEqual(tela.rodadas, 5)
+        self.assertEqual(tela._campos[0].text, "Ana")     # nomes preservados
+        tela.escolher_rodadas(3)
+        tela.acao()                                       # começar
+        d = tela.duelo
+        self.assertEqual(d.nomes, ["Ana", "Beto"])
+        self.assertIn("vez de [b]Ana[/b]", tela.vez_texto)
+        self.assertEqual(tela.placar_fundo, list(tema.MODULO_2))
+        while True:
+            self.assertFalse(tela.acao_ativa)
+            q = d.rodada.questao
+            jogador = d.vez
+            tocar(tela.ids.conteudo.children[3 + q["correta"]])
+            ordem = d.rodada.ordem_justificativas
+            if jogador == 0:                              # Ana: completa
+                alvo = q["justificativa_correta"]
+            else:                                         # Beto: razão equivocada
+                alvo = next(i for i in ordem if i != q["justificativa_correta"])
+            tocar(tela.ids.conteudo.children[3 + ordem.index(alvo)])
+            self.assertTrue(tela.acao_ativa)
+            if d.rodada.eh_ultima:
+                self.assertEqual(tela.texto_acao, "VER RESULTADO")
+                tela.acao()
+                break
+            self.assertEqual(tela.texto_acao,
+                             "PASSAR PARA BETO" if jogador == 0 else "PASSAR PARA ANA")
+            tela.acao()
+            self.assertEqual(tela.placar_fundo,
+                             list(tema.MODULO_3 if jogador == 0 else tema.MODULO_2))
+        self.assertEqual(tela.placar_texto, "[b]Ana  6 x 3  Beto[/b]")
+        self.assertIn("[b]Vitória de Ana![/b]", textos(tela.ids.conteudo))
+        self.assertEqual(tela.texto_acao, "NOVO DUELO")
+        self.assertEqual(self._jogos_json()["duelos"], 1)
+        # o duelo não mexe nas moedas nem no progresso do Módulo IV
+        self.assertEqual(self.app.moedas, 0)
+        self.assertFalse(os.path.exists(os.path.join(self.pasta, "olimpiadas.json")))
+        tela.acao()                                       # novo duelo
+        self.assertIsNone(tela.duelo)
+        self.assertEqual(tela.texto_acao, "COMEÇAR DUELO")
+        # sair no meio pede confirmação
+        tela.acao()
+        tela.voltar()
+        dialogo = _Dialogo.abertos[-1]
+        self.assertEqual(dialogo.title, "Sair do duelo?")
+        dialogo.buttons[1].on_release(None)
+        self.assertEqual(self.gerenciador.current, "inicial")
+        self.assertIsNone(tela.duelo)
 
     def test_materiais_listam_os_guias(self):
         from links import MATERIAIS

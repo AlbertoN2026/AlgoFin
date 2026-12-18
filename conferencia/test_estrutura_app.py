@@ -34,6 +34,7 @@ WIDGETS_CONHECIDOS = {
     "MDScreenManager", "MDTextButton", "MDRectangleFlatButton", "MDIconButton",
     "MDNavigationLayout", "MDNavigationDrawer", "MDNavigationDrawerMenu",
     "MDNavigationDrawerHeader", "MDNavigationDrawerItem",
+    "FloatLayout",          # Kivy; pista da Corrida dos Juros (v1.4)
 }
 # Propriedades e métodos de MDApp usados nos .kv
 APP_BASE = {"theme_cls", "root", "user_data_dir", "title", "icon"}

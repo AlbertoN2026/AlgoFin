@@ -2,7 +2,7 @@
 
 # 1. Configurações Básicas
 title = AlgoFin
-# package.name e package.domain foram mantidos para que a v1.3 atualize a versão
+# package.name e package.domain foram mantidos para que a v1.4 atualize a versão
 # já instalada nos aparelhos (mudá-los cria outro aplicativo e o progresso salvo
 # não acompanha). Para uma publicação nova, prefira algo como br.unicamp.algofin.
 package.name = algofinteste
@@ -13,7 +13,7 @@ source.include_exts = py,png,jpg,kv,json
 source.exclude_dirs = __pycache__, bin, .buildozer
 # O logotipo antigo não entra no APK, mesmo que o arquivo continue no repositório
 source.exclude_patterns = logo.png
-version = 1.3
+version = 1.4
 
 # Ícone do aplicativo (512 x 512) e tela de abertura, sem logotipo
 icon.filename = %(source.dir)s/icone.png
@@ -32,10 +32,6 @@ android.minapi = 24
 android.ndk = 25b
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
-# Versão fixa das build-tools: sem ela, o Buildozer tenta instalar a mais nova
-# listada pelo Google (às vezes uma versão de teste, como 38.0.0rc1, que não
-# pode ser instalada), e a compilação para com "Aidl not found".
-android.build_tools_version = 34.0.0
 
 # 4. A MÁQUINA DO TEMPO: O Segredo do Sucesso
 # Esta linha trava o motor de compilação em Janeiro de 2024, muito antes do Python 3.14 existir!
